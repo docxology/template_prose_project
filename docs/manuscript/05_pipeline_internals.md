@@ -6,14 +6,14 @@ This section documents the artefacts produced by the prose-review run.
 flowchart TB
     P[projects/templates/template_prose_project/]
     P --> M[docs/manuscript/]
-    P --> OUT[output/<br/>tracked public artifacts · regenerable]
+    P --> OUT[output/ · generated artifacts]
 
     M --> M_CFG[config.yaml<br/>single source of truth]
     M --> M_PRE[preamble.md<br/>LaTeX preamble]
-    M --> M_SEC[00_abstract → 04_conclusion ·<br/>05_pipeline_internals · 06_reproducibility]
+    M --> M_SEC[Numbered manuscript sections]
     M --> M_BIB[references.bib<br/>read-only · validated by pipeline]
 
-    OUT --> O_REP[manuscript_report.json<br/>ManuscriptReport JSON]
+    OUT --> O_REP[manuscript_report.json]
     OUT --> O_CK[checks.json<br/>list of CheckResult]
     OUT --> O_RR[review_report.md<br/>final markdown report]
     OUT --> O_DATA[data/manuscript_variables.json]
