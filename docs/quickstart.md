@@ -1,44 +1,56 @@
 # Run the prose review and render the manuscript
 
-The standalone checkout contains the editable sources and a published output snapshot. To build this checkout, register it with the shared runner. The manuscript starts at [`docs/manuscript/`](manuscript/README.md).
+The standalone checkout contains the editable sources and a published output snapshot. Register it with the pinned Python runner to review the manuscript before installing the reader tools. The manuscript starts at [`docs/manuscript/`](manuscript/README.md).
 
 ## Set up the pinned runner
 
-Install Python 3.14+, uv, Node.js with npm, Pandoc, a version-compatible `pandoc-crossref` on `PATH`, and XeLaTeX with the [template's TeX packages](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/README.md#L565-L574). Mermaid also needs a Chrome-compatible browser. Set `PROSE_CHECKOUT` to the absolute path of a clean checkout of this repository at the commit to build. Run these commands from a directory where you can clone the template:
+Install Git and uv and use Python 3.14 or later. Set `PROSE_CHECKOUT` to the absolute path of a clean checkout of this repository at the commit to build. Run these commands from a directory where you can clone the template:
 
 ```sh
 git clone https://github.com/docxology/template.git prose-template-runner
 cd prose-template-runner
 git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
 uv sync --locked
-npm ci
-export PATH="$PWD/node_modules/.bin:$PATH"
-npx --no-install puppeteer browsers install chrome-headless-shell
 
 project=projects/working/template_prose_project
 mkdir -p projects/working
 git -C "$PROSE_CHECKOUT" worktree add --detach "$PWD/$project" HEAD
-# Use a fresh output tree so Stage 03 cannot consume the published snapshot.
-mv "$project/output" "$(mktemp -d)/published-output"
+# Move aside any snapshot in the disposable working checkout.
+if [ -d "$project/output" ]; then
+  mv "$project/output" "$(mktemp -d)/published-output"
+fi
 ```
-
-The renderer can also use system Chromium. With Chromium installed, run `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` and set `PUPPETEER_EXECUTABLE_PATH` to its executable path in place of the browser install above. The pinned Mermaid runner rejects JavaScript overrides. Run in a shell without `NODE_PATH` or `NODE_OPTIONS` set.
 
 ## Check sources and generate analysis
 
-From the pinned template root with the working project registered:
+From the pinned template root, run the strict review first:
 
 ```sh
-uv run --no-sync --with pytest --with pytest-cov pytest "$project/tests" \
+uv run --no-sync python "$project/scripts/run_prose_pipeline.py" --strict
+```
+
+Use the same locked environment to test the project and prepare its figures and manuscript variables:
+
+```sh
+uv run --no-sync pytest "$project/tests" \
   --cov="$project/src" --cov-fail-under=90
-uv run python "$project/scripts/run_prose_pipeline.py" --strict
-uv run python "$project/scripts/y_generate_prose_figures.py"
-uv run python "$project/scripts/z_generate_manuscript_variables.py"
+uv run --no-sync python "$project/scripts/y_generate_prose_figures.py"
+uv run --no-sync python "$project/scripts/z_generate_manuscript_variables.py"
 ```
 
 The strict review reads [`config.yaml`](manuscript/config.yaml) and the [bibliography](manuscript/references.bib), then writes the review report and JSON checks under project-local `output/`. The next two scripts generate three diagnostic PNGs and hydrate the abstract variables in `output/manuscript/`. Edit `prose` and `bibliography` in `config.yaml` to tune the checks, and rerun all three scripts after changing the manuscript.
 
 ## Render and validate
+
+Install Node.js with npm, Pandoc, a version-compatible `pandoc-crossref` on `PATH`, and XeLaTeX with the [pinned runner's TeX packages](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md#install-missing-tools). From the same runner root, install the locked JavaScript tools and the browser for Mermaid:
+
+```sh
+npm ci
+export PATH="$PWD/node_modules/.bin:$PATH"
+npx --no-install puppeteer browsers install chrome-headless-shell
+```
+
+To use system Chromium, run `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` instead of the two install commands, keep the `PATH` update, and export `PUPPETEER_EXECUTABLE_PATH` with the Chromium executable path. The pinned Mermaid runner rejects JavaScript overrides. Run in a shell without `NODE_PATH` or `NODE_OPTIONS` set.
 
 ```sh
 uv run python scripts/pipeline/stage_03_render.py --project working/template_prose_project
