@@ -1,6 +1,6 @@
 # Run the prose review and render the manuscript
 
-The standalone checkout contains the editable sources and a published output snapshot. Register it with the pinned Python runner to review the manuscript before installing the reader tools. The manuscript starts at [`docs/manuscript/`](manuscript/README.md).
+The standalone checkout contains the editable sources and a tracked output snapshot. Use the steps below to build the exact checkout you are reviewing. Register it with the pinned Python runner to review the manuscript before installing the reader tools. The manuscript starts at [`docs/manuscript/`](manuscript/README.md).
 
 ## Set up the pinned runner
 
@@ -57,7 +57,7 @@ uv run python scripts/pipeline/stage_03_render.py --project working/template_pro
 uv run python scripts/pipeline/stage_04_validate.py --project working/template_prose_project
 ```
 
-Open `$project/output/pdf/template_prose_project_combined.pdf` and `$project/output/web/index.html`. Check the hydrated abstract, numbered sections, bibliography, and the two Mermaid diagrams in Pipeline Internals. The three prose diagnostic plots are standalone files in `output/figures/`. Inspect `output/slides/` for the enabled per-section slide PDFs and `output/reports/validation_report.json` and `output/reports/rendered_provenance.json` for validation and build provenance. See the [output inventory](output_conventions.md) for each file's producer.
+Open `$project/output/pdf/template_prose_project_combined.pdf` and `$project/output/web/index.html`. Check the hydrated abstract, numbered sections, and bibliography in both readers. In the PDF, verify the running page numbers and both Mermaid figures in Pipeline Internals. Stage 03 should report `Rendered 2 inline Mermaid diagram(s) for PDF output`. If the PDF shows Mermaid source, follow [Mermaid troubleshooting](troubleshooting.md#mermaid-diagrams-appear-as-source-in-the-pdf). The three prose diagnostic plots are standalone files in `output/figures/`. Inspect `output/slides/` for the enabled per-section slide PDFs and `output/reports/validation_report.json` and `output/reports/rendered_provenance.json` for validation and build provenance. See the [output inventory](output_conventions.md) for each file's producer.
 
 From the project checkout, run `git diff --check` and check Markdown navigation offline with Lychee:
 

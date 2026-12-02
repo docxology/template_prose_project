@@ -109,46 +109,27 @@ discovery confuses them.
 **Fix:** Run them separately. The infrastructure pipeline always invokes
 them in separate subprocess calls so this only affects ad-hoc usage.
 
-### "PDF Rendering stage fails: `mmdc` could not find Chrome"
+<a id="pdf-rendering-stage-fails-mmdc-could-not-find-chrome"></a>
 
-**Symptom:** The pipeline reaches **PDF Rendering** and fails (authoritative
-`output/reports/pipeline_report.json` shows `"PDF Rendering" -> failed`),
-even though Project Tests, Analysis, and the per-section slide PDFs all
-passed. The error contains:
+### Mermaid diagrams appear as source in the PDF
 
-```
-❌ Rendering error generating combined PDF: mmdc failed for
-inline_mermaid_0001_...: Error: Could not find Chrome (ver. 131.0.6778.204).
-```
+Stage 03 logs a warning beginning `mmdc failed for inline_mermaid_` when the
+browser render fails. The combined PDF can still pass validation with the
+Mermaid source in place of a figure. A missing `mmdc` executable can stop the
+render earlier.
 
-**Cause:** This manuscript embeds **Mermaid** diagrams (e.g.
-`docs/manuscript/05_pipeline_internals.md`). The combined-PDF render shells out to
-`mmdc` (mermaid-cli), which renders each diagram with a **pinned**
-`chrome-headless-shell`. If that exact build is not in the Puppeteer cache,
-the combined PDF — and therefore the whole PDF Rendering stage — fails. The
-per-section slide PDFs still succeed because they do not invoke `mmdc`.
+Install the locked JavaScript tooling and Puppeteer's browser, or configure
+system Chromium, using the [pinned setup](quickstart.md#render-and-validate).
+If you isolate the render in a network namespace, enable loopback so Puppeteer
+can connect to the local browser.
 
-**Fix:** install the pinned headless Chrome once (reversible; lands in
-`~/.cache/puppeteer/`):
-
-```bash
-# Install the version mmdc reports as missing (read the version from the error)
-npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
-# or simply the latest line mmdc/puppeteer resolves:
-npx --yes puppeteer browsers install chrome-headless-shell
-```
-
-Then re-run only the render stage to confirm:
-
-```bash
+```sh
 uv run python scripts/pipeline/stage_03_render.py --project working/template_prose_project
-# expect: "✅ Generated combined PDF: template_prose_project_combined.pdf"
+uv run python scripts/pipeline/stage_04_validate.py --project working/template_prose_project
 ```
 
-**Note:** this is an *environment provisioning* requirement, not a manuscript
-defect. CI provisions `chrome-headless-shell`; a fresh local clone does not.
-Any project whose manuscript contains a ```mermaid``` block inherits this
-prerequisite — see [rendering_pipeline.md](rendering_pipeline.md#prerequisite-mermaid-diagrams-need-chrome-headless-shell).
+Look for `Rendered 2 inline Mermaid diagram(s) for PDF output` in the Stage 03
+log and open Pipeline Internals in the PDF to check both figures.
 
 ### "Tests report PASSED but ran 0 tests / 0.0% coverage"
 
