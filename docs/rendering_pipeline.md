@@ -6,33 +6,20 @@ automatically by the template's rendering infrastructure. This document
 describes every step, what it produces, which scripts run it, and how to
 troubleshoot failures.
 
-## Prerequisite: Mermaid diagrams need `chrome-headless-shell`
+<a id="prerequisite-mermaid-diagrams-need-chrome-headless-shell"></a>
 
-This manuscript embeds **Mermaid** diagrams (see
-`docs/manuscript/05_pipeline_internals.md`). When the rendering infrastructure
-builds the **combined PDF**, every inline ```mermaid``` block is rasterised
-by `mmdc` (mermaid-cli), which drives a **pinned** `chrome-headless-shell`
-via Puppeteer. If that exact Chrome build is absent from the Puppeteer cache
-(`~/.cache/puppeteer/`), the combined-PDF step — and the whole **PDF
-Rendering** pipeline stage — fails with:
+## Browser setup for Mermaid diagrams
 
-```
-mmdc failed for inline_mermaid_0001_...: Could not find Chrome (ver. X)
-```
+The combined PDF embeds two Mermaid figures from
+[`05_pipeline_internals.md`](manuscript/05_pipeline_internals.md). The pinned
+runner uses `mmdc` with Puppeteer's pinned `chrome-headless-shell` or system
+Chromium. Follow the [pinned setup](quickstart.md#render-and-validate).
 
-Install it once (reversible, one-time per machine):
-
-```bash
-npx --yes puppeteer browsers install chrome-headless-shell
-# or pin to the exact version mmdc reports as missing:
-npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
-```
-
-CI provisions this automatically; a fresh local clone does not. The
-per-section slide PDFs do **not** need Chrome (no `mmdc`), so a partial
-success with slides-but-no-combined-PDF is the signature of this missing
-dependency. See
-[troubleshooting.md](troubleshooting.md#pdf-rendering-stage-fails-mmdc-could-not-find-chrome).
+If `mmdc` starts but fails to render a diagram, the combined PDF can contain a
+verbatim Mermaid block and still pass Stage 04. Confirm that Stage 03 reports
+`Rendered 2 inline Mermaid diagram(s) for PDF output` and that both figures
+appear in Pipeline Internals. Per-section slides omit the browser render.
+See [Mermaid troubleshooting](troubleshooting.md#mermaid-diagrams-appear-as-source-in-the-pdf).
 
 The authored manuscript and project scripts live in this checkout. Run the
 phase commands below from the root of the pinned `docxology/template` checkout

@@ -44,22 +44,16 @@ flowchart TB
 * **`preamble.md`** is injected into Pandoc before LaTeX compilation.
   Do not put prose here.
 
-## Rendering prerequisite — Mermaid needs `chrome-headless-shell`
+## Rendering Mermaid diagrams
 
-`05_pipeline_internals.md` embeds **Mermaid** blocks (a `flowchart` and a
-`classDiagram`). At combined-PDF render time these are rasterised by `mmdc`,
-which requires a pinned **`chrome-headless-shell`** in the Puppeteer cache.
-Without it the **PDF Rendering** pipeline stage fails (per-section slide PDFs
-still succeed — that asymmetry is the tell). One-time install:
+`05_pipeline_internals.md` contains a Mermaid flowchart and class diagram.
+The combined PDF uses `mmdc` and a Chromium-compatible browser to turn these
+blocks into figures. A failed browser invocation can leave the Mermaid source
+in the PDF while validation passes. Check that both figures appear in Pipeline
+Internals when you verify a rebuild.
 
-```bash
-npx --yes puppeteer browsers install chrome-headless-shell
-```
-
-Full explanation and the version-pin variant:
-[`../docs/rendering_pipeline.md`](../rendering_pipeline.md#prerequisite-mermaid-diagrams-need-chrome-headless-shell)
-and [`../docs/troubleshooting.md`](../troubleshooting.md#pdf-rendering-stage-fails-mmdc-could-not-find-chrome).
-If you add a ```mermaid``` block to any section, this prerequisite applies.
+See the [pinned setup](../quickstart.md#render-and-validate) and
+[Mermaid troubleshooting](../troubleshooting.md#mermaid-diagrams-appear-as-source-in-the-pdf).
 
 ## Substitution markers
 
