@@ -21,6 +21,11 @@ if [ -d "$project/output" ]; then
 fi
 ```
 
+These commands use the pinned runner’s lock for analysis and rendering.
+The standalone [project lock](../uv.lock) supplies a PyYAML wheel for
+CPython 3.15. On Linux x86-64, its locked ContourPy, kiwisolver, Matplotlib
+and NumPy versions still require source builds on 3.15.
+
 ## Check sources and generate analysis
 
 From the pinned template root, run the strict review first:
