@@ -22,9 +22,8 @@ fi
 ```
 
 These commands use the pinned runner’s lock for analysis and rendering.
-The standalone [project lock](../uv.lock) supplies a PyYAML wheel for
-CPython 3.15. On Linux x86-64, its locked ContourPy, kiwisolver, Matplotlib
-and NumPy versions still require source builds on 3.15.
+The standalone [project lock](../uv.lock) supports wheel-only dependency
+installs on stock CPython 3.14 and 3.15 on Linux x86-64.
 
 ## Check sources and generate analysis
 
