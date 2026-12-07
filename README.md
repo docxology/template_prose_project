@@ -1,5 +1,7 @@
 # template_prose_project
 
+**Publication:** template_prose_project — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20417104](https://doi.org/10.5281/zenodo.20417104) · [Cite this work](CITATION.cff)
+
 A configurable, reproducible **prose-review** pipeline built on
 `infrastructure/prose/` (readability + structure + quality) and
 `infrastructure/reference/` (BibTeX validation). Exemplar roster:
