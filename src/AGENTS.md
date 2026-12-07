@@ -4,8 +4,8 @@ Domain orchestration for the prose-review pipeline.
 
 ## Purpose
 
-Layer-2 code: pure orchestration over `infrastructure.prose` and
-`infrastructure.reference.citation`. Contains no novel algorithm of
+Layer-2 code: pure orchestration over `infrastructure/prose/` and
+`infrastructure/reference/citation/`. Contains no novel algorithm of
 its own — its job is to wire the infrastructure modules to the
 manuscript directory and the project's configuration.
 
@@ -15,9 +15,8 @@ manuscript directory and the project's configuration.
 |---|---|
 | `__init__.py` | Public re-exports. |
 | `config.py` | `ProjectConfig` typed YAML loader (`ProseAnalysisConfig`, `BibliographyConfig`, `ReportConfig`). |
-| `pipeline/` | `run_prose_pipeline` plus `pipeline/checks.py` (`CHECK_REGISTRY`) and `pipeline/report_schema.py` (`validate_evidence_summary`) — read manuscript, analyse, cross-check bib, evaluate checks, write JSON. |
+| `pipeline/` | `run_prose_pipeline` plus `pipeline/checks.py` (`CHECK_REGISTRY`) — read manuscript, analyse, cross-check bib, evaluate checks, write JSON. |
 | `figures.py` | `plot_section_word_counts`, `plot_readability_metrics`, `plot_citation_density`, `generate_all_figures`. Scripts load typed reports via `infrastructure.prose.report.load_report_json`. |
-| `llm_review.py` | `build_llm_review_receipt`, `validate_transcript` — offline, fail-closed review evidence (an explicit disabled skip by default). |
 | `manuscript_variables.py` | `load_report_payload`, `compute_variables`, `substitute_in_text`, `write_variables` for abstract substitution. |
 | `report.py` | `write_review_report` — assemble the markdown review. |
 | `prose_facade.py` | Project-owned report Protocols (`ManuscriptReportLike`, `FileReportLike`, …) plus `render_outline` — decouples `src/` from `infrastructure.prose` internals. |
@@ -33,10 +32,8 @@ flowchart LR
     REP[report.py<br/>write_review_report]
     INIT[__init__.py<br/>re-exports]
     PF[prose_facade.py<br/>report Protocols]
-    LLM[llm_review.py<br/>review receipt]
 
     CFG --> PIPE
-    PIPE --> LLM
     PIPE --> REP
     PIPE -. ManuscriptReport .-> FIG
     PIPE -. ManuscriptReport .-> MV
@@ -48,11 +45,10 @@ flowchart LR
     INIT -. exposes .-> FIG
     INIT -. exposes .-> MV
     INIT -. exposes .-> REP
-    INIT -. exposes .-> LLM
 
     classDef code fill:#1e3a8a,stroke:#0f172a,color:#fff
     classDef pkg fill:#0f172a,stroke:#0f172a,color:#fff
-    class CFG,PIPE,FIG,MV,REP,LLM code
+    class CFG,PIPE,FIG,MV,REP code
     class INIT pkg
 ```
 
@@ -79,20 +75,20 @@ flowchart LR
 
 - [ ] Added a new check → add field to `ProseAnalysisConfig`, parse in
   `from_dict`, add `_check_<name>` to `pipeline/checks.py`, append to the
-  checks list, add a test in `tests/test_pipeline.py`.
+  checks list, add a test in `tests/pipeline/test_pipeline.py`.
 - [ ] Added a new figure → add `plot_<name>(report, output_dir) -> Path`
   in `figures.py`, append to `generate_all_figures`, add a test in
-  `tests/test_figures.py`.
+  `tests/figures/test_figures.py`.
 - [ ] Changed report layout → re-run `tests/test_report.py` and verify
   `tests/test_pipeline_integration.py` still produces the expected
   signposts.
 - [ ] Added a substitution variable → add field to
   `ManuscriptVariables`, populate in `compute_variables`, add a test in
   `tests/test_manuscript_variables.py`, reference the new
-  `{{UPPER_NAME}}` marker in `docs/manuscript/00_abstract.md`.
+  `{{UPPER_NAME}}` marker in `manuscript/00_abstract.md`.
 
 ## See also
 
-* [`README.md`](README.md) — quick reference.
+* [`README.md`](template_prose_project/README.md) — quick reference.
 * [`../AGENTS.md`](../AGENTS.md) — project-level agent guide.
 * [`../docs/architecture.md`](../docs/architecture.md) — architectural diagram.

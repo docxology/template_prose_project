@@ -2,8 +2,8 @@
 """Thin orchestrator: read manuscript → analyse prose → check → review report.
 
 All logic lives in :mod:`template_prose_project.pipeline`,
-:mod:`template_prose_project.figures`, and
-:mod:`template_prose_project.report`. This script's job is to wire those
+:mod:`template_prose_project.figures.figures`, and
+:mod:`template_prose_project.manuscript.report`. This script's job is to wire those
 functions to the filesystem.
 """
 
@@ -19,15 +19,15 @@ _project_root = Path(__file__).resolve().parent.parent
 _repo_root = _project_root.parents[2]
 sys.path.insert(0, str(_project_root))
 sys.path.insert(0, str(_project_root / "src"))
+sys.path.insert(0, str(_project_root / "src" / "template_prose_project"))
 sys.path.insert(0, str(_repo_root))
 
-from infrastructure.core.project_paths import resolve_source_manuscript_dir  # noqa: E402
 from infrastructure.core.logging.utils import get_logger
 from infrastructure.prose import analyze_manuscript
 
-from src.config import load_project_config
-from src.pipeline import run_prose_pipeline
-from src.report import write_review_report
+from template_prose_project.pipeline.config import load_project_config
+from template_prose_project.pipeline import run_prose_pipeline
+from template_prose_project.manuscript.report import write_review_report
 
 logger = get_logger(__name__)
 
@@ -37,8 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--config",
-        default=None,
-        help="Override the project manuscript configuration",
+        default=str(_project_root / "manuscript" / "config.yaml"),
+        help="Path to manuscript/config.yaml",
     )
     parser.add_argument(
         "--project-root",
@@ -53,8 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     project_root = Path(args.project_root).resolve()
-    config_path = args.config or (resolve_source_manuscript_dir(project_root) / "config.yaml")
-    config = load_project_config(config_path)
+    config = load_project_config(args.config)
 
     logger.info("Running prose pipeline for: %s", config.title)
     manuscript_dir = (project_root / config.manuscript_dir).resolve()
@@ -98,7 +97,11 @@ def main(argv: list[str] | None = None) -> int:
         "files": len(artifacts.manuscript_report.files),
         "total_words": artifacts.total_words,
         "all_passed": artifacts.all_passed,
-        "evidence_summary_path": str(artifacts.evidence_summary_path) if artifacts.evidence_summary_path else None,
+        "evidence_summary_path": (
+            artifacts.evidence_summary_path.relative_to(summary_path.parent).as_posix()
+            if artifacts.evidence_summary_path
+            else None
+        ),
         "checks": [c.to_dict() for c in artifacts.checks],
     }
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -16,16 +16,12 @@ flowchart TB
     T --> REP[test_report.py<br/>markdown assembly]
     T --> PF[test_prose_facade.py<br/>report Protocols · render_outline · parse_bib_keys]
     T --> SCR[test_scripts.py<br/>real subprocess invocation]
-    T --> CL[test_claim_ledger.py<br/>claim-ledger source binding]
-    T --> LLM[test_llm_review.py<br/>fail-closed review receipts]
-    T --> MS[test_manuscript_structure.py<br/>labels · cross-references]
-    T --> RS[test_report_schema.py<br/>evidence-summary schema]
 
     classDef d fill:#0f172a,stroke:#0f172a,color:#fff
     classDef code fill:#1e3a8a,stroke:#0f172a,color:#fff
     classDef doc fill:#0f766e,stroke:#0f172a,color:#fff
     class T d
-    class CFG,PIPE,INTEG,FIG,MV,REP,PF,SCR,CL,LLM,MS,RS code
+    class CFG,PIPE,INTEG,FIG,MV,REP,PF,SCR code
     class META doc
 ```
 
@@ -37,27 +33,22 @@ flowchart TB
 * **`tmp_path` fixture for filesystem isolation.** Tests never write to
   the project's own `output/` directory.
 * **Bundled manuscript is the integration fixture.** `test_pipeline_integration.py`
-  copies `docs/manuscript/` to a temp dir and runs the whole pipeline against it.
-* **Coverage gate: 90%.** Measure the registered checkout with the coverage
-  command below. Justify coverage reductions in the PR.
+  copies `manuscript/` to a temp dir and runs the whole pipeline against it.
+* **Coverage gate: 90%.** Measured coverage → [`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md); reductions should be justified in the PR.
 
 ## Running
 
-Run from the Template runner root after following the
-[pinned setup](../docs/quickstart.md#set-up-the-pinned-runner). Use `$project`
-for the registered checkout.
-
 ```bash
 # Full suite
-uv run --no-sync pytest "$project/tests" -v
+uv run pytest projects/templates/template_prose_project/tests/ -v
 
 # With coverage gate
-uv run --no-sync pytest "$project/tests" \
-    --cov="$project/src" \
+uv run pytest projects/templates/template_prose_project/tests/ \
+    --cov=projects/templates/template_prose_project/src \
     --cov-fail-under=90
 
 # A single test
-uv run --no-sync pytest "$project/tests/test_pipeline.py::TestRunProsePipeline::test_passing_run" -v
+uv run pytest projects/templates/template_prose_project/tests/pipeline/test_pipeline.py::TestRunProsePipeline::test_passing_run -v
 ```
 
 ## Editing rules

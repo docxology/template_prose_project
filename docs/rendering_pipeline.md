@@ -1,54 +1,62 @@
 # Rendering Pipeline: Manuscript → PDF
 
-The `docs/manuscript/` directory contains the narrative components of the
+The `manuscript/` directory contains the narrative components of the
 editorial-review project. It is compiled into a publication-ready PDF
 automatically by the template's rendering infrastructure. This document
 describes every step, what it produces, which scripts run it, and how to
 troubleshoot failures.
 
-<a id="prerequisite-mermaid-diagrams-need-chrome-headless-shell"></a>
+## Prerequisite: Mermaid diagrams need `chrome-headless-shell`
 
-## Browser setup for Mermaid diagrams
+This manuscript embeds **Mermaid** diagrams (see
+`manuscript/05_pipeline_internals.md`). When the rendering infrastructure
+builds the **combined PDF**, every inline ```mermaid``` block is rasterised
+by `mmdc` (mermaid-cli), which drives a **pinned** `chrome-headless-shell`
+via Puppeteer. If that exact Chrome build is absent from the Puppeteer cache
+(`~/.cache/puppeteer/`), the combined-PDF step — and the whole **PDF
+Rendering** pipeline stage — fails with:
 
-The combined PDF embeds two Mermaid figures from
-[`05_pipeline_internals.md`](manuscript/05_pipeline_internals.md). The pinned
-runner uses `mmdc` with Puppeteer's pinned `chrome-headless-shell` or system
-Chromium. Follow the [pinned setup](quickstart.md#render-and-validate).
+```
+mmdc failed for inline_mermaid_0001_...: Could not find Chrome (ver. X)
+```
 
-If `mmdc` starts but fails to render a diagram, the combined PDF can contain a
-verbatim Mermaid block and still pass Stage 04. Confirm that Stage 03 reports
-`Rendered 2 inline Mermaid diagram(s) for PDF output` and that both figures
-appear in Pipeline Internals. Per-section slides omit the browser render.
-See [Mermaid troubleshooting](troubleshooting.md#mermaid-diagrams-appear-as-source-in-the-pdf).
+Install it once (reversible, one-time per machine):
 
-The authored manuscript and project scripts live in this checkout. Run the
-phase commands below from the root of the pinned `docxology/template` checkout
-with this project registered at `projects/working/template_prose_project/`.
-Follow the [pinned quickstart](quickstart.md) to set up the runner.
+```bash
+npx --yes puppeteer browsers install chrome-headless-shell
+# or pin to the exact version mmdc reports as missing:
+npx --yes puppeteer browsers install chrome-headless-shell@131.0.6778.204
+```
+
+CI provisions this automatically; a fresh local clone does not. The
+per-section slide PDFs do **not** need Chrome (no `mmdc`), so a partial
+success with slides-but-no-combined-PDF is the signature of this missing
+dependency. See
+[troubleshooting.md](troubleshooting.md#pdf-rendering-stage-fails-mmdc-could-not-find-chrome).
 
 ## The Self-Referential Flow
 
-The pipeline has five phases. Each phase must complete before the next
+The pipeline has four phases. Each phase must complete before the next
 begins.
 
 ### Phase 1 — Run the Prose Pipeline
 
-**Script**: `projects/working/template_prose_project/scripts/run_prose_pipeline.py`
+**Script**: `projects/templates/template_prose_project/scripts/run_prose_pipeline.py`
 
 **Command**:
 ```bash
-uv run python projects/working/template_prose_project/scripts/run_prose_pipeline.py
+uv run python projects/templates/template_prose_project/scripts/run_prose_pipeline.py
 ```
 
-**Inputs**: `docs/manuscript/*.md`, `docs/manuscript/references.bib`,
-`docs/manuscript/config.yaml`.
+**Inputs**: `manuscript/*.md`, `manuscript/references.bib`,
+`manuscript/config.yaml`.
 
-**What it does**: Loads `ProjectConfig` from `docs/manuscript/config.yaml`, calls
+**What it does**: Loads `ProjectConfig` from `manuscript/config.yaml`, calls
 `infrastructure.prose.analyze_manuscript` to produce the `ManuscriptReport`,
 passes it to `src.pipeline.run_prose_pipeline`, which evaluates the
 configured checks (the bibliography check compares cited keys against
-`src/prose_facade.parse_bib_keys`) and writes the JSON artefacts, then
-`src.report.write_review_report` writes the markdown review.
+`src/pipeline/prose_facade.parse_bib_keys`) and writes the JSON artefacts, then
+`src.manuscript.report.write_review_report` writes the markdown review.
 
 **Outputs**:
 
@@ -64,28 +72,28 @@ The `--strict` flag causes the script to exit non-zero if any check fails.
 ### Phase 2 — Generate Figures and Manuscript Variables
 
 **Scripts**:
-`projects/working/template_prose_project/scripts/y_generate_prose_figures.py` and
-`projects/working/template_prose_project/scripts/z_generate_manuscript_variables.py`
+`projects/templates/template_prose_project/scripts/y_generate_prose_figures.py` and
+`projects/templates/template_prose_project/scripts/z_generate_manuscript_variables.py`
 
 **Commands**:
 ```bash
-uv run python projects/working/template_prose_project/scripts/y_generate_prose_figures.py
-uv run python projects/working/template_prose_project/scripts/z_generate_manuscript_variables.py
+uv run python projects/templates/template_prose_project/scripts/y_generate_prose_figures.py
+uv run python projects/templates/template_prose_project/scripts/z_generate_manuscript_variables.py
 ```
 
 **Inputs**: `output/manuscript_report.json` (produced by Phase 1) +
-`docs/manuscript/config.yaml` for the variables script.
+`manuscript/config.yaml` for the variables script.
 
 **What `y_generate_prose_figures.py` does**: Loads the typed
 `ManuscriptReport` JSON via
 `infrastructure.prose.report.load_report_json`, then calls
-`src/figures.py::generate_all_figures` to write three diagnostic PNGs.
+`src/figures/figures.py::generate_all_figures` to write three diagnostic PNGs.
 
 **What `z_generate_manuscript_variables.py` does**: Loads the raw report
-JSON via `src/manuscript_variables.py::load_report_payload`, calls
+JSON via `src/manuscript/manuscript_variables.py::load_report_payload`, calls
 `compute_variables` to derive the eleven substitution values, writes them
 to `output/data/manuscript_variables.json`, and produces token-substituted
-copies of every `docs/manuscript/*.md` under `output/manuscript/`.
+copies of every `manuscript/*.md` under `output/manuscript/`.
 
 **Outputs**:
 
@@ -97,21 +105,21 @@ copies of every `docs/manuscript/*.md` under `output/manuscript/`.
 | `manuscript_variables.json` | `output/data/` | `{ "TOKEN": "value" }` mapping for all eleven tokens |
 | `*.md` (substituted) | `output/manuscript/` | Manuscript section files with `{{TOKEN}}` resolved |
 
-**Critical**: every `{{TOKEN}}` referenced in `docs/manuscript/*.md` must resolve
+**Critical**: every `{{TOKEN}}` referenced in `manuscript/*.md` must resolve
 to a non-empty string before Phase 3. Unresolved tokens render literally.
 
-### Phase 3 — Render the manuscript
+### Phase 3 — Render PDF
 
-The shared runner's `scripts/pipeline/stage_03_render.py` produces the formats
-enabled in the manuscript configuration.
+**Script**: `scripts/pipeline/stage_03_render.py` (at repository root, **not** inside
+`projects/`).
 
 **Command**:
 ```bash
-uv run python scripts/pipeline/stage_03_render.py --project working/template_prose_project
+uv run python scripts/pipeline/stage_03_render.py --project template_prose_project
 ```
 
-**Inputs**: `output/manuscript/*.md` (substituted) + `docs/manuscript/config.yaml`
-+ `docs/manuscript/preamble.md` + `docs/manuscript/references.bib`.
+**Inputs**: `output/manuscript/*.md` (substituted) + `manuscript/config.yaml`
++ `manuscript/preamble.md` + `manuscript/references.bib`.
 
 **Infrastructure modules involved**:
 
@@ -120,40 +128,33 @@ uv run python scripts/pipeline/stage_03_render.py --project working/template_pro
 | `infrastructure/rendering/pdf_renderer.py` | Orchestrates Pandoc → XeLaTeX pipeline |
 | `infrastructure/rendering/_pdf_latex_helpers.py` | LaTeX package validation and preamble injection |
 | `infrastructure/rendering/manuscript_discovery.py` | Discovers and orders manuscript section files |
-| `infrastructure/core/config/loader.py` | Reads `docs/manuscript/config.yaml` for title, authors, metadata |
+| `infrastructure/core/config/loader.py` | Reads `manuscript/config.yaml` for title, authors, metadata |
 
 **Outputs**:
-- `projects/working/template_prose_project/output/pdf/template_prose_project_combined.pdf`
+- `projects/templates/template_prose_project/output/pdf/template_prose_project_combined.pdf`
   — final publication PDF (working copy).
-- `projects/working/template_prose_project/output/pdf/_combined_manuscript.*` — LaTeX intermediates
+- `projects/templates/template_prose_project/output/pdf/_combined_manuscript.*` — LaTeX intermediates
   (`.tex`, `.aux`, `.log`).
-- `projects/working/template_prose_project/output/slides/` — per-section Beamer slide
+- `projects/templates/template_prose_project/output/slides/` — per-section Beamer slide
   PDFs.
-- `projects/working/template_prose_project/output/web/` — the combined reader
-  and per-section HTML pages.
+- `projects/templates/template_prose_project/output/web/` — HTML versions of each section.
 
-### Phase 4 — Validate the render
+### Phase 4 — Copy Final Deliverables
 
-```bash
-uv run python scripts/pipeline/stage_04_validate.py --project working/template_prose_project
-```
-
-Stage 04 validates the enabled formats and records `validation_report.json`
-and `rendered_provenance.json` in the project's `output/reports/` directory.
-
-### Phase 5 — Copy final deliverables
+**Script**: `scripts/pipeline/stage_05_copy.py` (at repository root).
 
 **Command**:
 ```bash
-uv run python scripts/pipeline/stage_05_copy.py --project working/template_prose_project
+uv run python scripts/pipeline/stage_05_copy.py --project template_prose_project
 ```
 
-Stage 05 mirrors the project deliverables into
-`output/working/template_prose_project/` at the Template checkout root.
+**Output**: Final PDF and figures copied to
+`output/template_prose_project/` at the repository root (used by CI artifact
+upload and by the multi-project executive report).
 
 ## `config.yaml` Controls
 
-Every knob lives in `projects/working/template_prose_project/docs/manuscript/config.yaml`:
+Every knob lives in `projects/templates/template_prose_project/manuscript/config.yaml`:
 
 | YAML Key | Controls | Consumed by |
 |---|---|---|
@@ -165,14 +166,14 @@ Every knob lives in `projects/working/template_prose_project/docs/manuscript/con
 | `prose.citation_density_min_per_1000` | Floor for `citation_density_above_floor` check | `_check_citation_density` in `src/pipeline/checks.py` |
 | `prose.require_h1_per_section` | Toggle `every_file_has_h1` check | `_check_h1_per_file` in `src/pipeline/checks.py` |
 | `prose.forbid_skipped_levels` | Toggle `no_skipped_heading_levels` check | `_check_no_skipped_levels` in `src/pipeline/checks.py` |
-| `prose.preset` | Named editorial profile (`lenient`/`strict`) applied to unset prose knobs | `ProseAnalysisConfig.from_dict` in `src/config.py` |
-| `bibliography.references_path` | Path to BibTeX file | `_check_bibliography` in `src/pipeline/checks.py` (via `src/prose_facade.parse_bib_keys`) |
+| `prose.preset` | Named editorial profile (`lenient`/`strict`) applied to unset prose knobs | `ProseAnalysisConfig.from_dict` in `src/pipeline/config.py` |
+| `bibliography.references_path` | Path to BibTeX file | `_check_bibliography` in `src/pipeline/checks.py` (via `src/pipeline/prose_facade.parse_bib_keys`) |
 | `bibliography.fail_on_missing` | Fail if a `[@key]` is not in the bib | `_check_bibliography` in `src/pipeline/checks.py` |
 | `bibliography.fail_on_unused` | Fail if a bib entry is never cited | `_check_bibliography` in `src/pipeline/checks.py` |
-| `report.output_path` | Where the markdown review report is written | `write_review_report` in `src/report.py` |
-| `report.include_per_file_table` | Toggle the per-file words/sentences/FRE/FKGL/Fog table | `write_review_report` in `src/report.py` |
-| `report.include_outline` | Toggle the per-file heading outline section | `write_review_report` in `src/report.py` (via `render_outline` in `src/prose_facade.py`) |
-| `report.include_quality_flags` | Toggle the long-sentence/passive/hedge quality-flags section | `write_review_report` in `src/report.py` |
+| `report.output_path` | Where the markdown review report is written | `write_review_report` in `src/manuscript/report.py` |
+| `report.include_per_file_table` | Toggle the per-file words/sentences/FRE/FKGL/Fog table | `write_review_report` in `src/manuscript/report.py` |
+| `report.include_outline` | Toggle the per-file heading outline section | `write_review_report` in `src/manuscript/report.py` (via `render_outline` in `src/pipeline/prose_facade.py`) |
+| `report.include_quality_flags` | Toggle the long-sentence/passive/hedge quality-flags section | `write_review_report` in `src/manuscript/report.py` |
 
 ## Troubleshooting
 
@@ -181,37 +182,37 @@ Every knob lives in `projects/working/template_prose_project/docs/manuscript/con
 **Symptom**: The rendered PDF contains a literal `{{TOKEN_NAME}}` string.
 
 **Cause**: Phase 2 did not run, failed silently, or the token is not defined
-in `src/manuscript_variables.py::ManuscriptVariables`.
+in `src/manuscript/manuscript_variables.py::ManuscriptVariables`.
 
 **Fix**:
 ```bash
 # Confirm the JSON exists
-ls projects/working/template_prose_project/output/data/manuscript_variables.json
+ls projects/templates/template_prose_project/output/data/manuscript_variables.json
 
 # Re-run Phase 2
-uv run python projects/working/template_prose_project/scripts/z_generate_manuscript_variables.py
+uv run python projects/templates/template_prose_project/scripts/z_generate_manuscript_variables.py
 
 # Detect remaining unresolved tokens
-grep -r "{{" projects/working/template_prose_project/output/manuscript/ | grep -v ".json"
+grep -r "{{" projects/templates/template_prose_project/output/manuscript/ | grep -v ".json"
 ```
 
 ### BibTeX citation error / PDF fails to compile
 
 **Symptom**: XeLaTeX exits with a BibTeX error or undefined citation key.
 
-**Cause**: Either a malformed entry in `docs/manuscript/references.bib`
+**Cause**: Either a malformed entry in `manuscript/references.bib`
 (unclosed braces, duplicate keys, missing required fields) or a `[@key]`
 reference in the prose with no matching entry.
 
 **Fix**: Run the bibliography validator first:
 ```bash
 uv run python -m infrastructure.reference.citation.cli validate \
-    projects/working/template_prose_project/docs/manuscript/references.bib --strict
+    projects/templates/template_prose_project/manuscript/references.bib --strict
 ```
 
 If `bibliography_consistency` failed in Phase 1, `output/checks.json`
 will list missing keys under `details.missing` — add them to
-`docs/manuscript/references.bib` (this project never auto-populates the bib;
+`manuscript/references.bib` (this project never auto-populates the bib;
 manual curation is intentional).
 
 ### FKGL out of band
@@ -224,9 +225,9 @@ manual curation is intentional).
 **Fix**:
 1. **Too high (dense prose)**: shorten sentences, replace polysyllabic
    words with simpler synonyms, split paragraphs.
-2. **Too low (over-simple)**: verify `docs/manuscript/` contains the actual
+2. **Too low (over-simple)**: verify `manuscript/` contains the actual
    prose, not placeholder text.
-3. Or widen the band in `docs/manuscript/config.yaml`.
+3. Or widen the band in `manuscript/config.yaml`.
 
 See [`troubleshooting.md`](troubleshooting.md) for the diagnostic flowchart.
 
@@ -235,16 +236,16 @@ See [`troubleshooting.md`](troubleshooting.md) for the diagnostic flowchart.
 **Symptom**: `y_generate_prose_figures.py` fails with a Tk/Qt backend error.
 
 **Cause**: The shell environment is overriding the `MPLBACKEND` variable
-that `src/figures.py` sets at import time.
+that `src/figures/figures.py` sets at import time.
 
 **Fix**:
 ```bash
 unset MPLBACKEND
-uv run python projects/working/template_prose_project/scripts/y_generate_prose_figures.py
+uv run python projects/templates/template_prose_project/scripts/y_generate_prose_figures.py
 ```
 
 `tests/conftest.py` pins `MPLBACKEND=Agg` for the test suite; the figure
-script does the same at import time of `src/figures.py`.
+script does the same at import time of `src/figures/figures.py`.
 
 ### Phase 2 runs before Phase 1
 

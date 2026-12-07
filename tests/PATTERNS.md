@@ -34,7 +34,7 @@ def test_check_against_real_manuscript(tmp_path: Path):
         encoding="utf-8",
     )
     (manuscript_dir / "references.bib").write_text(
-        '@article{smith2020, title={A}, author={Smith, J.}, year={2020}}\n',
+        "@article{smith2020, title={A}, author={Smith, J.}, year={2020}}\n",
         encoding="utf-8",
     )
 
@@ -58,14 +58,14 @@ def test_check_against_real_manuscript(tmp_path: Path):
 Tests covering `_check_bibliography` (which emits
 `CheckResult(name="bibliography_consistency")`) write small but valid
 `.bib` files and `_check_bibliography` parses them via
-`src/prose_facade.parse_bib_keys`:
+`src/pipeline/prose_facade.parse_bib_keys`:
 
 ```python
 def _write_bib(path: Path, entries: dict[str, dict[str, str]]) -> Path:
     """Write a minimal BibTeX file. Keys → fields → values."""
     parts = []
     for key, fields in entries.items():
-        field_str = ", ".join(f'{k}={{{v}}}' for k, v in fields.items())
+        field_str = ", ".join(f"{k}={{{v}}}" for k, v in fields.items())
         parts.append(f"@article{{{key}, {field_str}}}\n")
     path.write_text("".join(parts), encoding="utf-8")
     return path
@@ -87,8 +87,10 @@ def test_run_prose_pipeline_offline(tmp_path: Path):
         [
             sys.executable,
             str(PROJECT_ROOT / "scripts" / "run_prose_pipeline.py"),
-            "--config", str(iso / "manuscript" / "config.yaml"),
-            "--project-root", str(iso),
+            "--config",
+            str(iso / "manuscript" / "config.yaml"),
+            "--project-root",
+            str(iso),
         ],
         cwd=REPO_ROOT,
         capture_output=True,
@@ -98,13 +100,13 @@ def test_run_prose_pipeline_offline(tmp_path: Path):
     assert (iso / "output" / "manuscript_report.json").exists()
 ```
 
-The `_setup_isolated(tmp_path)` helper copies the bundled `docs/manuscript/`
+The `_setup_isolated(tmp_path)` helper copies the bundled `manuscript/`
 into a clean tree so subprocess tests never write into the project's
 own `output/`.
 
 ## Test Class Organisation
 
-Actual class inventory of `tests/test_pipeline.py` (the largest test
+Actual class inventory of `tests/pipeline/test_pipeline.py` (the largest test
 file in this project):
 
 | Class | Covers |
@@ -119,18 +121,14 @@ file in this project):
 | `TestNegativeControls` | negative controls: failure-path `all_passed`/`to_dict`, exact boundary values, checks-JSON-on-failure, all-disabled registry, missing-bib-with-both-flags-false |
 
 Other test files use the same `Test<Concept>` convention:
-`tests/test_config.py` (free functions, no class), `tests/test_figures.py`
-(free functions), `tests/test_manuscript_variables.py` (free functions),
-`tests/test_pipeline_integration.py` (one end-to-end test on the bundled
-manuscript), `tests/test_report.py` (free functions),
-`tests/test_scripts.py` (subprocess invocations),
-`tests/test_prose_facade.py` (one class per helper),
-`tests/test_claim_ledger.py`, `tests/test_llm_review.py`,
-`tests/test_manuscript_structure.py`, and `tests/test_report_schema.py`
-(free functions).
+`tests/pipeline/test_config.py` (free functions, no class), `tests/figures/test_figures.py`
+(free functions), `tests/manuscript/test_manuscript_variables.py` (free functions),
+`tests/pipeline/test_pipeline_integration.py` (one end-to-end test on the bundled
+manuscript), `tests/manuscript/test_report.py` (free functions),
+`tests/pipeline/test_scripts.py` (subprocess invocations).
 
-Method naming: `test_<what_is_being_tested>`; add a docstring when the
-intent is not obvious from the name.
+Method naming: `test_<what_is_being_tested>` and every test method has
+a docstring.
 
 ## Parametrize Usage
 
@@ -186,7 +184,7 @@ uv run pytest projects/templates/template_prose_project/tests/ \
 ```
 
 Live count + achieved coverage are tracked in
-[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/_generated/COUNTS.md).
+[`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md).
 Do not delete tests to make a coverage number work — fix the gap.
 
 ## Determinism
@@ -201,7 +199,7 @@ Do not delete tests to make a coverage number work — fix the gap.
 ## Integration Test
 
 `test_pipeline_integration.py::test_bundled_manuscript_runs` is the
-end-to-end fixture. It copies the project's `docs/manuscript/` into a
+end-to-end fixture. It copies the project's `manuscript/` into a
 temporary location, runs `run_prose_pipeline`, and asserts on file
 existence and shape (not exact value) so the test remains stable
 across editorial revisions of the bundled prose.

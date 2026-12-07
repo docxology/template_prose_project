@@ -3,7 +3,7 @@
 paper:
   title: "Editorial Quality at Scale: A Reproducible Prose-Review Pipeline"
   subtitle: "Readability, structural, and citation-density gating for research manuscripts"
-  version: "0.4.2"
+  version: "0.5.0"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -13,6 +13,10 @@ authors:
     corresponding: true
 
 publication:
+  release_status: "unreleased"
+  intended_version: "0.5.0"
+  platform_version: "5.2.0"
+  last_published_version: "0.4.2"
   doi: "10.5281/zenodo.20417104" # Concept DOI — stable citation
   version_doi: "10.5281/zenodo.20932047" # Latest Zenodo deposit
   version_record: "https://zenodo.org/records/20932047"
@@ -44,7 +48,7 @@ metadata:
   language: "en"
 
 # Path to the manuscript directory, relative to project root.
-manuscript_dir: "docs/manuscript"
+manuscript_dir: "manuscript"
 
 # ---------------------------------------------------------------------------
 # Render format toggles. Five booleans gate the corresponding renderer in
@@ -64,7 +68,7 @@ render:
 # ---------------------------------------------------------------------------
 # Prose-analysis thresholds.
 #
-# Every knob below has a documented default in src/config.py
+# Every knob below has a documented default in src/pipeline/config.py
 # (ProseAnalysisConfig). Sensible bounds are noted inline; the pipeline
 # does not enforce hard min/max but values outside the suggested range
 # will produce noisy or meaningless reports.
@@ -105,7 +109,7 @@ prose:
 # Bibliography cross-check.
 # ---------------------------------------------------------------------------
 bibliography:
-  references_path: "docs/manuscript/references.bib"
+  references_path: "manuscript/references.bib"
   fail_on_missing: true   # cited [@key] not in bib → fail
   fail_on_unused: false   # bib entry never cited → warn only
 
@@ -130,4 +134,4 @@ llm:
     enabled: false
     provider: local_transcript
     model: ""
-    transcript_path: output/llm_review.json
+    transcript_path: output/.pipeline/prose_review/latest.json
