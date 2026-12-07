@@ -29,13 +29,13 @@ Every cited key is matched against the BibTeX file at `bibliography.references_p
 | `fail_on_unused: true` | Bib entries that are never cited fail the check. |
 | `fail_on_unused: false` | Unused entries are warned but do not fail. |
 
-The check compares the cited keys from the `ManuscriptReport` against the BibTeX keys returned by `src.prose_facade.parse_bib_keys` — a deliberately minimal regex that skips `@comment` blocks. (Forks that need dialect-complete BibTeX parsing can swap in [`infrastructure.reference.citation.parse_bibfile`](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/infrastructure/reference/citation/SKILL.md) at the script layer; the exemplar's own gate does not require it.)
+The check compares the cited keys from the `ManuscriptReport` against the BibTeX keys returned by `src.pipeline.prose_facade.parse_bib_keys` — a deliberately minimal regex that skips `@comment` blocks. (Forks that need dialect-complete BibTeX parsing can swap in [`infrastructure.reference.citation.parse_bibfile`](../../../../infrastructure/reference/citation/SKILL.md) at the script layer; the exemplar's own gate does not require it.)
 
 ## Evaluate
 
 The report runs through a set of pure check functions:
 
-* `_check_grade_level` — checks the manuscript-wide weighted average FKGL against the lower bound `target_grade_level_min` and upper bound `target_grade_level_max`.
+* `_check_grade_level` — the manuscript-wide weighted average FKGL falls within [`target_grade_level_min`, `target_grade_level_max`].
 * `_check_citation_density` — citations per 1000 words ≥ `citation_density_min_per_1000`.
 * `_check_no_skipped_levels` — no file uses a skipped heading level (when `prose.forbid_skipped_levels: true`).
 * `_check_h1_per_file` — every file has an H1 (when `prose.require_h1_per_section: true`).
@@ -43,11 +43,11 @@ The report runs through a set of pure check functions:
 
 Each check produces a `CheckResult(passed, message, details)`; the run's `all_passed` flag is the conjunction.
 
-The thresholds each check applies come from `docs/manuscript/config.yaml`. A `prose.preset` key (`lenient` for the bundled exemplar; `strict` in `config.yaml.example`) seeds the defaults for any knob the YAML does not set explicitly, so a fork can adopt a named editorial profile in one line and override individual knobs afterwards.
+The thresholds each check applies come from `manuscript/config.yaml`. A `prose.preset` key (`lenient` for the bundled exemplar; `strict` in `config.yaml.example`) seeds the defaults for any knob the YAML does not set explicitly, so a fork can adopt a named editorial profile in one line and override individual knobs afterwards.
 
 ## Render
 
-`src/report.py::write_review_report` writes a markdown file with:
+`src/manuscript/report.py::write_review_report` writes a markdown file with:
 
 * Top-line counts (files, words, sentences, paragraphs, averages).
 * A pass/fail table for every check.
@@ -64,9 +64,10 @@ stages always see a fresh review):
   `output/evidence_summary.json` (versioned diagnostic-only evidence), and
   `output/run_summary.json` (one-line metadata).
 * `scripts/y_generate_prose_figures.py` reads `manuscript_report.json`
-  and writes three files in `output/figures/`: `section_word_counts.png`,
-  `readability_metrics.png`, and `citation_density.png`.
+  and writes `output/figures/section_word_counts.png`,
+  `output/figures/readability_metrics.png`, and
+  `output/figures/citation_density.png`.
 * `scripts/z_generate_manuscript_variables.py` reads `manuscript_report.json`
   + `config.yaml` and writes `output/data/manuscript_variables.json`
   along with a resolved manuscript tree under `output/manuscript/`.
-* `docs/manuscript/references.bib` is **not** modified by this pipeline — the prose project does not generate citations, only validates them.
+* `manuscript/references.bib` is **not** modified by this pipeline — the prose project does not generate citations, only validates them.

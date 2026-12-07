@@ -33,20 +33,26 @@ Reading order is mandatory, not advisory. Each document gates a category of acti
 
 ## Rule 2: Coverage Gate — ≥90% on `src/`
 
-The test suite covers `tests/test_config.py`, `tests/test_figures.py`,
-`tests/test_manuscript_variables.py`, `tests/test_pipeline.py`,
-`tests/test_pipeline_integration.py`, `tests/test_prose_facade.py`,
-`tests/test_report.py`, `tests/test_scripts.py`,
-`tests/test_claim_ledger.py`, `tests/test_llm_review.py`,
-`tests/test_manuscript_structure.py`, and `tests/test_report_schema.py`.
-The branch coverage floor is **90%**. Measure collection and coverage for this
-checkout using the pinned runner. Template's generated counts describe its
-bundled exemplars.
-[Standalone test command](quickstart.md#check-sources-and-generate-analysis) ·
-[Bundled counts](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/_generated/COUNTS.md)
+The test suite covers `tests/pipeline/test_config.py`, `tests/figures/test_figures.py`,
+`tests/manuscript/test_manuscript_variables.py`, `tests/pipeline/test_pipeline.py`,
+`tests/pipeline/test_pipeline_integration.py`, `tests/pipeline/test_prose_facade.py`,
+`tests/manuscript/test_report.py`, and `tests/pipeline/test_scripts.py`. Live test count +
+achieved coverage are tracked in
+[`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md) —
+do not hardcode either number in prose. The gate is **90%**
+(`fail_under = 90` in the project's own `pyproject.toml` and at the root
+pipeline; both gate the same number).
 
 Before modifying any file in `src/`, count the existing tests for the function
-you are changing. Run the standalone test command again after modifying it.
+you are changing. After modifying, run:
+
+```bash
+uv run pytest projects/templates/template_prose_project/tests/ \
+    --cov=projects/templates/template_prose_project/src \
+    --cov-fail-under=90 \
+    --cov-report=term-missing \
+    -v
+```
 
 Do not delete tests to make a coverage number work — fix the gap.
 
@@ -61,19 +67,19 @@ sub-module level inside `src/`:
 
 | File | May call infrastructure operations | Notes |
 |---|---|---|
-| `src/pipeline/` | **No** — pure check evaluation over the pre-analysed report | Zero `infrastructure` imports; the bibliography cross-check uses `src.prose_facade.parse_bib_keys` |
-| `src/figures.py` | **No** — plots over the project-owned `ManuscriptReportLike` Protocol | Must not re-implement analysis — plot only over a typed report |
-| `src/report.py` | **Yes** — via `src.prose_facade.{ManuscriptReportLike, render_outline}` (project-owned Protocol + pure helper) | No `analyze_*`, no `parse_*`, no I/O into infrastructure |
-| `src/prose_facade.py` | **No** — zero `infrastructure` imports by design | Project-owned report Protocols plus `render_outline`/`parse_bib_keys`; decouples `src/` from `infrastructure.prose`/`infrastructure.reference` internals |
-| `src/manuscript_variables.py` | **No** — `load_report_payload` reads raw JSON only | `infrastructure.rendering.manuscript_injection` is called by `scripts/z_generate_manuscript_variables.py`, not from `src/` |
+| `src/pipeline/` | **No** — pure check evaluation over the pre-analysed report | Zero `infrastructure` imports; the bibliography cross-check uses `src.pipeline.prose_facade.parse_bib_keys` |
+| `src/figures/figures.py` | **No** — plots over the project-owned `ManuscriptReportLike` Protocol | Must not re-implement analysis — plot only over a typed report |
+| `src/manuscript/report.py` | **Yes** — via `src.pipeline.prose_facade.{ManuscriptReportLike, render_outline}` (project-owned Protocol + pure helper) | No `analyze_*`, no `parse_*`, no I/O into infrastructure |
+| `src/pipeline/prose_facade.py` | **No** — zero `infrastructure` imports by design | Project-owned report Protocols plus `render_outline`/`parse_bib_keys`; decouples `src/` from `infrastructure.prose`/`infrastructure.reference` internals |
+| `src/manuscript/manuscript_variables.py` | **No** — `load_report_payload` reads raw JSON only | `infrastructure.rendering.manuscript_injection` is called by `scripts/z_generate_manuscript_variables.py`, not from `src/` |
 | `scripts/run_prose_pipeline.py` | **Yes** — `infrastructure.prose.analyze_manuscript` produces the `ManuscriptReport` before calling `src.pipeline.run_prose_pipeline` | No inline analysis logic |
-| `scripts/y_generate_prose_figures.py` | **Yes** — `infrastructure.prose.report.load_report_json` rehydrates a typed `ManuscriptReport` before calling `src/figures.py` | No inline analysis logic |
-| `src/config.py` | No | Pure YAML loading + dataclasses |
+| `scripts/y_generate_prose_figures.py` | **Yes** — `infrastructure.prose.report.load_report_json` rehydrates a typed `ManuscriptReport` before calling `src/figures/figures.py` | No inline analysis logic |
+| `src/pipeline/config.py` | No | Pure YAML loading + dataclasses |
 | `scripts/z_generate_manuscript_variables.py` | **Yes** — `infrastructure.rendering.manuscript_injection.write_resolved_manuscript_tree` for the token-substituted tree | No inline analysis logic |
 
 **The boundary test**: if you find yourself writing a regex over
 manuscript prose, computing readability, or parsing BibTeX inside `scripts/`
-or inside `src/figures.py`, stop. That work belongs in `infrastructure/prose/`
+or inside `src/figures/figures.py`, stop. That work belongs in `infrastructure/prose/`
 or (for dialect-complete parsing) `infrastructure/reference/`, called from
 the scripts layer.
 
@@ -81,7 +87,7 @@ the scripts layer.
 
 ## Rule 4: "Show, Not Tell" Documentation
 
-When updating `docs/manuscript/` files, use explicit, verifiable references instead
+When updating `manuscript/` files, use explicit, verifiable references instead
 of vague descriptions.
 
 **BAD** (vague, unverifiable):
@@ -91,11 +97,11 @@ The pipeline analyses the manuscript using standard readability metrics.
 
 **GOOD** (concrete, linkable):
 ```markdown
-`scripts/run_prose_pipeline.py` calls
+`projects/templates/template_prose_project/scripts/run_prose_pipeline.py` calls
 `infrastructure.prose.analyze_manuscript` to compute Flesch-Kincaid Grade
 Level, Flesch Reading Ease, and Gunning Fog from the files under
-`docs/manuscript/`, then validates citations against `docs/manuscript/references.bib`
-via `src/prose_facade.parse_bib_keys` (`src/pipeline/__init__.py::run_prose_pipeline`
+`manuscript/`, then validates citations against `manuscript/references.bib`
+via `src/pipeline/prose_facade.parse_bib_keys` (`src/pipeline/__init__.py::run_prose_pipeline`
 evaluates the configured checks).
 ```
 
@@ -108,8 +114,8 @@ The bibliography is automatically validated.
 ```markdown
 `_check_bibliography` in `src/pipeline/checks.py` cross-references the
 `[@key]` citations extracted by `infrastructure.prose` against the keys
-returned by `src/prose_facade.parse_bib_keys` (a minimal regex over
-`docs/manuscript/references.bib` that skips `@comment` blocks), emitting a
+returned by `src/pipeline/prose_facade.parse_bib_keys` (a minimal regex over
+`manuscript/references.bib` that skips `@comment` blocks), emitting a
 `CheckResult` with `name="bibliography_consistency"` whose
 `details.missing` lists unmatched keys.
 ```
@@ -118,16 +124,16 @@ returned by `src/prose_facade.parse_bib_keys` (a minimal regex over
 
 ## Rule 5: Determinism Policy
 
-Every threshold and toggle lives in `docs/manuscript/config.yaml`. There are no
+Every threshold and toggle lives in `manuscript/config.yaml`. There are no
 random draws anywhere in `src/` or `scripts/`. Two requirements apply:
 
 1. **Configuration is the single source of truth.** Do not hard-code a
    threshold (e.g. `if grade > 18`) anywhere; read it from
-   `ProseAnalysisConfig` (`src/config.py`).
+   `ProseAnalysisConfig` (`src/pipeline/config.py`).
 2. **Outputs are reproducible byte-for-byte for a given configuration and
    manuscript.** `output/manuscript_report.json`, `output/checks.json`,
    `output/run_summary.json`, and the figure PNGs are stable across runs
-   when nothing under `docs/manuscript/` changes.
+   when nothing under `manuscript/` changes.
 
 If you need to introduce randomness for any reason, document the seed in
 the call site and assert against bounds, not exact values, in tests.
@@ -140,7 +146,7 @@ the call site and assert against bounds, not exact values, in tests.
   `src/`, `scripts/`, `tests/` — zero-mock policy, infrastructure delegation,
   thin orchestrator, error-message format, type hints.
 - **[`syntax_guide.md`](syntax_guide.md)** governs Markdown under
-  `docs/manuscript/` — `{{TOKEN}}` injection, `[@sec:…]` Pandoc-crossref section
+  `manuscript/` — `{{TOKEN}}` injection, `[@sec:…]` Pandoc-crossref section
   references, citation syntax, code-block tagging.
 
 Do not apply code-style rules to manuscript prose, and do not apply manuscript
@@ -150,20 +156,19 @@ syntax rules to Python source.
 
 ## Rule 7: `output/` Is Disposable — Never Edit Generated Files
 
-The pipeline generates `output/` in the registered working checkout. Start from
-a fresh output directory and keep the standalone repository's published snapshot
-as evidence. Change the producer to update a generated file.
-[Pinned runner setup](quickstart.md#set-up-the-pinned-runner)
+The entire `projects/templates/template_prose_project/output/` tree is written by the
+pipeline and overwritten on every run. Editing a file in `output/` has zero
+lasting effect and will confuse future agents.
 
 If you need to change what a generated file contains, change the **generator**:
 - To change `output/manuscript_report.json` → modify `infrastructure.prose`
   or the wiring in `src/pipeline/`.
 - To change `output/checks.json` → add or adjust a `_check_<name>` function
   in `src/pipeline/`.
-- To change `output/review_report.md` → modify `src/report.py`.
-- To change `output/figures/*.png` → modify `src/figures.py`.
+- To change `output/review_report.md` → modify `src/manuscript/report.py`.
+- To change `output/figures/*.png` → modify `src/figures/figures.py`.
 - To change `output/manuscript/*.md` (token-substituted copies) → modify the
-  template under `docs/manuscript/` and/or `src/manuscript_variables.py`.
+  template under `manuscript/` and/or `src/manuscript/manuscript_variables.py`.
 - To change `output/pdf/template_prose_project_combined.pdf` → modify the
   manuscript source files, then re-render.
 
@@ -174,23 +179,25 @@ producer/consumer table.
 
 ## Verification Checklist
 
-Complete all three checks before submitting any change. Use the pinned runner
-root and the `$project` path from its working-checkout setup.
+Run all three commands before submitting any change to this project:
 
-1. Run the Quickstart's pytest command. Confirm that it collected tests and met
-   the 90% branch coverage floor. [Test command](quickstart.md#check-sources-and-generate-analysis)
-2. Scan the registered checkout's Python tests for mocks.
+```bash
+# 1. Tests pass and coverage gate is met
+uv run pytest projects/templates/template_prose_project/tests/ \
+    --cov=projects/templates/template_prose_project/src \
+    --cov-fail-under=90 -q
 
-   ```sh
-   grep -rEn --include='*.py' 'unittest\.mock|MagicMock|@patch|create_autospec' "$project/tests"
-   ```
+# 2. No mocks exist anywhere in tests/
+grep -r "unittest.mock\|MagicMock\|@patch\|create_autospec" \
+    projects/templates/template_prose_project/tests/ || echo "Clean — no mocks found"
 
-3. Scan the registered checkout's domain code for infrastructure imports.
+# 3. No infrastructure analysis calls outside the scripts seam
+grep -nE "analyze_manuscript|parse_bibfile|write_report" \
+    projects/templates/template_prose_project/src/figures/figures.py \
+    projects/templates/template_prose_project/src/manuscript/report.py \
+    projects/templates/template_prose_project/src/manuscript/manuscript_variables.py \
+    projects/templates/template_prose_project/src/pipeline/config.py \
+    || echo "Clean — only the scripts layer performs infrastructure operations"
+```
 
-   ```sh
-   grep -rEn --include='*.py' '^[[:space:]]*(from|import)[[:space:]]+infrastructure([[:space:].,]|$)' "$project/src"
-   ```
-
-Run each `grep` check separately. Exit status 1 means no matches. A match is a
-violation. A missing directory or other `grep` error must be resolved before
-submitting.
+All three must produce zero violations (or the "Clean" message for checks 2 and 3).

@@ -1,70 +1,88 @@
-# Run the prose review and render the manuscript
+# Quickstart
 
-The standalone checkout contains the editable sources and a tracked output snapshot. Use the steps below to build the exact checkout you are reviewing. Register it with the pinned Python runner to review the manuscript before installing the reader tools. The manuscript starts at [`docs/manuscript/`](manuscript/README.md).
 
-## Set up the pinned runner
+## 1. Prepare the selected environment
 
-Install Git and uv and use Python 3.14 or later. Set `PROSE_CHECKOUT` to the absolute path of a clean checkout of this repository at the commit to build. Run these commands from a directory where you can clone the template:
+For an independent project, follow the genuine SDK-wheel recipe in
+[STANDALONE.md](../STANDALONE.md#standalone-environment). For a canonical monorepo
+checkout, prepare Root and the project's own development environment through the
+[shared run surface](https://github.com/docxology/template/blob/main/projects/README.md#run-surface),
+then enter `projects/templates/template_prose_project/`.
 
-```sh
-git clone https://github.com/docxology/template.git prose-template-runner
-cd prose-template-runner
-git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
-uv sync --locked
+Sections 2, 3, 5 and 6 run from that prepared project root with
+`.venv/bin/python`. Initial dependency installation may need network access;
+fixture-backed editorial checks are distinct from live review and publication.
 
-project=projects/working/template_prose_project
-mkdir -p projects/working
-git -C "$PROSE_CHECKOUT" worktree add --detach "$PWD/$project" HEAD
-# Move aside any snapshot in the disposable working checkout.
-if [ -d "$project/output" ]; then
-  mv "$project/output" "$(mktemp -d)/published-output"
-fi
+## 2. Run the orchestrator
+
+```bash
+.venv/bin/python scripts/run_prose_pipeline.py
 ```
 
-These commands use the pinned runner’s lock for analysis and rendering.
-The standalone [project lock](../uv.lock) supports wheel-only dependency
-installs on stock CPython 3.14 and 3.15 on Linux x86-64.
+Reads `manuscript/config.yaml`, runs prose analysis on
+`manuscript/*.md`, validates `manuscript/references.bib`, and writes:
 
-## Check sources and generate analysis
+* `output/manuscript_report.json`
+* `output/checks.json`
+* `output/review_report.md`
+* `output/run_summary.json`
 
-From the pinned template root, run the strict review first:
+## 3. Generate figures + variables
 
-```sh
-uv run --no-sync python "$project/scripts/run_prose_pipeline.py" --strict
+```bash
+.venv/bin/python scripts/y_generate_prose_figures.py
+.venv/bin/python scripts/z_generate_manuscript_variables.py
 ```
 
-Use the same locked environment to test the project and prepare its figures and manuscript variables:
+Outputs:
 
-```sh
-uv run --no-sync pytest "$project/tests" \
-  --cov="$project/src" --cov-fail-under=90
-uv run --no-sync python "$project/scripts/y_generate_prose_figures.py"
-uv run --no-sync python "$project/scripts/z_generate_manuscript_variables.py"
+* `output/figures/section_word_counts.png`
+* `output/figures/readability_metrics.png`
+* `output/figures/citation_density.png`
+* `output/data/manuscript_variables.json`
+
+## 4. Run under the full pipeline
+
+This is a separate monorepo operation, not a standalone script. Return to the
+prepared monorepo root and follow the
+[dispatch contract](https://github.com/docxology/template/blob/main/docs/RUN_GUIDE.md).
+
+```bash
+./run.sh --project templates/template_prose_project --pipeline --mode core
 ```
 
-The strict review reads [`config.yaml`](manuscript/config.yaml) and the [bibliography](manuscript/references.bib), then writes the review report and JSON checks under project-local `output/`. The next two scripts generate three diagnostic PNGs and hydrate the abstract variables in `output/manuscript/`. Edit `prose` and `bibliography` in `config.yaml` to tune the checks, and rerun all three scripts after changing the manuscript.
+The selected core DAG includes tests, discovered analysis, rendering, validation
+and copying. Rendering has its own prepared system-tool requirements; a local
+editorial report is not PDF, scientific, native or publication acceptance.
+Canonical public outputs can be tracked evidence: preserve retained snapshots
+and immutable receipts rather than treating every `output/` tree as disposable.
 
-## Render and validate
+## 5. Tighten thresholds
 
-Install Node.js with npm, Pandoc, a version-compatible `pandoc-crossref` on `PATH`, and XeLaTeX with the [pinned runner's TeX packages](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/startup-and-setup.md#install-missing-tools). From the same runner root, install the locked JavaScript tools and the browser for Mermaid:
+To enforce a stricter grade-level band:
 
-```sh
-npm ci
-export PATH="$PWD/node_modules/.bin:$PATH"
-npx --no-install puppeteer browsers install chrome-headless-shell
+```yaml
+prose:
+  target_grade_level_min: 12.0
+  target_grade_level_max: 16.0
+  citation_density_min_per_1000: 8.0
 ```
 
-To use system Chromium, run `PUPPETEER_SKIP_DOWNLOAD=1 npm ci` instead of the two install commands, keep the `PATH` update, and export `PUPPETEER_EXECUTABLE_PATH` with the Chromium executable path. The pinned Mermaid runner rejects JavaScript overrides. Run in a shell without `NODE_PATH` or `NODE_OPTIONS` set.
+Then run with `--strict`:
 
-```sh
-uv run python scripts/pipeline/stage_03_render.py --project working/template_prose_project
-uv run python scripts/pipeline/stage_04_validate.py --project working/template_prose_project
+```bash
+.venv/bin/python scripts/run_prose_pipeline.py --strict
 ```
 
-Open `$project/output/pdf/template_prose_project_combined.pdf` and `$project/output/web/index.html`. Check the hydrated abstract, numbered sections, and bibliography in both readers. In the PDF, verify the running page numbers and both Mermaid figures in Pipeline Internals. Stage 03 should report `Rendered 2 inline Mermaid diagram(s) for PDF output`. If the PDF shows Mermaid source, follow [Mermaid troubleshooting](troubleshooting.md#mermaid-diagrams-appear-as-source-in-the-pdf). The three prose diagnostic plots are standalone files in `output/figures/`. Inspect `output/slides/` for the enabled per-section slide PDFs and `output/reports/validation_report.json` and `output/reports/rendered_provenance.json` for validation and build provenance. See the [output inventory](output_conventions.md) for each file's producer.
+The script exits nonzero if a configured check fails; inspect the actual report.
 
-From the project checkout, run `git diff --check` and check Markdown navigation offline with Lychee:
+## 6. Complete own test suite
 
-```sh
-lychee --offline README.md STANDALONE.md AGENTS.md 'docs/**/*.md'
+From the prepared project root:
+
+```bash
+.venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
 ```
+
+The suite uses offline fixtures after dependency preparation. No fixed duration
+or passing outcome is promised; inspect collection, failures and coverage.

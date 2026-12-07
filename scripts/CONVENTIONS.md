@@ -11,9 +11,10 @@ delegation.
 Scripts **coordinate**; they never **analyze**:
 
 ```python
-# CORRECT — script loads config and calls into src/
-from src.config import load_project_config
-from src.pipeline import run_prose_pipeline
+# CORRECT — script loads config and calls into src/template_prose_project/
+from template_prose_project.pipeline.config import load_project_config
+from template_prose_project.pipeline import run_prose_pipeline
+
 
 def main() -> int:
     args = parse_args()
@@ -27,16 +28,16 @@ def main() -> int:
 ```python
 # WRONG — script implements analysis inline
 def main():
-    config = yaml.safe_load(Path("docs/manuscript/config.yaml").read_text())
-    text = (Path("docs/manuscript") / "00_abstract.md").read_text()
-    words = len(re.findall(r"\b\w+\b", text))   # BAD — analysis in script
+    config = yaml.safe_load(Path("manuscript/config.yaml").read_text())
+    text = (Path("manuscript") / "00_abstract.md").read_text()
+    words = len(re.findall(r"\b\w+\b", text))  # BAD — analysis in script
     if words < 100:
         sys.exit(1)
 ```
 
 If a script line evaluates a manuscript property (readability,
 heading hierarchy, citation density, BibTeX coverage), the work belongs
-in `src/pipeline/checks.py` as a `_check_<name>` function — write it there and
+in `src/template_prose_project/pipeline/checks.py` as a `_check_<name>` function — write it there and
 test it.
 
 ## File Naming Convention
@@ -65,18 +66,18 @@ import json
 import logging
 
 # 2. Third-party
-# (this project does not use numpy in scripts; figures.py uses matplotlib via src/)
+# (this project does not use numpy in scripts; figures.py uses matplotlib via src/template_prose_project/)
 
 # 3. Path bootstrapping (per project — not a uv workspace member)
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-REPO_ROOT = PROJECT_ROOT.parents[2]   # project lives at projects/templates/<name>/
+REPO_ROOT = PROJECT_ROOT.parent.parent
 for p in (REPO_ROOT, PROJECT_ROOT, PROJECT_ROOT / "src"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
 # 4. Project source imports
-from src.config import load_project_config
-from src.pipeline import run_prose_pipeline
+from template_prose_project.pipeline.config import load_project_config
+from template_prose_project.pipeline import run_prose_pipeline
 
 # 5. Infrastructure import
 from infrastructure.core.logging.utils import get_logger
@@ -113,7 +114,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path("projects/templates/template_prose_project/docs/manuscript/config.yaml"),
+        default=Path("projects/templates/template_prose_project/manuscript/config.yaml"),
         help="Path to project config YAML.",
     )
     parser.add_argument(
@@ -131,7 +132,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 ```
 
 The `--project-root` flag is what makes `test_scripts.py` able to run
-the script against an isolated `tmp_path` copy of `docs/manuscript/` without
+the script against an isolated `tmp_path` copy of `manuscript/` without
 touching the project's real `output/`.
 
 ## Output Layout
@@ -180,7 +181,7 @@ except FileNotFoundError as e:
 
 Before submitting a new or modified script:
 
-- [ ] All analysis lives in `src/pipeline/` or `infrastructure/`, not
+- [ ] All analysis lives in `src/template_prose_project/pipeline/` or `infrastructure/`, not
   in the script.
 - [ ] Uses `logger`, never bare `print()` (except for stdout output paths
   consumed by the pipeline manifest collector).
@@ -189,7 +190,7 @@ Before submitting a new or modified script:
 - [ ] Writes output under the documented layout above.
 - [ ] Supports `--project-root` for test isolation.
 - [ ] Returns/sets the documented exit code.
-- [ ] Has a subprocess test in `tests/test_scripts.py`.
+- [ ] Has a subprocess test in `tests/pipeline/test_scripts.py`.
 
 ## See Also
 

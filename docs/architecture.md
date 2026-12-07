@@ -10,12 +10,12 @@ flowchart TB
     end
 
     subgraph L2 [Layer 2 - Project orchestration]
-        CFG["src/config.py<br/>typed YAML loader"]
+        CFG["src/pipeline/config.py<br/>typed YAML loader"]
         PIPE["src/pipeline/<br/>read → analyse → check"]
-        FIG["src/figures.py<br/>matplotlib renderers"]
-        MV["src/manuscript_variables.py<br/>abstract substitution"]
-        REP["src/report.py<br/>markdown review report"]
-        PF["src/prose_facade.py<br/>report Protocols · render_outline · parse_bib_keys"]
+        FIG["src/figures/figures.py<br/>matplotlib renderers"]
+        MV["src/manuscript/manuscript_variables.py<br/>abstract substitution"]
+        REP["src/manuscript/report.py<br/>markdown review report"]
+        PF["src/pipeline/prose_facade.py<br/>report Protocols · render_outline · parse_bib_keys"]
     end
 
     subgraph SCR [Thin orchestrators]
@@ -46,9 +46,9 @@ sequenceDiagram
     participant CFG as load_project_config
     participant PROSE as infrastructure.prose
     participant PIPE as run_prose_pipeline (src/pipeline)
-    participant PF as src/prose_facade.parse_bib_keys
+    participant PF as src/pipeline/prose_facade.parse_bib_keys
     participant FS as Filesystem
-    participant REP as write_review_report (src/report)
+    participant REP as write_review_report (src/template_prose_project/manuscript/report)
 
     CLI->>CFG: load_project_config(yaml)
     CFG-->>CLI: ProjectConfig
@@ -71,7 +71,7 @@ prose-review, and literature-discovery paths:
 
 | Project | Workflow | Algorithm? | Mutates `references.bib`? |
 |---|---|---|---|
-| `template_code_project` | Numerical experiment + analysis | yes (`src/optimizer.py`) | no |
+| `template_code_project` | Numerical experiment + analysis | yes (`src/template_code_project/core/optimizer.py`) | no |
 | `template_prose_project` | Editorial review (readability + structure + bibliography) | no | no (read-only validation) |
 | `template_search_project` | Literature discovery → BibTeX → LLM synthesis | no | yes (auto-populates) |
 

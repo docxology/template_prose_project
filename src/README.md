@@ -21,19 +21,16 @@ flowchart LR
 ## Quick start
 
 Programmatic use (the scripts in `scripts/` wire these calls to the
-filesystem; `src/` must be importable, e.g. under the project's
-`[tool.pytest.ini_options] pythonpath`):
+filesystem; install the project package with `uv sync --locked` first):
 
 ```python
 from infrastructure.prose import analyze_manuscript
 
-from src.config import load_project_config
-from src.pipeline import run_prose_pipeline
-from src.report import write_review_report
+from template_prose_project import load_project_config, run_prose_pipeline, write_review_report
 
-config = load_project_config("docs/manuscript/config.yaml")
+config = load_project_config("manuscript/config.yaml")
 report = analyze_manuscript(
-    "docs/manuscript",
+    "manuscript",
     long_sentence_threshold=config.prose.long_sentence_threshold,
 )
 artifacts = run_prose_pipeline(config, project_root=".", manuscript_report=report)
@@ -57,4 +54,4 @@ write_review_report(
 | `report.py` | `write_review_report`. |
 | `prose_facade.py` | `ManuscriptReportLike`, `FileReportLike`, `ProseMetricsLike`, `QualityReportLike`, `StructureReportLike`, `render_outline`, `parse_bib_keys`. |
 
-See [AGENTS.md](AGENTS.md) for invariants and the editing checklist.
+See [AGENTS.md](template_prose_project/AGENTS.md) for invariants and the editing checklist.
