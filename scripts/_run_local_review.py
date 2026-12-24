@@ -97,6 +97,7 @@ if getattr(sys, "_template_executed_bytecode_audit", None) is None:
     )
 
 from template_prose_project.pipeline.llm_review import produce_local_review, validate_transcript
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
 from infrastructure.llm.core.local_ollama import validate_local_endpoint, LocalModelUnavailable
 from infrastructure.llm.core.local_review_operation import (
     OperationCustodyError,
@@ -144,8 +145,9 @@ def main() -> int:
             )
         if args.request_digest is not None:
             parser.error("Worker transport requires the parent request")
+        manuscript_dir = resolve_source_manuscript_dir(project)
         sources = tuple(
-            path.relative_to(project).as_posix() for path in sorted((project / "manuscript").glob("[0-9][0-9]_*.md"))
+            path.relative_to(project).as_posix() for path in sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
         )
         return supervise_local_review(
             project=project,

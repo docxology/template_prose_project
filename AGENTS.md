@@ -23,7 +23,7 @@ flowchart TB
     P --> META[pyproject.toml · README.md ·<br/>AGENTS.md · .gitignore]
     P --> OVERLAY[domain_profile.yaml · experiment_plan.yaml ·<br/>data/claim_ledger.yaml<br/>advisory controls · evidence validation]
 
-    SRC --> SRC_F["pipeline/ · config.py · llm_review.py ·<br/>prose_facade.py · figures/ ·<br/>manuscript/ (manuscript_variables.py · report.py)"]
+    SRC --> SRC_F["pipeline/ · config.py · llm_review.py ·<br/>prose_facade.py · figures/ ·<br/>docs/manuscript/ (manuscript_variables.py · report.py)"]
     SC --> SC_F[run_prose_pipeline.py ·<br/>y_generate_prose_figures.py ·<br/>z_generate_manuscript_variables.py]
     M --> M_F[config.yaml · preamble.md ·<br/>00_abstract → 06_reproducibility.md ·<br/>99_references.md · references.bib]
 
@@ -40,26 +40,26 @@ flowchart TB
 | Surface | Rule |
 | --- | --- |
 | `src/` | Domain-only: `prose_facade.py` protocols, checks, figures, reports — **zero** `infrastructure` imports |
-| `scripts/run_prose_pipeline.py` | Calls `infrastructure.prose.analyze_manuscript`, then `src.pipeline.run_prose_pipeline` |
+| `scripts/run_prose_pipeline.py` | Calls `infrastructure.prose.analyze_manuscript`, then `template_prose_project.pipeline.run_prose_pipeline` |
 | `scripts/z_generate_manuscript_variables.py` | Calls `infrastructure.rendering.manuscript_injection` for resolved trees |
 | Live counts | Link [`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md) |
 
 ## Key contracts
 
-* `src/pipeline/config.py::ProjectConfig` — every knob is here. Add a new check
+* `src/template_prose_project/pipeline/config.py::ProjectConfig` — every knob is here. Add a new check
   by adding a field to `ProseAnalysisConfig`, parsing it in
   `from_dict`, and wiring it into `pipeline.run_prose_pipeline`.
 * `scripts/run_prose_pipeline.py` — calls `infrastructure.prose.analyze_manuscript`,
-  then `src/pipeline.run_prose_pipeline` with the typed report. Returns a
+  then `src/template_prose_project/pipeline.run_prose_pipeline` with the typed report. Returns a
   :class:`ProseRunArtifacts` so the script knows where every artefact
   landed.
-* `src/figures/figures.py` — pure matplotlib; takes a `ManuscriptReport` and a
+* `src/template_prose_project/figures/figures.py` — pure matplotlib; takes a `ManuscriptReport` and a
   `Path`, returns the saved file paths.
-* `src/manuscript/manuscript_variables.py` — derives substitution variables from
+* `src/template_prose_project/manuscript/manuscript_variables.py` — derives substitution variables from
   the JSON report; no project-specific knowledge embedded.
-* `src/manuscript/report.py::write_review_report` — single function that takes a
+* `src/template_prose_project/manuscript/report.py::write_review_report` — single function that takes a
   `ManuscriptReport` + `CheckResult`s and writes markdown.
-* `src/pipeline::build_evidence_summary` — writes the machine-readable,
+* `src/template_prose_project/pipeline::build_evidence_summary` — writes the machine-readable,
   diagnostic-only evidence summary; it must not be interpreted as publication
   approval.
 * `domain_profile.yaml` and `experiment_plan.yaml` — declarative advisory
@@ -82,7 +82,7 @@ wrong-model failure, evidence archival, and refusal of failed current evidence.
 
 | Command | Behaviour |
 |---|---|
-| `python scripts/run_prose_pipeline.py` | Default config; reads `manuscript/`, writes everything. |
+| `python scripts/run_prose_pipeline.py` | Default config; reads `docs/manuscript/`, writes everything. |
 | `… --strict` | Exit non-zero if any configured check fails. |
 | `… --config other.yaml` | Use an alternative config file. |
 | `… --project-root path` | Run against an isolated project root. |
@@ -90,7 +90,7 @@ wrong-model failure, evidence archival, and refusal of failed current evidence.
 ## Testing
 
 ```bash
-uv run pytest projects/templates/template_prose_project/tests/ -v
+uv run pytest tests/ -v
 ```
 
 All tests run offline. Real prose inputs, real BibTeX files, real
@@ -101,26 +101,26 @@ mocks.
 
 To add a new check:
 
-1. Edit `src/pipeline/config.py::ProseAnalysisConfig` to add the new field, and add
-   its YAML key to `_KNOWN_PROSE_KEYS` at the top of `src/pipeline/config.py` —
+1. Edit `src/template_prose_project/pipeline/config.py::ProseAnalysisConfig` to add the new field, and add
+   its YAML key to `_KNOWN_PROSE_KEYS` at the top of `src/template_prose_project/pipeline/config.py` —
    the strict validator rejects any key not listed there. (See the full
    "To add a new knob" recipe in [`docs/faq.md`](docs/faq.md).)
-2. Add a `_check_<name>` function in `src/pipeline/checks.py`.
+2. Add a `_check_<name>` function in `src/template_prose_project/pipeline/checks.py`.
 3. Wire it into `run_prose_pipeline` so it appears in `artifacts.checks`.
 4. Add a test in `tests/pipeline/test_pipeline.py` covering both `passed=True`
    and `passed=False` outcomes (the existing `TestCheckUnits` class
    shows the pattern).
-5. Optionally surface its result in `src/manuscript/report.py::write_review_report`.
+5. Optionally surface its result in `src/template_prose_project/manuscript/report.py::write_review_report`.
 
 To add a new figure:
 
-1. Add a `plot_<name>` function in `src/figures/figures.py`.
+1. Add a `plot_<name>` function in `src/template_prose_project/figures/figures.py`.
 2. Append it to `generate_all_figures`.
-3. Reference the output PNG in `manuscript/03_results.md` if desired.
+3. Reference the output PNG in `docs/manuscript/03_results.md` if desired.
 
 To target a different manuscript:
 
-1. Edit `manuscript_dir` in `manuscript/config.yaml`.
+1. Edit `manuscript_dir` in `docs/manuscript/config.yaml`.
 2. Adjust `prose.target_grade_level_*` and `bibliography.fail_on_*` to
    match the target audience.
 3. Re-run the pipeline.

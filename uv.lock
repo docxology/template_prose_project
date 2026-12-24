@@ -717,7 +717,7 @@ wheels = [
 [[package]]
 name = "research-project-template"
 version = "5.3.0"
-source = { editable = "../../../" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "defusedxml" },
     { name = "markdown-it-py" },
@@ -875,7 +875,7 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=4.1.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "requests", specifier = ">=2.31.0" },
-    { name = "research-project-template", editable = "../../../" },
+    { name = "research-project-template", specifier = "==5.3.0" },
 ]
 provides-extras = ["dev"]
 

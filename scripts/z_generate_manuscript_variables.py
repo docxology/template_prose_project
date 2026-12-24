@@ -4,7 +4,7 @@
 Reads ``<project_root>/output/manuscript_report.json``, computes a
 :class:`ManuscriptVariables` record, writes it to
 ``<project_root>/output/data/manuscript_variables.json``, and writes
-token-substituted copies of every ``manuscript/*.md`` under
+token-substituted copies of every configured manuscript ``*.md`` under
 ``<project_root>/output/manuscript/``.
 
 Exit codes:
@@ -20,13 +20,16 @@ from pathlib import Path
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _DEFAULT_PROJECT_ROOT = _SCRIPT_DIR.parent
-# Project lives at projects/templates/<name>/; repo root is three levels up.
-_REPO_ROOT = _DEFAULT_PROJECT_ROOT.parents[2]
 
-sys.path.insert(0, str(_DEFAULT_PROJECT_ROOT))
 sys.path.insert(0, str(_DEFAULT_PROJECT_ROOT / "src"))
-sys.path.insert(0, str(_DEFAULT_PROJECT_ROOT / "src" / "template_prose_project"))
-sys.path.insert(0, str(_REPO_ROOT))
+
+
+def _default_config(project_root: Path) -> Path:
+    """Locate the bundled manuscript config without escaping the project."""
+    documented = project_root / "docs" / "manuscript" / "config.yaml"
+    if documented.is_file():
+        return documented
+    return project_root / "manuscript" / "config.yaml"
 
 from infrastructure.core.logging.utils import get_logger  # noqa: E402
 
@@ -56,7 +59,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--config",
         type=Path,
         default=None,
-        help="Override path to config.yaml (default: <project_root>/manuscript/config.yaml).",
+        help="Override path to config.yaml (default: <project_root>/docs/manuscript/config.yaml).",
     )
     return parser.parse_args(argv)
 
@@ -65,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     """CLI entry point."""
     args = _parse_args(argv)
     project_root: Path = args.project_root.resolve()
-    config_path: Path = (args.config or (project_root / "manuscript" / "config.yaml")).resolve()
+    config_path: Path = (args.config or _default_config(project_root)).resolve()
 
     report_path = project_root / "output" / "manuscript_report.json"
     if not report_path.exists():

@@ -19,11 +19,11 @@ The internal [report protocols](../../src/template_prose_project/pipeline/prose_
 
 ## Project scripts and Template stages
 
-Use the project directory as the base for these script paths. The canonical checkout uses `manuscript/config.yaml`. The standalone export can place authored files under `docs/manuscript/`. For commands accepting `--config`, select the configuration file explicitly when the default path does not apply. Configuration values that name the manuscript or bibliography must match the active layout.
+Use the project directory as the base for these script paths. The canonical checkout uses `docs/manuscript/config.yaml`. The standalone export can place authored files under `docs/manuscript/`. For commands accepting `--config`, select the configuration file explicitly when the default path does not apply. Configuration values that name the manuscript or bibliography must match the active layout.
 
 | Entry point | Inputs and outputs |
 | --- | --- |
-| [`scripts/00_preflight.py`](../../scripts/00_preflight.py) | Check rendering prerequisites for the canonical `manuscript/` directory. This wrapper uses that directory directly. |
+| [`scripts/00_preflight.py`](../../scripts/00_preflight.py) | Check rendering prerequisites for the manuscript directory named by the project config (`docs/manuscript/` in this checkout). |
 | [`scripts/run_prose_pipeline.py`](../../scripts/run_prose_pipeline.py) | Analyze the configured Markdown and write `output/manuscript_report.json`, `checks.json`, `evidence_summary.json`, `llm_review_receipt.json`, `run_summary.json`, and the configured Markdown report. Accepts `--config` and `--project-root`. Use `--strict` to make failed configured checks return exit 1. |
 | [`scripts/y_generate_prose_figures.py`](../../scripts/y_generate_prose_figures.py) | Accepts `--project-root`, reads `output/manuscript_report.json` and writes PNGs to `output/figures/`. Returns exit 2 if the report is absent. |
 | [`scripts/z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py) | Accepts `--project-root` and `--config`, reads the same report, and writes `output/data/manuscript_variables.json` plus hydrated Markdown under `output/manuscript/`. Returns exit 2 if the report is absent. |
@@ -32,4 +32,4 @@ From the Template monorepo root, select this project using `--project templates/
 
 ## Optional local review interface
 
-[`scripts/_run_local_review.py`](../../scripts/_run_local_review.py) is an explicit supervised Ollama operation outside routine analysis. It requires `--mode live`, an installed local model selected with `--model`, and a running Ollama service. The `--endpoint` option accepts a literal loopback HTTP address with a port. It reads numbered Markdown from the project's canonical `manuscript/` directory. The canonical configuration disables transcript review by default. Enabling offline verification requires an existing matching transcript. See the [local endpoint contract](https://github.com/docxology/template/blob/1c1a16dc9b5c995f3cafb1d5ea0d0a9d80bb5f0e/infrastructure/llm/core/local_ollama.py#L28).
+[`scripts/_run_local_review.py`](../../scripts/_run_local_review.py) is an explicit supervised Ollama operation outside routine analysis. It requires `--mode live`, an installed local model selected with `--model`, and a running Ollama service. The `--endpoint` option accepts a literal loopback HTTP address with a port. It reads numbered Markdown from the project's canonical `docs/manuscript/` directory. The canonical configuration disables transcript review by default. Enabling offline verification requires an existing matching transcript. See the [local endpoint contract](https://github.com/docxology/template/blob/1c1a16dc9b5c995f3cafb1d5ea0d0a9d80bb5f0e/infrastructure/llm/core/local_ollama.py#L28).

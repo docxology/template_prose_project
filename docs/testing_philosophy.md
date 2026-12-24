@@ -22,13 +22,13 @@ test the boundary directly.
 
 ## The Validation Suite
 
-Files (`projects/templates/template_prose_project/tests/`):
+Files (`tests/`):
 
-- `test_config.py` — covers `src/pipeline/config.py` typed YAML loader (23 tests).
-- `test_figures.py` — covers `src/figures/figures.py` matplotlib renderers (6 tests).
-- `test_manuscript_variables.py` — covers `src/manuscript/manuscript_variables.py`
+- `test_config.py` — covers `src/template_prose_project/pipeline/config.py` typed YAML loader (23 tests).
+- `test_figures.py` — covers `src/template_prose_project/figures/figures.py` matplotlib renderers (6 tests).
+- `test_manuscript_variables.py` — covers `src/template_prose_project/manuscript/manuscript_variables.py`
   substitution (11 tests).
-- `test_pipeline.py` — covers `src/pipeline/` checks and
+- `test_pipeline.py` — covers `src/template_prose_project/pipeline/` checks and
   `run_prose_pipeline` (44 tests across `TestRunProsePipeline`,
   `TestOptionalChecks`, `TestCheckUnits` (covers every `_check_<name>` in
   isolation — `_check_grade_level`, `_check_citation_density`,
@@ -36,11 +36,11 @@ Files (`projects/templates/template_prose_project/tests/`):
   `TestCitationExtractionViaPipeline`, `TestProseRunArtifacts`,
   `TestCheckResult`, `TestLongSentenceThresholdWired`,
   `TestNegativeControls`).
-- `test_pipeline_integration.py` — runs the bundled `manuscript/` end-to-end
+- `test_pipeline_integration.py` — runs the bundled `docs/manuscript/` end-to-end
   against `run_prose_pipeline` (1 test).
-- `test_prose_facade.py` — covers `src/pipeline/prose_facade.py` report Protocols,
+- `test_prose_facade.py` — covers `src/template_prose_project/pipeline/prose_facade.py` report Protocols,
   `render_outline`, and `parse_bib_keys` (16 tests).
-- `test_report.py` — covers `src/manuscript/report.py::write_review_report`
+- `test_report.py` — covers `src/template_prose_project/manuscript/report.py::write_review_report`
   (15 tests).
 - `test_scripts.py` — invokes the three orchestrator scripts via
   `subprocess.run` (4 tests).
@@ -50,23 +50,23 @@ These per-file counts are a point-in-time snapshot (last verified against
 `docs/_generated/COUNTS.md` or a fresh `--collect-only` run, not this prose.
 
 **Live test count + achieved coverage:** see
-[`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md)
-(or run `uv run pytest projects/templates/template_prose_project/tests/ --collect-only -q | tail -1`).
+[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md)
+(or run `uv run pytest tests/ --collect-only -q | tail -1`).
 
-Conftest: `projects/templates/template_prose_project/tests/conftest.py` (sets
+Conftest: `tests/conftest.py` (sets
 `MPLBACKEND=Agg` at import time, adds `src/` to `sys.path`).
-Configuration: `projects/templates/template_prose_project/pyproject.toml`
+Configuration: `pyproject.toml`
 (`fail_under = 90`; the root pipeline gates at the same 90% number).
 
 ## Coverage
 
-Measured line and branch coverage for `projects/templates/template_prose_project/src/` lives in
-[`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md)
+Measured line and branch coverage for `src/` lives in
+[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md)
 (exemplar table). Re-measure locally:
 
 ```bash
-uv run pytest projects/templates/template_prose_project/tests/ \
-    --cov=projects/templates/template_prose_project/src \
+uv run pytest tests/ \
+    --cov=src \
     --cov-report=term-missing \
     --cov-fail-under=90
 ```
@@ -84,7 +84,7 @@ Every test uses real artefacts:
 - **Real BibTeX.** Tests covering `_check_bibliography` (emits
   `CheckResult(name="bibliography_consistency")`) write small but valid
   `.bib` files and `_check_bibliography` parses them through
-  `src/pipeline/prose_facade.parse_bib_keys`. This catches
+  `src/template_prose_project/pipeline/prose_facade.parse_bib_keys`. This catches
   parser-level breakage that a mocked parse would hide.
 - **Real `tmp_path`.** No test writes into the project's own `output/`
   tree; every filesystem operation is contained in pytest's
@@ -97,7 +97,7 @@ Every test uses real artefacts:
 ## Integration Test
 
 `tests/pipeline/test_pipeline_integration.py::test_bundled_manuscript_runs` is the
-end-to-end fixture: it copies the project's own `manuscript/` directory
+end-to-end fixture: it copies the project's own `docs/manuscript/` directory
 into a temporary location, runs `run_prose_pipeline` against it, and
 verifies that `manuscript_report.json`, `checks.json`, `review_report.md`,
 and `run_summary.json` all land in the expected locations. The assertion
@@ -111,7 +111,7 @@ Before submitting any test, verify all boxes are checked:
 - [ ] Test uses real Markdown strings or `.md` files written to `tmp_path`.
 - [ ] Test calls `src/` functions with real `ManuscriptReport`,
   `ProjectConfig`, or `CheckResult` objects produced by infrastructure
-  or by `src/pipeline/config.py::load_project_config`.
+  or by `src/template_prose_project/pipeline/config.py::load_project_config`.
 - [ ] Test asserts on properties (passed/failed checks, file existence,
   field values), not on call counts.
 - [ ] No `unittest.mock`, `MagicMock`, `create_autospec`, `@patch`, or
@@ -123,12 +123,12 @@ Before submitting any test, verify all boxes are checked:
 
 The zero-mock constraint is self-enforcing when the architecture is correct:
 
-- **`src/pipeline/config.py`, `src/manuscript/manuscript_variables.py`, `src/figures/figures.py`,
-  `src/manuscript/report.py`, `src/pipeline/prose_facade.py`** — pure modules → testable with
+- **`src/template_prose_project/pipeline/config.py`, `src/template_prose_project/manuscript/manuscript_variables.py`, `src/template_prose_project/figures/figures.py`,
+  `src/template_prose_project/manuscript/report.py`, `src/template_prose_project/pipeline/prose_facade.py`** — pure modules → testable with
   real data.
-- **`src/pipeline/`** — evaluates the configured checks over the
+- **`src/template_prose_project/pipeline/`** — evaluates the configured checks over the
   pre-analysed report (pure; no `infrastructure` imports; bibliography
-  cross-check via `src/pipeline/prose_facade.parse_bib_keys`) → testable with real
+  cross-check via `src/template_prose_project/pipeline/prose_facade.parse_bib_keys`) → testable with real
   Markdown and real BibTeX in `tmp_path`.
 - **`scripts/*.py`** — CLI shims that call `infrastructure.prose` /
   `infrastructure.rendering` → tested via `subprocess.run` in
@@ -161,8 +161,8 @@ bitten this stack; both are now guarded, but the rule stands:
    0: confirm collected > 0 before trusting any green run.
 
    ```bash
-   uv run pytest projects/templates/template_prose_project/tests/ \
-     --cov=projects/templates/template_prose_project/src --cov-fail-under=90
+   uv run pytest tests/ \
+     --cov=src --cov-fail-under=90
    ```
 
 3. **Coverage resolves against the repo-root config.** The project's own

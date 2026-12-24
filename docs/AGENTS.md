@@ -40,7 +40,7 @@ documentation, determinism, the style/syntax-guide split, and the
 disposability of `output/`.
 
 **Architecture isolation.** `src/` never imports `infrastructure`:
-`src/pipeline/prose_facade.py` defines project-owned report Protocols and the
+`src/template_prose_project/pipeline/prose_facade.py` defines project-owned report Protocols and the
 `parse_bib_keys` / `render_outline` helpers that decouple the layer from
 `infrastructure.prose`/`infrastructure.reference` internals. The thin
 `scripts/` orchestrators make the `infrastructure` calls
@@ -50,19 +50,19 @@ disposability of `output/`.
 `infrastructure.rendering.manuscript_injection` in
 `z_generate_manuscript_variables.py`). The bibliography cross-check
 (`_check_bibliography`) compares the cited keys against
-`src/pipeline/prose_facade.parse_bib_keys`. See [`style_guide.md`](style_guide.md)
+`src/template_prose_project/pipeline/prose_facade.parse_bib_keys`. See [`style_guide.md`](style_guide.md)
 Rule 2 for the full delegation table.
 
 **Zero-mock enforcement.** No `unittest.mock`, `MagicMock`, `@patch`, or
 `create_autospec` anywhere in `tests/`. Tests use real Markdown, real
 BibTeX, real `tmp_path` directories, and real subprocess invocation. Live
 test count and achieved coverage are tracked in
-[`COUNTS.md`](../../../../docs/_generated/COUNTS.md); the
+[`COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md); the
 suite runs well above the 90% gate.
 
 **Show-not-tell.** Manuscript references must use explicit file paths and
 function names, not vague descriptions. A reader of `02_methodology.md`
-should be able to open `src/pipeline/` and find the exact check being
+should be able to open `src/template_prose_project/pipeline/` and find the exact check being
 discussed within ten seconds.
 
 **Every diagram must be Mermaid.** No ASCII art (project-wide rule). This is
@@ -100,21 +100,21 @@ before submitting any change:
 
 ```bash
 # 1. Test suite passes + coverage ≥ 90%
-uv run pytest projects/templates/template_prose_project/tests/ \
-    --cov=projects/templates/template_prose_project/src \
+uv run pytest tests/ \
+    --cov=src \
     --cov-fail-under=90 -q
 
 # 2. No mocks in tests/
 grep -r "unittest.mock\|MagicMock\|@patch\|create_autospec" \
-    projects/templates/template_prose_project/tests/ || echo "Clean"
+    tests/ || echo "Clean"
 
 # 3. No infrastructure analysis calls outside the scripts seam
 grep -nE "analyze_manuscript|write_report|parse_bibfile" \
-    projects/templates/template_prose_project/src/figures/figures.py \
-    projects/templates/template_prose_project/src/manuscript/report.py \
-    projects/templates/template_prose_project/src/manuscript/manuscript_variables.py \
-    projects/templates/template_prose_project/src/pipeline/config.py \
-    projects/templates/template_prose_project/src/pipeline/prose_facade.py \
+    src/template_prose_project/figures/figures.py \
+    src/template_prose_project/manuscript/report.py \
+    src/template_prose_project/manuscript/manuscript_variables.py \
+    src/template_prose_project/pipeline/config.py \
+    src/template_prose_project/pipeline/prose_facade.py \
     || echo "Clean"
 ```
 
@@ -128,25 +128,25 @@ viable project.
 
 | Path | Status | Enforcing gate / source of truth |
 |------|--------|---------------------------------|
-| `src/pipeline/` | REQUIRED | Coverage gate; every `_check_<name>` is exercised by `tests/pipeline/test_pipeline.py` |
-| `src/pipeline/config.py` | REQUIRED | `tests/pipeline/test_config.py` |
-| `src/figures/figures.py` | REQUIRED | `tests/figures/test_figures.py` |
-| `src/manuscript/manuscript_variables.py` | REQUIRED | `tests/manuscript/test_manuscript_variables.py` + the live `{{TOKEN}}` cross-reference test |
-| `src/manuscript/report.py` | REQUIRED | `tests/manuscript/test_report.py` |
-| `src/pipeline/prose_facade.py` | REQUIRED | `tests/pipeline/test_prose_facade.py`; drives `bibliography_consistency` (`parse_bib_keys`) and the report outline section (`render_outline`) |
+| `src/template_prose_project/pipeline/` | REQUIRED | Coverage gate; every `_check_<name>` is exercised by `tests/pipeline/test_pipeline.py` |
+| `src/template_prose_project/pipeline/config.py` | REQUIRED | `tests/pipeline/test_config.py` |
+| `src/template_prose_project/figures/figures.py` | REQUIRED | `tests/figures/test_figures.py` |
+| `src/template_prose_project/manuscript/manuscript_variables.py` | REQUIRED | `tests/manuscript/test_manuscript_variables.py` + the live `{{TOKEN}}` cross-reference test |
+| `src/template_prose_project/manuscript/report.py` | REQUIRED | `tests/manuscript/test_report.py` |
+| `src/template_prose_project/pipeline/prose_facade.py` | REQUIRED | `tests/pipeline/test_prose_facade.py`; drives `bibliography_consistency` (`parse_bib_keys`) and the report outline section (`render_outline`) |
 | `tests/` (all `test_*.py`) | REQUIRED | 90% coverage gate (per-project and root pipeline) |
 | `tests/conftest.py` | REQUIRED | Pinning `MPLBACKEND=Agg` is load-bearing for CI |
 | `scripts/run_prose_pipeline.py` | REQUIRED | `tests/pipeline/test_scripts.py` exercises via subprocess |
 | `scripts/y_generate_prose_figures.py` | REQUIRED | `tests/pipeline/test_scripts.py` (after Tier M: subprocess test with `--project-root`) |
 | `scripts/z_generate_manuscript_variables.py` | REQUIRED | `tests/pipeline/test_scripts.py` (after Tier M: dedicated subprocess test) |
 | `scripts/00_preflight.py` | AESTHETIC | Emits a warning before PDF render; pipeline still runs without it |
-| `manuscript/config.yaml` | REQUIRED | `src/pipeline/config.py` loader; pipeline aborts without it |
-| `manuscript/*.md` | REQUIRED | Read by `infrastructure.prose.analyze_manuscript`; no manuscript = no run |
-| `manuscript/references.bib` | REQUIRED | `_check_bibliography` reads it; `fail_on_missing=true` blocks empty bib |
-| `manuscript/preamble.md` | REQUIRED | Injected at PDF compile; missing → LaTeX errors |
-| `manuscript/SYNTAX.md` | AESTHETIC | Authoring guide for humans; pipeline never reads it |
-| `manuscript/config.yaml.example` | AESTHETIC | Documentation; forkers copy → `config.yaml` |
-| `manuscript/AGENTS.md` | AESTHETIC | Agent guide; pipeline never reads it (and the substitution pass deliberately skips it) |
+| `docs/manuscript/config.yaml` | REQUIRED | `src/template_prose_project/pipeline/config.py` loader; pipeline aborts without it |
+| `docs/manuscript/*.md` | REQUIRED | Read by `infrastructure.prose.analyze_manuscript`; no manuscript = no run |
+| `docs/manuscript/references.bib` | REQUIRED | `_check_bibliography` reads it; `fail_on_missing=true` blocks empty bib |
+| `docs/manuscript/preamble.md` | REQUIRED | Injected at PDF compile; missing → LaTeX errors |
+| `docs/manuscript/SYNTAX.md` | AESTHETIC | Authoring guide for humans; pipeline never reads it |
+| `docs/manuscript/config.yaml.example` | AESTHETIC | Documentation; forkers copy → `config.yaml` |
+| `docs/manuscript/AGENTS.md` | AESTHETIC | Agent guide; pipeline never reads it (and the substitution pass deliberately skips it) |
 | `docs/*.md` | AESTHETIC | Agent + human documentation; no gate parses these |
 | `docs/style_guide.md`, `docs/agent_instructions.md`, etc. | AESTHETIC (load-bearing for *agents*, not pipelines) | Drift detected only by audits; aspire to convert to a gate (see TIER L proposal `scripts/audit/check_template_drift.py`) |
 | `src/STYLE.md`, `tests/PATTERNS.md`, `scripts/CONVENTIONS.md` | AESTHETIC | Sibling-parity files; no automated enforcement |
@@ -164,9 +164,9 @@ AESTHETIC list as the audit surface that lives outside automated CI.
 
 * [`README.md`](README.md) — quick links.
 * [`../AGENTS.md`](../AGENTS.md) — project-level agent guide.
-* [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) — substitution-marker registry.
+* [`../manuscript/AGENTS.md`](manuscript/AGENTS.md) — substitution-marker registry.
 * [`../src/AGENTS.md`](../src/template_prose_project/AGENTS.md) — domain-orchestration guide.
 * [`../tests/AGENTS.md`](../tests/AGENTS.md) — test-suite agent guide.
-* [`../../../docs/rules/folder_structure.md`](../../../../docs/rules/folder_structure.md) — repository-wide tri-doc convention.
-* [`../../../infrastructure/prose/SKILL.md`](../../../../infrastructure/prose/SKILL.md) — underlying analysis API.
-* [`../../../infrastructure/reference/SKILL.md`](../../../../infrastructure/reference/SKILL.md) — bibliography validation API.
+* [`../../../docs/rules/folder_structure.md`](https://github.com/docxology/template/blob/main/docs/rules/folder_structure.md) — repository-wide tri-doc convention.
+* [`../../../infrastructure/prose/SKILL.md`](https://github.com/docxology/template/blob/main/infrastructure/prose/SKILL.md) — underlying analysis API.
+* [`../../../infrastructure/reference/SKILL.md`](https://github.com/docxology/template/blob/main/infrastructure/reference/SKILL.md) — bibliography validation API.

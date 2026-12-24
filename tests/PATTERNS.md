@@ -58,7 +58,7 @@ def test_check_against_real_manuscript(tmp_path: Path):
 Tests covering `_check_bibliography` (which emits
 `CheckResult(name="bibliography_consistency")`) write small but valid
 `.bib` files and `_check_bibliography` parses them via
-`src/pipeline/prose_facade.parse_bib_keys`:
+`src/template_prose_project/pipeline/prose_facade.parse_bib_keys`:
 
 ```python
 def _write_bib(path: Path, entries: dict[str, dict[str, str]]) -> Path:
@@ -100,7 +100,7 @@ def test_run_prose_pipeline_offline(tmp_path: Path):
     assert (iso / "output" / "manuscript_report.json").exists()
 ```
 
-The `_setup_isolated(tmp_path)` helper copies the bundled `manuscript/`
+The `_setup_isolated(tmp_path)` helper copies the bundled `docs/manuscript/`
 into a clean tree so subprocess tests never write into the project's
 own `output/`.
 
@@ -111,7 +111,7 @@ file in this project):
 
 | Class | Covers |
 |---|---|
-| `TestRunProsePipeline` | end-to-end `src/pipeline/__init__.py::run_prose_pipeline` calls, JSON/MD artifact emission |
+| `TestRunProsePipeline` | end-to-end `src/template_prose_project/pipeline/__init__.py::run_prose_pipeline` calls, JSON/MD artifact emission |
 | `TestOptionalChecks` | `prose.require_h1_per_section` / `prose.forbid_skipped_levels` opt-out paths |
 | `TestCheckUnits` | every `_check_<name>` function in isolation — `_check_grade_level`, `_check_citation_density`, `_check_no_skipped_levels`, `_check_h1_per_file`, `_check_bibliography` |
 | `TestCitationExtractionViaPipeline` | citation-key extraction wired through `analyze_manuscript` |
@@ -172,14 +172,14 @@ def test_invalid_grade_band(tmp_path: Path):
 
 ```bash
 # Run with coverage (gate is 90% enforced by pyproject.toml)
-uv run pytest projects/templates/template_prose_project/tests/ \
-    --cov=projects/templates/template_prose_project/src \
+uv run pytest tests/ \
+    --cov=src \
     --cov-report=term-missing \
     --cov-fail-under=90
 
 # HTML report
-uv run pytest projects/templates/template_prose_project/tests/ \
-    --cov=projects/templates/template_prose_project/src \
+uv run pytest tests/ \
+    --cov=src \
     --cov-report=html
 ```
 
@@ -199,7 +199,7 @@ Do not delete tests to make a coverage number work — fix the gap.
 ## Integration Test
 
 `test_pipeline_integration.py::test_bundled_manuscript_runs` is the
-end-to-end fixture. It copies the project's `manuscript/` into a
+end-to-end fixture. It copies the project's `docs/manuscript/` into a
 temporary location, runs `run_prose_pipeline`, and asserts on file
 existence and shape (not exact value) so the test remains stable
 across editorial revisions of the bundled prose.

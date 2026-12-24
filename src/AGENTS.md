@@ -58,8 +58,8 @@ flowchart LR
   orchestrators call `infrastructure.prose.analyze_manuscript` /
   `infrastructure.prose.report.load_report_json` and
   `infrastructure.rendering.manuscript_injection` on `src/`'s behalf;
-  `src/pipeline/` evaluates the configured checks over the pre-analysed
-  report using the project-owned `src/prose_facade` helpers.
+  `src/template_prose_project/pipeline/` evaluates the configured checks over the pre-analysed
+  report using the project-owned `src/template_prose_project/pipeline/prose_facade` helpers.
 * **No I/O outside `pipeline/__init__.py`'s `write_outputs=True` branch and
   `figures.py`/`manuscript_variables.py`/`report.py`'s explicit write
   helpers.** Tests must be able to drive the logic without touching the
@@ -79,13 +79,13 @@ flowchart LR
 - [ ] Added a new figure → add `plot_<name>(report, output_dir) -> Path`
   in `figures.py`, append to `generate_all_figures`, add a test in
   `tests/figures/test_figures.py`.
-- [ ] Changed report layout → re-run `tests/test_report.py` and verify
-  `tests/test_pipeline_integration.py` still produces the expected
+- [ ] Changed report layout → re-run `tests/manuscript/test_report.py` and verify
+  `tests/pipeline/test_pipeline_integration.py` still produces the expected
   signposts.
 - [ ] Added a substitution variable → add field to
   `ManuscriptVariables`, populate in `compute_variables`, add a test in
-  `tests/test_manuscript_variables.py`, reference the new
-  `{{UPPER_NAME}}` marker in `manuscript/00_abstract.md`.
+  `tests/manuscript/test_manuscript_variables.py`, reference the new
+  `{{UPPER_NAME}}` marker in `docs/manuscript/00_abstract.md`.
 
 ## See also
 

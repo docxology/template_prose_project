@@ -12,4 +12,4 @@ move a test only when its subject module moves.
 ## See Also
 
 - [`../AGENTS.md`](../AGENTS.md) — shared testing contract.
-- [`../../src/template_prose_project/AGENTS.md`](../../src/template_prose_project/AGENTS.md) — package-level module map covering `manuscript/`.
+- [`../../src/template_prose_project/AGENTS.md`](../../src/template_prose_project/AGENTS.md) — package-level module map covering `docs/manuscript/`.

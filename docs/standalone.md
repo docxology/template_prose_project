@@ -28,7 +28,7 @@ Fallback when the helper is unavailable:
 rsync -a \
   --exclude '.venv/' --exclude '.pytest_cache/' --exclude '.ruff_cache/' \
   --exclude 'htmlcov/' --exclude 'output/' --exclude 'rendered/' --exclude '*.egg-info/' \
-  projects/templates/template_prose_project/ projects/working/my_prose_project/
+   projects/working/my_prose_project/
 ```
 
 ## Required Post-Fork Edits

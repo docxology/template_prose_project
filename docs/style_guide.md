@@ -10,7 +10,7 @@ test correctness, reproducibility, or manuscript accuracy.
 
 The most critical style rule is the absolute prohibition of mocking. The
 following are **forbidden** anywhere inside
-`projects/templates/template_prose_project/tests/`:
+`tests/`:
 
 - `import unittest.mock`
 - `from unittest.mock import MagicMock, patch, create_autospec, Mock, AsyncMock`
@@ -48,7 +48,7 @@ assert isinstance(result, CheckResult)
 
 **Verify cleanliness**:
 ```bash
-grep -r "unittest.mock\|MagicMock\|@patch" projects/templates/template_prose_project/tests/ \
+grep -r "unittest.mock\|MagicMock\|@patch" tests/ \
     || echo "Clean"
 ```
 
@@ -67,15 +67,15 @@ types, pure helpers, and operations as needed; logic must stay in
 
 | File | May import from infrastructure | Must NOT do |
 |---|---|---|
-| `src/pipeline/config.py` | (does not currently import infrastructure) | re-implement YAML parsing or schema validation |
-| `src/pipeline/` | none (pure checks over `ManuscriptReportLike`; the bibliography cross-check uses `src.pipeline.prose_facade.parse_bib_keys`) | I/O outside the documented `write_outputs=True` branch; importing `infrastructure.*` |
-| `src/figures/figures.py` | none (plots over the project-owned `ManuscriptReportLike` Protocol) | re-implement readability/structure analysis; plot over a typed report, never recompute metrics |
-| `src/manuscript/report.py` | `src.pipeline.prose_facade.{ManuscriptReportLike, render_outline}` (project-owned Protocol + pure helper, no infrastructure import) | `analyze_*`, `parse_*`, `write_*` |
-| `src/pipeline/prose_facade.py` | (does not import infrastructure — project-owned report Protocols plus `render_outline`/`parse_bib_keys`, deliberately decoupled from `infrastructure.prose`/`infrastructure.reference`) | call into `infrastructure.*`; re-implement dialect-complete BibTeX parsing (its `parse_bib_keys` is a deliberately minimal cross-check regex, and forks needing the full parser can call `infrastructure.reference.citation.parse_bibfile` from their scripts layer) |
-| `src/manuscript/manuscript_variables.py` | `load_report_payload` (raw JSON dict) | re-implement substitution; reads JSON written by `pipeline/`. (`infrastructure.rendering.manuscript_injection.{substitute_manuscript_text, write_resolved_manuscript_tree}` are called by `scripts/z_generate_manuscript_variables.py`, not from `src/`.) |
-| `scripts/y_generate_prose_figures.py` | `infrastructure.prose.report.load_report_json` → typed `ManuscriptReport` for `src/figures/figures.py` | inline analysis logic |
-| `scripts/run_prose_pipeline.py` | `src.pipeline`, `src.pipeline.config`, `src.manuscript.report` | inline analysis logic, regex over prose, BibTeX parsing |
-| `scripts/z_generate_manuscript_variables.py` | `src.manuscript.manuscript_variables` (`load_report_payload`) | inline analysis logic |
+| `src/template_prose_project/pipeline/config.py` | (does not currently import infrastructure) | re-implement YAML parsing or schema validation |
+| `src/template_prose_project/pipeline/` | none (pure checks over `ManuscriptReportLike`; the bibliography cross-check uses `template_prose_project.pipeline.prose_facade.parse_bib_keys`) | I/O outside the documented `write_outputs=True` branch; importing `infrastructure.*` |
+| `src/template_prose_project/figures/figures.py` | none (plots over the project-owned `ManuscriptReportLike` Protocol) | re-implement readability/structure analysis; plot over a typed report, never recompute metrics |
+| `src/template_prose_project/manuscript/report.py` | `template_prose_project.pipeline.prose_facade.{ManuscriptReportLike, render_outline}` (project-owned Protocol + pure helper, no infrastructure import) | `analyze_*`, `parse_*`, `write_*` |
+| `src/template_prose_project/pipeline/prose_facade.py` | (does not import infrastructure — project-owned report Protocols plus `render_outline`/`parse_bib_keys`, deliberately decoupled from `infrastructure.prose`/`infrastructure.reference`) | call into `infrastructure.*`; re-implement dialect-complete BibTeX parsing (its `parse_bib_keys` is a deliberately minimal cross-check regex, and forks needing the full parser can call `infrastructure.reference.citation.parse_bibfile` from their scripts layer) |
+| `src/template_prose_project/manuscript/manuscript_variables.py` | `load_report_payload` (raw JSON dict) | re-implement substitution; reads JSON written by `pipeline/`. (`infrastructure.rendering.manuscript_injection.{substitute_manuscript_text, write_resolved_manuscript_tree}` are called by `scripts/z_generate_manuscript_variables.py`, not from `src/`.) |
+| `scripts/y_generate_prose_figures.py` | `infrastructure.prose.report.load_report_json` → typed `ManuscriptReport` for `src/template_prose_project/figures/figures.py` | inline analysis logic |
+| `scripts/run_prose_pipeline.py` | `template_prose_project.pipeline`, `template_prose_project.pipeline.config`, `template_prose_project.manuscript.report` | inline analysis logic, regex over prose, BibTeX parsing |
+| `scripts/z_generate_manuscript_variables.py` | `template_prose_project.manuscript.manuscript_variables` (`load_report_payload`) | inline analysis logic |
 | `tests/test_*.py` | `src.*`, `infrastructure.*` (real) | `unittest.mock.*` |
 
 **Verify the boundary** (no analysis re-implemented under `src/`):
@@ -83,9 +83,9 @@ types, pure helpers, and operations as needed; logic must stay in
 # Operations originate from the scripts/ layer; figures/report/config/prose_facade
 # must not call analyze_*/write_* infrastructure entry points.
 grep -nE "analyze_manuscript|parse_bibfile|write_report" \
-    projects/templates/template_prose_project/src/figures/figures.py \
-    projects/templates/template_prose_project/src/manuscript/report.py \
-    projects/templates/template_prose_project/src/pipeline/config.py \
+    src/template_prose_project/figures/figures.py \
+    src/template_prose_project/manuscript/report.py \
+    src/template_prose_project/pipeline/config.py \
     || echo "Clean — figures/report/config call no analysis operations"
 ```
 
@@ -99,7 +99,7 @@ or variable derivation that already exists in `src/`.
 
 **Forbidden** — re-implementing a check inside a script:
 ```python
-# BAD — check evaluation belongs in src/pipeline/, not in run_prose_pipeline.py
+# BAD — check evaluation belongs in src/template_prose_project/pipeline/, not in run_prose_pipeline.py
 from infrastructure.prose import analyze_manuscript
 
 def main():
@@ -111,11 +111,11 @@ def main():
 **Correct** — `scripts/` calls `src/` for the orchestration:
 ```python
 # GOOD — load config, run pipeline, surface artefacts
-from projects.template_prose_project.src.pipeline.config import load_project_config
-from projects.template_prose_project.src.pipeline import run_prose_pipeline
+from projects.template_prose_project.template_prose_project.pipeline.config import load_project_config
+from projects.template_prose_project.template_prose_project.pipeline import run_prose_pipeline
 
 def main():
-    config = load_project_config(Path("projects/templates/template_prose_project/manuscript/config.yaml"))
+    config = load_project_config(Path("docs/manuscript/config.yaml"))
     artifacts = run_prose_pipeline(config, project_root=Path("projects/templates/template_prose_project"))
     if args.strict and any(not c.passed for c in artifacts.checks):
         sys.exit(1)
@@ -123,7 +123,7 @@ def main():
 
 **Decision rule**: if a line of code in `scripts/` evaluates a manuscript
 property (heading hierarchy, citation density, FKGL band), move that logic
-to a `_check_<name>` function in `src/pipeline/checks.py` and write a test for it.
+to a `_check_<name>` function in `src/template_prose_project/pipeline/checks.py` and write a test for it.
 
 ---
 
@@ -138,14 +138,14 @@ agents must be able to find the referenced code.
 Our pipeline computes readability and validates citations automatically.
 ```
 
-**Correct (concrete, anchored to `src/pipeline/`)**:
+**Correct (concrete, anchored to `src/template_prose_project/pipeline/`)**:
 ```markdown
-`projects/templates/template_prose_project/scripts/run_prose_pipeline.py` computes
+`scripts/run_prose_pipeline.py` computes
 readability via `infrastructure.prose.analyze_manuscript` and validates
-citation keys against `manuscript/references.bib` parsed by
-`src/pipeline/prose_facade.parse_bib_keys`; `src/pipeline/__init__.py::run_prose_pipeline`
+citation keys against `docs/manuscript/references.bib` parsed by
+`src/template_prose_project/pipeline/prose_facade.parse_bib_keys`; `src/template_prose_project/pipeline/__init__.py::run_prose_pipeline`
 evaluates the configured checks. The thresholds applied
-to the resulting metrics are read from `manuscript/config.yaml`
+to the resulting metrics are read from `docs/manuscript/config.yaml`
 (`prose.target_grade_level_min`, `prose.target_grade_level_max`,
 `prose.citation_density_min_per_1000`, …).
 ```
@@ -154,8 +154,8 @@ Two additional BAD/GOOD pairs:
 
 | BAD (vague) | GOOD (concrete) |
 |---|---|
-| "The manuscript reads at a college level." | "The manuscript's weighted Flesch-Kincaid Grade Level is `{{AVG_GRADE_LEVEL}}`, falling inside the configured band `[prose.target_grade_level_min, prose.target_grade_level_max]` defined in `manuscript/config.yaml`." |
-| "We validated the bibliography." | "`_check_bibliography` in `src/pipeline/checks.py` confirmed that all `{{CITATION_COUNT}}` cited keys appear in `manuscript/references.bib`; the `bibliography_consistency` entry of `output/checks.json` records `passed: true`." |
+| "The manuscript reads at a college level." | "The manuscript's weighted Flesch-Kincaid Grade Level is `{{AVG_GRADE_LEVEL}}`, falling inside the configured band `[prose.target_grade_level_min, prose.target_grade_level_max]` defined in `docs/manuscript/config.yaml`." |
+| "We validated the bibliography." | "`_check_bibliography` in `src/template_prose_project/pipeline/checks.py` confirmed that all `{{CITATION_COUNT}}` cited keys appear in `docs/manuscript/references.bib`; the `bibliography_consistency` entry of `output/checks.json` records `passed: true`." |
 
 ---
 
@@ -170,42 +170,42 @@ multiple sibling exemplars.
 
 | Short Name | Absolute Path (from repo root) |
 |---|---|
-| pipeline orchestrator | `projects/templates/template_prose_project/src/pipeline/` |
-| config loader | `projects/templates/template_prose_project/src/pipeline/config.py` |
-| figures module | `projects/templates/template_prose_project/src/figures/figures.py` |
-| variables module | `projects/templates/template_prose_project/src/manuscript/manuscript_variables.py` |
-| report module | `projects/templates/template_prose_project/src/manuscript/report.py` |
-| pipeline test | `projects/templates/template_prose_project/tests/pipeline/test_pipeline.py` |
-| integration test | `projects/templates/template_prose_project/tests/pipeline/test_pipeline_integration.py` |
-| script test | `projects/templates/template_prose_project/tests/pipeline/test_scripts.py` |
-| conftest | `projects/templates/template_prose_project/tests/conftest.py` |
-| run-pipeline script | `projects/templates/template_prose_project/scripts/run_prose_pipeline.py` |
-| figure script | `projects/templates/template_prose_project/scripts/y_generate_prose_figures.py` |
-| variables script | `projects/templates/template_prose_project/scripts/z_generate_manuscript_variables.py` |
-| config | `projects/templates/template_prose_project/manuscript/config.yaml` |
-| references | `projects/templates/template_prose_project/manuscript/references.bib` |
-| review report | `projects/templates/template_prose_project/output/review_report.md` |
-| working PDF | `projects/templates/template_prose_project/output/pdf/template_prose_project_combined.pdf` |
+| pipeline orchestrator | `src/template_prose_project/pipeline/` |
+| config loader | `src/template_prose_project/pipeline/config.py` |
+| figures module | `src/template_prose_project/figures/figures.py` |
+| variables module | `src/template_prose_project/manuscript/manuscript_variables.py` |
+| report module | `src/template_prose_project/manuscript/report.py` |
+| pipeline test | `tests/pipeline/test_pipeline.py` |
+| integration test | `tests/pipeline/test_pipeline_integration.py` |
+| script test | `tests/pipeline/test_scripts.py` |
+| conftest | `tests/conftest.py` |
+| run-pipeline script | `scripts/run_prose_pipeline.py` |
+| figure script | `scripts/y_generate_prose_figures.py` |
+| variables script | `scripts/z_generate_manuscript_variables.py` |
+| config | `docs/manuscript/config.yaml` |
+| references | `docs/manuscript/references.bib` |
+| review report | `output/review_report.md` |
+| working PDF | `output/pdf/template_prose_project_combined.pdf` |
 | promoted PDF | `output/template_prose_project/template_prose_project_combined.pdf` |
 
 **Forbidden (relative / ambiguous)**:
 ```
 pipeline.py        # Which pipeline? Which project?
 output/figures/    # Relative to what?
-../src/pipeline    # Only valid from one directory
+../src/template_prose_project/pipeline    # Only valid from one directory
 ```
 
 **Correct (absolute from repo root)**:
 ```
-projects/templates/template_prose_project/src/pipeline/
-projects/templates/template_prose_project/output/figures/section_word_counts.png
+src/template_prose_project/pipeline/
+output/figures/section_word_counts.png
 ```
 
 ---
 
 ## 6. Dataclass and Type Hint Standards
 
-Follow the patterns established in `src/pipeline/config.py` and `src/pipeline/`:
+Follow the patterns established in `src/template_prose_project/pipeline/config.py` and `src/template_prose_project/pipeline/`:
 
 - Use Python 3.10+ union syntax: `Path | None`, not `Optional[Path]`.
 - Configuration dataclasses (`ProseAnalysisConfig`, `BibliographyConfig`, `ReportConfig`, `ProjectConfig`) are **mutable** because YAML parsing populates them after construction. `ManuscriptVariables` is `frozen=True` because it represents a fully-resolved substitution payload. The rule of thumb: freeze immutable result-types; leave config containers mutable.
@@ -213,7 +213,7 @@ Follow the patterns established in `src/pipeline/config.py` and `src/pipeline/`:
   parameter and the return value.
 - Container fields use the same union syntax: `details: dict[str, object] | None = None`.
 
-**Example** (mirroring `ManuscriptVariables` in `src/manuscript/manuscript_variables.py`):
+**Example** (mirroring `ManuscriptVariables` in `src/template_prose_project/manuscript/manuscript_variables.py`):
 
 ```python
 from dataclasses import dataclass, field
@@ -226,7 +226,7 @@ class ManuscriptVariables:
     # ... immutable result type, so frozen=True is correct here.
 ```
 
-For a mutable config container (matching `ProjectConfig` in `src/pipeline/config.py`):
+For a mutable config container (matching `ProjectConfig` in `src/template_prose_project/pipeline/config.py`):
 
 ```python
 @dataclass
@@ -251,7 +251,7 @@ raise ValueError("Config invalid")
 raise FileNotFoundError("File not found")
 ```
 
-**Correct** (following the pattern in `src/pipeline/config.py` and `src/pipeline/`):
+**Correct** (following the pattern in `src/template_prose_project/pipeline/config.py` and `src/template_prose_project/pipeline/`):
 ```python
 raise FileNotFoundError(f"manuscript_dir does not exist: {manuscript_dir}")
 raise ValueError(
