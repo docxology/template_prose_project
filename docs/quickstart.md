@@ -7,7 +7,7 @@ For an independent project, follow the genuine SDK-wheel recipe in
 [STANDALONE.md](../STANDALONE.md#standalone-environment). For a canonical monorepo
 checkout, prepare Root and the project's own development environment through the
 [shared run surface](https://github.com/docxology/template/blob/main/projects/README.md#run-surface),
-then enter `projects/templates/template_prose_project/`.
+then enter ``.
 
 Sections 2, 3, 5 and 6 run from that prepared project root with
 `.venv/bin/python`. Initial dependency installation may need network access;
@@ -19,8 +19,8 @@ fixture-backed editorial checks are distinct from live review and publication.
 .venv/bin/python scripts/run_prose_pipeline.py
 ```
 
-Reads `manuscript/config.yaml`, runs prose analysis on
-`manuscript/*.md`, validates `manuscript/references.bib`, and writes:
+Reads `docs/manuscript/config.yaml`, runs prose analysis on
+`docs/manuscript/*.md`, validates `docs/manuscript/references.bib`, and writes:
 
 * `output/manuscript_report.json`
 * `output/checks.json`

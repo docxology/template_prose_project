@@ -5,7 +5,7 @@ content inside the `template_prose_project` exemplar. Sections 1–5 are
 mandatory constraints; sections 6–7 are reference material.
 
 The canonical, repository-wide manuscript-syntax reference is
-[`docs/guides/manuscript-semantics.md`](../../../../docs/guides/manuscript-semantics.md).
+[`docs/guides/manuscript-semantics.md`](https://github.com/docxology/template/blob/main/docs/guides/manuscript-semantics.md).
 Read that first; this document records prose-project-specific overlays.
 
 ---
@@ -20,14 +20,14 @@ Hyperlinks must be informative. Never use placeholder text.
 For internal cross-references, prefer relative paths to files inside the
 repository:
 
-- **BAD**: See `https://github.com/docxology/template/blob/main/projects/templates/template_prose_project/src/template_prose_project/pipeline/`
-- **GOOD**: See [`projects/templates/template_prose_project/src/template_prose_project/pipeline/`](../src/template_prose_project/pipeline/).
+- **BAD**: See `https://github.com/docxology/template/blob/main/src/template_prose_project/pipeline/`
+- **GOOD**: See [`src/template_prose_project/pipeline/`](../src/template_prose_project/pipeline/).
 
 ---
 
 ## 2. Pandoc-Crossref Cross-References
 
-Inside `manuscript/` files, use Pandoc-crossref `[@sec:label]` syntax for
+Inside `docs/manuscript/` files, use Pandoc-crossref `[@sec:label]` syntax for
 cross-section references. **Never** use raw LaTeX `\ref{}` macros in
 Markdown source — they would render literally in the HTML and slide outputs
 and bypass Pandoc-crossref's auto-numbering.
@@ -51,7 +51,7 @@ exemplar uses:
 ### Section Label Registry
 
 All eight section files use the labels enumerated in
-[`manuscript/SYNTAX.md`](../manuscript/SYNTAX.md):
+[`docs/manuscript/SYNTAX.md`](manuscript/SYNTAX.md):
 
 | File | Section H1 | Label |
 |---|---|---|
@@ -74,7 +74,7 @@ filename links.
 When the manuscript needs a numeric or string value derived from a run, use
 the `{{TOKEN_NAME}}` syntax. Values are hydrated by
 `scripts/z_generate_manuscript_variables.py`, which delegates to
-`src/manuscript/manuscript_variables.py::compute_variables`. Never hardcode a number
+`src/template_prose_project/manuscript/manuscript_variables.py::compute_variables`. Never hardcode a number
 that will change when the manuscript or the configuration changes.
 
 - **BAD**: The manuscript contains 12,345 words.
@@ -82,11 +82,11 @@ that will change when the manuscript or the configuration changes.
 
 ### Complete `{{TOKEN}}` Reference
 
-All tokens defined in `src/manuscript/manuscript_variables.py::ManuscriptVariables`:
+All tokens defined in `src/template_prose_project/manuscript/manuscript_variables.py::ManuscriptVariables`:
 
 | Token | Source |
 |---|---|
-| `{{CONFIG_TITLE}}` | `paper.title` from `manuscript/config.yaml` |
+| `{{CONFIG_TITLE}}` | `paper.title` from `docs/manuscript/config.yaml` |
 | `{{TOTAL_WORDS}}` | sum of `metrics.word_count` across all manuscript files |
 | `{{TOTAL_SENTENCES}}` | sum of `metrics.sentence_count` |
 | `{{TOTAL_PARAGRAPHS}}` | sum of `metrics.paragraph_count` |
@@ -101,13 +101,13 @@ All tokens defined in `src/manuscript/manuscript_variables.py::ManuscriptVariabl
 ### Adding a New Token
 
 1. Add a field to the `ManuscriptVariables` dataclass in
-   `projects/templates/template_prose_project/src/manuscript/manuscript_variables.py`.
+   `src/template_prose_project/manuscript/manuscript_variables.py`.
 2. Populate the new field inside
    `compute_variables(*, config_title=..., manuscript_report=...)` from the
    `manuscript_report` mapping it receives (the function is keyword-only).
-3. Add a test in `projects/templates/template_prose_project/tests/manuscript/test_manuscript_variables.py`
+3. Add a test in `tests/manuscript/test_manuscript_variables.py`
    asserting the new field's value on a known fixture.
-4. Reference the token in the appropriate `manuscript/*.md` file as
+4. Reference the token in the appropriate `docs/manuscript/*.md` file as
    `{{NEW_TOKEN}}`.
 5. Re-run the pipeline (`run_prose_pipeline.py` then
    `z_generate_manuscript_variables.py`) and confirm
@@ -119,7 +119,7 @@ If a token remains unresolved, the literal `{{TOKEN_NAME}}` will appear in
 the rendered PDF. Detect before rendering:
 
 ```bash
-grep -r "{{" projects/templates/template_prose_project/output/manuscript/ 2>/dev/null \
+grep -r "{{" output/manuscript/ 2>/dev/null \
   | grep -v ".json" \
   && echo "UNRESOLVED TOKENS FOUND" || echo "All tokens resolved"
 ```
@@ -142,12 +142,12 @@ For shell commands:
 
 ````markdown
 ```bash
-uv run pytest projects/templates/template_prose_project/tests/ -v
+uv run pytest tests/ -v
 ```
 ````
 
 For inline code referencing file paths, use single backticks:
-`projects/templates/template_prose_project/src/pipeline/`.
+`src/template_prose_project/pipeline/`.
 
 ---
 
@@ -164,7 +164,7 @@ matches the code-project style:
 | `every_file_has_h1` | true | `prose.require_h1_per_section` |
 | `bibliography_consistency` | true | `bibliography.fail_on_missing` |
 
-: Configurable checks evaluated by `src/pipeline/checks.py`. {#tbl:checks}
+: Configurable checks evaluated by `src/template_prose_project/pipeline/checks.py`. {#tbl:checks}
 ```
 
 Do not use `Table:` prefix — Pandoc infers the type from placement. Do not
@@ -180,7 +180,7 @@ The three figures generated by `scripts/y_generate_prose_figures.py`
 `output/figures/citation_density.png` — are **diagnostic outputs of the
 review pipeline**, not part of the manuscript narrative. They are surfaced
 in the human-readable review (`output/review_report.md`) for the editor,
-not embedded in `manuscript/*.md`.
+not embedded in `docs/manuscript/*.md`.
 
 This contrasts with [`template_code_project`](../../template_code_project/),
 where figures are first-class citizens of the results section. The
@@ -189,7 +189,7 @@ publishes no figures into the manuscript body. See
 [`architecture.md`](architecture.md) for the full justification.
 
 If a future revision needs to embed a figure, follow the code-project
-convention: write the PNG via `src/figures/figures.py`, reference it as a Pandoc
+convention: write the PNG via `src/template_prose_project/figures/figures.py`, reference it as a Pandoc
 image with the relative path `../output/figures/new_figure.png` and the
 anchor `{#fig:new_label}`, and document the new label here.
 

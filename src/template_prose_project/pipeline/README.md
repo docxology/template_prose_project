@@ -1,4 +1,4 @@
-# `template_prose_project/src/pipeline/`
+# `template_prose_project/src/template_prose_project/pipeline/`
 
 Importable prose-review pipeline package.
 

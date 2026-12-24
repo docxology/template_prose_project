@@ -10,12 +10,12 @@ flowchart TB
     end
 
     subgraph L2 [Layer 2 - Project orchestration]
-        CFG["src/pipeline/config.py<br/>typed YAML loader"]
-        PIPE["src/pipeline/<br/>read → analyse → check"]
-        FIG["src/figures/figures.py<br/>matplotlib renderers"]
-        MV["src/manuscript/manuscript_variables.py<br/>abstract substitution"]
-        REP["src/manuscript/report.py<br/>markdown review report"]
-        PF["src/pipeline/prose_facade.py<br/>report Protocols · render_outline · parse_bib_keys"]
+        CFG["src/template_prose_project/pipeline/config.py<br/>typed YAML loader"]
+        PIPE["src/template_prose_project/pipeline/<br/>read → analyse → check"]
+        FIG["src/template_prose_project/figures/figures.py<br/>matplotlib renderers"]
+        MV["src/template_prose_project/manuscript/manuscript_variables.py<br/>abstract substitution"]
+        REP["src/template_prose_project/manuscript/report.py<br/>markdown review report"]
+        PF["src/template_prose_project/pipeline/prose_facade.py<br/>report Protocols · render_outline · parse_bib_keys"]
     end
 
     subgraph SCR [Thin orchestrators]
@@ -45,8 +45,8 @@ sequenceDiagram
     participant CLI as scripts/run_prose_pipeline.py
     participant CFG as load_project_config
     participant PROSE as infrastructure.prose
-    participant PIPE as run_prose_pipeline (src/pipeline)
-    participant PF as src/pipeline/prose_facade.parse_bib_keys
+    participant PIPE as run_prose_pipeline (src/template_prose_project/pipeline)
+    participant PF as src/template_prose_project/pipeline/prose_facade.parse_bib_keys
     participant FS as Filesystem
     participant REP as write_review_report (src/template_prose_project/manuscript/report)
 

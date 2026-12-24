@@ -28,7 +28,7 @@ from infrastructure.prose import analyze_manuscript
 
 from template_prose_project import load_project_config, run_prose_pipeline, write_review_report
 
-config = load_project_config("manuscript/config.yaml")
+config = load_project_config("docs/manuscript/config.yaml")
 report = analyze_manuscript(
     "manuscript",
     long_sentence_threshold=config.prose.long_sentence_threshold,

@@ -2,5 +2,5 @@
 
 Mirrors `src/template_prose_project/manuscript/` (SUBMODULAR-PROSE-1):
 substitution-variable derivation, markdown review-report assembly, and the
-manuscript label/ref integrity gate over the bundled `manuscript/` tree.
+manuscript label/ref integrity gate over the bundled `docs/manuscript/` tree.
 See [`../AGENTS.md`](../AGENTS.md) for the testing contract.

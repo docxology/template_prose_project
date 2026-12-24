@@ -24,7 +24,7 @@ own algorithm.
 | Readability metric (FKGL / FRE / Gunning Fog) implementation | `infrastructure/prose/` |
 | BibTeX key extraction for the cross-check gate | `src/template_prose_project/pipeline/prose_facade.py::parse_bib_keys` (deliberately minimal regex; dialect-complete parsing lives in `infrastructure/reference/citation/` for forks that need it) |
 | Token-substitution + manuscript-tree write | `infrastructure/rendering/manuscript_injection` |
-| **Project-specific threshold checks** (`grade_level_in_band`, etc.) | `src/pipeline/checks.py` (`_check_<name>` functions) |
+| **Project-specific threshold checks** (`grade_level_in_band`, etc.) | `src/template_prose_project/pipeline/checks.py` (`_check_<name>` functions) |
 | **Project-specific report assembly** | `src/template_prose_project/manuscript/report.py` |
 | **Project-specific figure renderers** | `src/template_prose_project/figures/figures.py` |
 | **Project-specific {{TOKEN}} derivation** | `src/template_prose_project/manuscript/manuscript_variables.py` |
@@ -48,7 +48,7 @@ def _check_grade_level(report: ManuscriptReport, lo: float, hi: float) -> CheckR
     return CheckResult(name="grade_level_in_band", passed=lo <= g <= hi, ...)
 ```
 
-The intentional exception is `src/pipeline/__init__.py::run_prose_pipeline`
+The intentional exception is `src/template_prose_project/pipeline/__init__.py::run_prose_pipeline`
 itself: it writes the JSON artefacts (`manuscript_report.json`,
 `checks.json`, `evidence_summary.json`) to disk when
 `write_outputs=True`. Markdown and figures are written by the explicit
@@ -96,7 +96,7 @@ def write_review_report(
             directory is created if it does not yet exist.
         title: Heading rendered as the report's H1.
         manuscript_report: Aggregated ManuscriptReport from infrastructure.prose.
-        checks: CheckResult objects produced by src/pipeline/.
+        checks: CheckResult objects produced by src/template_prose_project/pipeline/.
         include_per_file_table: Render the per-file metrics table.
         include_outline: Render heading outlines per file.
         include_quality_flags: Render quality-flag summaries (long sentences, hedges).

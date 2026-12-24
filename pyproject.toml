@@ -69,10 +69,6 @@ exclude_lines = [
 
 [tool.uv]
 
-[tool.uv.sources]
-# Checkout preparation uses Layer 1 locally; installed acceptance requires its wheel.
-research-project-template = { path = "../../..", editable = true }
-
 # Compatibility contract for this independent exemplar release.
 [tool.template]
 platform_version = "5.3.0"

@@ -10,7 +10,7 @@
 - Stable concept DOI: [10.5281/zenodo.20417104](https://doi.org/10.5281/zenodo.20417104)
 - Latest deposited version DOI: [10.5281/zenodo.20932047](https://zenodo.org/records/20932047)
 - Additional declared locations: [github_pages](https://docxology.github.io/template_prose_project/), [huggingface_hub](https://huggingface.co/datasets/ActiveInference/template_prose_project), [ipfs_pinata](https://gateway.pinata.cloud/ipfs/QmXXUgas1amP7Pd9rRoTdJQiNUzBqKQ4r3Jf85aaGEnjz4), [netlify](https://6a44425bbd23b314b04b0154--tranquil-kleicha-0c9203.netlify.app), [osf](https://osf.io/sh2r3/), [pypi](https://test.pypi.org/project/template-prose-project/0.4.2/), [software_heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/docxology/template_prose_project)
-- Metadata source: [`manuscript/config.yaml`](manuscript/config.yaml); citation sidecars live at the project root.
+- Metadata source: [`docs/manuscript/config.yaml`](docs/manuscript/config.yaml); citation sidecars live at the project root.
 
 Additional locations are config-declared publication evidence; the central index records whether external GitHub and Zenodo checks were refreshed.
 
@@ -44,12 +44,12 @@ Fallback when the helper is unavailable:
 rsync -a \
   --exclude '.venv/' --exclude '.pytest_cache/' --exclude '.ruff_cache/' \
   --exclude 'htmlcov/' --exclude 'output/' --exclude 'rendered/' --exclude '*.egg-info/' \
-  projects/templates/template_prose_project/ projects/working/my_prose_project/
+   projects/working/my_prose_project/
 ```
 
 ## Required Post-Fork Edits
 
-- Update `manuscript/config.yaml`, `domain_profile.yaml`, `experiment_plan.yaml`,
+- Update `docs/manuscript/config.yaml`, `domain_profile.yaml`, `experiment_plan.yaml`,
   `CITATION.cff`, `.zenodo.json`, `codemeta.json`, and `pyproject.toml`.
 - Replace manuscript chapters, bibliography, review thresholds, and any
   generated-report claims.
@@ -61,8 +61,9 @@ rsync -a \
 From an independent project root, use Python 3.14 or 3.15 and a genuine
 `research-project-template==5.3.0` wheel matching `pyproject.toml`. Follow the
 [shared preparation boundary](https://github.com/docxology/template/blob/main/projects/README.md#run-surface).
-The checkout-only `tool.uv.sources` ancestor is not a standalone provider;
-`uv pip install` below does not consult it.
+The standalone repository has no ancestor `tool.uv.sources` entry, so
+`uv sync` cannot install the SDK and fails rather than resolving paths outside
+the checkout. `uv pip install` below does not consult project sources.
 
 ```bash
 : "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the genuine matching SDK wheel}"
@@ -73,8 +74,8 @@ uv pip install --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
 Initial dependency preparation needs package access or a prepared cache.
 Candidate metadata does not prove that this SDK is published on PyPI, that the
 project is installed correctly, or that public provider adoption is accepted.
-Use this prepared interpreter for the local commands below; do not re-enter
-checkout-only dependency resolution with an unqualified `uv run`.
+Use this prepared interpreter for the local commands below; do not substitute
+an unqualified `uv run` for the prepared interpreter.
 
 ## Validation Commands
 

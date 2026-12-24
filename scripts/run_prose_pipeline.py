@@ -15,12 +15,15 @@ import sys
 from pathlib import Path
 
 _project_root = Path(__file__).resolve().parent.parent
-# Project lives at projects/templates/<name>/; repo root is three levels up.
-_repo_root = _project_root.parents[2]
-sys.path.insert(0, str(_project_root))
 sys.path.insert(0, str(_project_root / "src"))
-sys.path.insert(0, str(_project_root / "src" / "template_prose_project"))
-sys.path.insert(0, str(_repo_root))
+
+
+def _default_config(project_root: Path) -> Path:
+    """Locate the bundled manuscript config without escaping the project."""
+    documented = project_root / "docs" / "manuscript" / "config.yaml"
+    if documented.is_file():
+        return documented
+    return project_root / "manuscript" / "config.yaml"
 
 from infrastructure.core.logging.utils import get_logger
 from infrastructure.prose import analyze_manuscript
@@ -37,8 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--config",
-        default=str(_project_root / "manuscript" / "config.yaml"),
-        help="Path to manuscript/config.yaml",
+        default=str(_default_config(_project_root)),
+        help="Path to the manuscript config (default: docs/manuscript/config.yaml)",
     )
     parser.add_argument(
         "--project-root",

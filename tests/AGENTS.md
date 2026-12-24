@@ -33,22 +33,22 @@ flowchart TB
 * **`tmp_path` fixture for filesystem isolation.** Tests never write to
   the project's own `output/` directory.
 * **Bundled manuscript is the integration fixture.** `test_pipeline_integration.py`
-  copies `manuscript/` to a temp dir and runs the whole pipeline against it.
+  copies `docs/manuscript/` to a temp dir and runs the whole pipeline against it.
 * **Coverage gate: 90%.** Measured coverage → [`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md); reductions should be justified in the PR.
 
 ## Running
 
 ```bash
 # Full suite
-uv run pytest projects/templates/template_prose_project/tests/ -v
+uv run pytest tests/ -v
 
 # With coverage gate
-uv run pytest projects/templates/template_prose_project/tests/ \
-    --cov=projects/templates/template_prose_project/src \
+uv run pytest tests/ \
+    --cov=src \
     --cov-fail-under=90
 
 # A single test
-uv run pytest projects/templates/template_prose_project/tests/pipeline/test_pipeline.py::TestRunProsePipeline::test_passing_run -v
+uv run pytest tests/pipeline/test_pipeline.py::TestRunProsePipeline::test_passing_run -v
 ```
 
 ## Editing rules

@@ -47,7 +47,7 @@ def _source_path(source: str, project_root: Path = PROJECT_ROOT) -> Path | None:
     relative = Path(token)
     if not relative.parts or relative.is_absolute() or ".." in relative.parts:
         return None
-    if relative.parts[0] not in {"src", "manuscript"}:
+    if relative.parts[0] not in {"src", "docs", "manuscript"}:
         return None
     root = project_root.resolve(strict=True)
     candidate = root / relative
@@ -84,7 +84,7 @@ def _assert_claim_values(project_root: Path = PROJECT_ROOT) -> None:
     assert figures_path is not None, "figure-export-dpi declared source does not resolve"
     figures_src = figures_path.read_text(encoding="utf-8")
     assert dpi["value"] == 300
-    assert "dpi=300" in figures_src, "figure-export-dpi claim no longer matches src/figures/figures.py"
+    assert "dpi=300" in figures_src, "figure-export-dpi claim no longer matches src/template_prose_project/figures/figures.py"
 
     denominator = claims["citation-density-denominator"]
     checks_path = _source_path(denominator["source"], project_root)
@@ -108,7 +108,7 @@ def test_claim_values_bind_to_live_code():
 @pytest.fixture
 def standalone_project(tmp_path: Path) -> Path:
     project = tmp_path / "standalone"
-    for lane in ("src", "manuscript", "data"):
+    for lane in ("src", "docs", "data"):
         shutil.copytree(PROJECT_ROOT / lane, project / lane, ignore=shutil.ignore_patterns("__pycache__"))
     return project
 

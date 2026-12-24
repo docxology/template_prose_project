@@ -29,7 +29,7 @@ keeps a capability blocked rather than silently promoting it.
 ## Configurable-surface gaps
 
 - Keep `docs/manuscript/config.yaml.example` stricter than the bundled exemplar config so forks see realistic editorial defaults; preserve the existing shape and threshold regression tests when the contract changes.
-- Threshold-name or report-key migrations require the existing check-name and schema-shape assertions in `tests/test_pipeline.py` plus a scoped row when the public contract changes.
+- Threshold-name or report-key migrations require the existing check-name and schema-shape assertions in `tests/pipeline/test_pipeline.py` plus a scoped row when the public contract changes.
 
 ## Documentation and signposting gaps
 
@@ -56,7 +56,7 @@ No active rows are currently scoped at this size.
 
 | ID | Status | Size | Dependency | Next action / unblock condition | Proving artifact | Acceptance command | Negative control |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `PROSE-LLM-REVIEW-1` | blocked-tool | Medium | Explicit configured provider and transcript | Install or pin the required tool, or record its unavailable status to unblock; run project tests with LLM disabled by default and attach opt-in review receipt. | opt-in review receipt | `uv run pytest projects/templates/template_prose_project/tests -q --no-cov --timeout=120` | enabled review without provider must fail closed |
+| `PROSE-LLM-REVIEW-1` | blocked-tool | Medium | Explicit configured provider and transcript | Install or pin the required tool, or record its unavailable status to unblock; run project tests with LLM disabled by default and attach opt-in review receipt. | opt-in review receipt | `uv run pytest tests -q --no-cov --timeout=120` | enabled review without provider must fail closed |
 
 ## Major upcoming
 

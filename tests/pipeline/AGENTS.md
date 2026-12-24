@@ -10,7 +10,7 @@ when its subject module moves.
 
 - `README.md` — scope of this cluster.
 - `pipeline_helpers.py` — shared helper: calls `infrastructure.prose.analyze_manuscript`
-  before `src.pipeline.run_prose_pipeline`; imported flat by the integration tests
+  before `template_prose_project.pipeline.run_prose_pipeline`; imported flat by the integration tests
   in this directory.
 
 ## See Also
