@@ -81,7 +81,7 @@ Standalone repositories are publication mirrors for source, DOI metadata, and
 tracked rendered artifacts. Use the monorepo above when you need the full shared
 infrastructure, pipeline stages, or cross-template validation.
 
-For an independent project, use the genuine SDK-wheel preparation and project-root
+For an independent project, use the locked environment preparation and project-root
 commands in [STANDALONE.md](STANDALONE.md#standalone-environment).
 
 ## Why this template — the transferable pattern
@@ -220,8 +220,9 @@ python -m pytest tests/ \
 
 The `.github/workflows/ci.yml` workflow runs this gate and
 `python scripts/run_prose_pipeline.py --strict` on every push and pull
-request. It installs the declared `research-project-template==5.3.0` provider
-from the public `docxology/template` monorepo.
+request. It prepares the locked environment, which pins the declared
+`research-project-template` 5.3.0 SDK to a fixed public commit in
+`pyproject.toml` and `uv.lock`.
 
 Full end-to-end (tests → analysis → render → validate → copy):
 

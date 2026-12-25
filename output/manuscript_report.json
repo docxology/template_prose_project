@@ -1,10 +1,10 @@
 {
-  "total_words": 1842,
+  "total_words": 1857,
   "total_sentences": 90,
   "total_paragraphs": 65,
   "avg_flesch_reading_ease": 21.25,
-  "avg_flesch_kincaid_grade": 15.68,
-  "avg_gunning_fog": 16.38,
+  "avg_flesch_kincaid_grade": 15.72,
+  "avg_gunning_fog": 16.43,
   "citation_keys": [
     "peng2011reproducible",
     "gunning1952technique",
@@ -76,21 +76,21 @@
     {
       "name": "01_introduction.md",
       "metrics": {
-        "char_count": 2032,
-        "word_count": 268,
+        "char_count": 2068,
+        "word_count": 275,
         "sentence_count": 10,
         "paragraph_count": 5,
-        "syllable_count": 548,
-        "avg_words_per_sentence": 26.8,
-        "avg_syllables_per_word": 2.045,
-        "complex_word_count": 60,
-        "complex_word_fraction": 0.224,
-        "flesch_reading_ease": 6.64,
-        "flesch_kincaid_grade": 18.99,
-        "gunning_fog": 19.68
+        "syllable_count": 560,
+        "avg_words_per_sentence": 27.5,
+        "avg_syllables_per_word": 2.036,
+        "complex_word_count": 61,
+        "complex_word_fraction": 0.222,
+        "flesch_reading_ease": 6.65,
+        "flesch_kincaid_grade": 19.16,
+        "gunning_fog": 19.87
       },
       "structure": {
-        "total_words": 307,
+        "total_words": 325,
         "max_depth": 1,
         "has_h1": true,
         "has_skipped_level": false,
@@ -106,19 +106,19 @@
             "level": 1,
             "title": "Introduction {#sec:introduction}",
             "line": 1,
-            "word_count": 307
+            "word_count": 325
           }
         ]
       },
       "quality": {
-        "word_count": 268,
+        "word_count": 275,
         "passive_count": 2,
         "hedge_count": 0,
         "citation_count": 3,
         "long_sentence_count": 3,
-        "passive_density_per_1000": 7.46,
+        "passive_density_per_1000": 7.27,
         "hedge_density_per_1000": 0.0,
-        "citation_density_per_1000": 11.19,
+        "citation_density_per_1000": 10.91,
         "citation_keys": [
           "peng2011reproducible",
           "gunning1952technique",
@@ -126,34 +126,34 @@
         ],
         "passive_sentences": [
           "The traditional remedy — a senior co-author re-reading the manuscript with [@strunk2000elements] in hand — is slow, non-reproducible, and impossible to apply continuously.\n\n exists to demonstrate that the editorial-review pass can be expressed as a **deterministic, configurable, infrastructure-backed pipeline**.",
-          "The orchestrator script  reads the manuscript directory and calls [](../../../../infrastructure/prose/SKILL.md) to produce a ;  then cross-checks the cited keys against the  (via the project-owned  helper), evaluates each configured check, and writes the JSON artefacts, while  assembles the markdown review and three diagnostic figures are rendered from the report."
+          "The orchestrator script  reads the manuscript directory and calls [](https://github.com/docxology/template/blob/main/infrastructure/prose/SKILL.md) to produce a ;  then cross-checks the cited keys against the  (via the project-owned  helper), evaluates each configured check, and writes the JSON artefacts, while  assembles the markdown review and three diagnostic figures are rendered from the report."
         ],
         "hedge_words": [],
         "long_sentences": [
           "A working draft accumulates structural drift (skipped heading levels, sections that have grown to 2,000 words while their siblings sit at 200), readability drift (a once-clean introduction now reads at the Gunning Fog level of a legal contract [@gunning1952technique]), and citation drift ( references that no longer exist in , or bibliography entries that nobody actually cites).",
           "The traditional remedy — a senior co-author re-reading the manuscript with [@strunk2000elements] in hand — is slow, non-reproducible, and impossible to apply continuously.\n\n exists to demonstrate that the editorial-review pass can be expressed as a **deterministic, configurable, infrastructure-backed pipeline**.",
-          "The orchestrator script  reads the manuscript directory and calls [](../../../../infrastructure/prose/SKILL.md) to produce a ;  then cross-checks the cited keys against the  (via the project-owned  helper), evaluates each configured check, and writes the JSON artefacts, while  assembles the markdown review and three diagnostic figures are rendered from the report."
+          "The orchestrator script  reads the manuscript directory and calls [](https://github.com/docxology/template/blob/main/infrastructure/prose/SKILL.md) to produce a ;  then cross-checks the cited keys against the  (via the project-owned  helper), evaluates each configured check, and writes the JSON artefacts, while  assembles the markdown review and three diagnostic figures are rendered from the report."
         ]
       }
     },
     {
       "name": "02_methodology.md",
       "metrics": {
-        "char_count": 3503,
-        "word_count": 483,
+        "char_count": 3555,
+        "word_count": 491,
         "sentence_count": 29,
         "paragraph_count": 24,
-        "syllable_count": 857,
-        "avg_words_per_sentence": 16.655,
-        "avg_syllables_per_word": 1.774,
-        "complex_word_count": 77,
+        "syllable_count": 870,
+        "avg_words_per_sentence": 16.931,
+        "avg_syllables_per_word": 1.772,
+        "complex_word_count": 78,
         "complex_word_fraction": 0.159,
-        "flesch_reading_ease": 39.82,
-        "flesch_kincaid_grade": 11.84,
-        "gunning_fog": 13.04
+        "flesch_reading_ease": 39.75,
+        "flesch_kincaid_grade": 11.92,
+        "gunning_fog": 13.13
       },
       "structure": {
-        "total_words": 671,
+        "total_words": 694,
         "max_depth": 2,
         "has_h1": true,
         "has_skipped_level": false,
@@ -212,31 +212,31 @@
             "level": 2,
             "title": "Cross-check",
             "line": 21,
-            "word_count": 140
+            "word_count": 150
           },
           {
             "level": 2,
             "title": "Evaluate",
             "line": 34,
-            "word_count": 150
+            "word_count": 151
           },
           {
             "level": 2,
             "title": "Render",
             "line": 48,
-            "word_count": 180
+            "word_count": 192
           }
         ]
       },
       "quality": {
-        "word_count": 483,
+        "word_count": 491,
         "passive_count": 3,
         "hedge_count": 0,
         "citation_count": 3,
         "long_sentence_count": 7,
-        "passive_density_per_1000": 6.21,
+        "passive_density_per_1000": 6.11,
         "hedge_density_per_1000": 0.0,
-        "citation_density_per_1000": 6.21,
+        "citation_density_per_1000": 6.11,
         "citation_keys": [
           "flesch1948new",
           "kincaid1975derivation",
@@ -253,9 +253,9 @@
           "Scaffolding files (, , , , ) are excluded by default — they hold infrastructure documentation rather than manuscript prose.\n\n## Analyse\n\nFor each file, three analysers run in parallel:\n\n* **Metrics** () — word, sentence, paragraph, syllable counts; average words per sentence; average syllables per word; complex-word fraction; Flesch Reading Ease [@flesch1948new]; Flesch-Kincaid Grade Level [@kincaid1975derivation]; Gunning Fog Index [@gunning1952technique].",
           "The implementations are textbook formulae over a vowel-group syllable heuristic; they're good enough for a writer-facing signal, not for linguistic research.\n\n* **Structure** () — heading outline, per-section word counts, max heading depth, presence of an H1, detection of skipped heading levels (e.g. an H1 followed directly by an H3).\n\n* **Quality** () — passive-voice candidates (heuristic: \"be\" form + past participle), hedge-word density, citation density (Pandoc-style  extraction), long-sentence flagging.",
           "The check has four tunable behaviours via :\n\n| Setting | Effect |\n|---|---|\n|  | Any cited  that does not exist in the bib fails the check. |\n|  | Missing citations are warned but do not fail the run. |\n|  | Bib entries that are never cited fail the check. |\n|  | Unused entries are warned but do not fail. |\n\nThe check compares the cited keys from the  against the BibTeX keys returned by  — a deliberately minimal regex that skips  blocks.",
-          "(Forks that need dialect-complete BibTeX parsing can swap in [](../../../../infrastructure/reference/citation/SKILL.md) at the script layer; the exemplar's own gate does not require it.)\n\n## Evaluate\n\nThe report runs through a set of pure check functions:\n\n*  — the manuscript-wide weighted average FKGL falls within .\n*  — citations per 1000 words ≥ .\n*  — no file uses a skipped heading level (when ).\n*  — every file has an H1 (when ).\n*  — citation/bib consistency per the  policy block.",
+          "(Forks that need dialect-complete BibTeX parsing can swap in [](https://github.com/docxology/template/blob/main/infrastructure/reference/citation/SKILL.md) at the script layer; the exemplar's own gate does not require it.)\n\n## Evaluate\n\nThe report runs through a set of pure check functions:\n\n*  — the manuscript-wide weighted average FKGL falls within [, ].\n*  — citations per 1000 words ≥ .\n*  — no file uses a skipped heading level (when ).\n*  — every file has an H1 (when ).\n*  — citation/bib consistency per the  policy block.",
           "A  key ( for the bundled exemplar;  in ) seeds the defaults for any knob the YAML does not set explicitly, so a fork can adopt a named editorial profile in one line and override individual knobs afterwards.\n\n## Render\n\n writes a markdown file with:\n\n* Top-line counts (files, words, sentences, paragraphs, averages).\n* A pass/fail table for every check.\n* Per-file metrics table (word count, sentence count, FRE, FKGL, Fog, citations, hedges, passives).\n* Heading outline per file.\n* Quality-flag callouts (long sentences, passive candidates, hedges) per file.",
-          "Three orchestrators run in lexicographic order (so the figure and variable\nstages always see a fresh review):\n\n*  writes \n  (the raw ),  (the list of check\n  results),  (the human-readable review report),\n   (versioned diagnostic-only evidence), and\n   (one-line metadata).\n*  reads \n  and writes .\n*  reads \n  +  and writes \n  along with a resolved manuscript tree under .\n*  is **not** modified by this pipeline — the prose project does not generate citations, only validates them."
+          "Three orchestrators run in lexicographic order (so the figure and variable\nstages always see a fresh review):\n\n*  writes \n  (the raw ),  (the list of check\n  results),  (the human-readable review report),\n   (versioned diagnostic-only evidence), and\n   (one-line metadata).\n*  reads \n  and writes ,\n  , and\n  .\n*  reads \n  +  and writes \n  along with a resolved manuscript tree under .\n*  is **not** modified by this pipeline — the prose project does not generate citations, only validates them."
         ]
       }
     },
@@ -276,7 +276,7 @@
         "gunning_fog": 14.78
       },
       "structure": {
-        "total_words": 417,
+        "total_words": 419,
         "max_depth": 1,
         "has_h1": true,
         "has_skipped_level": false,
@@ -292,7 +292,7 @@
             "level": 1,
             "title": "Results {#sec:results}",
             "line": 1,
-            "word_count": 417
+            "word_count": 419
           }
         ]
       },
@@ -340,7 +340,7 @@
         "gunning_fog": 19.81
       },
       "structure": {
-        "total_words": 242,
+        "total_words": 248,
         "max_depth": 1,
         "has_h1": true,
         "has_skipped_level": false,
@@ -356,7 +356,7 @@
             "level": 1,
             "title": "Conclusion {#sec:conclusion}",
             "line": 1,
-            "word_count": 242
+            "word_count": 248
           }
         ]
       },
@@ -397,7 +397,7 @@
         "gunning_fog": 14.03
       },
       "structure": {
-        "total_words": 319,
+        "total_words": 318,
         "max_depth": 2,
         "has_h1": true,
         "has_skipped_level": false,
@@ -418,7 +418,7 @@
             "level": 1,
             "title": "Pipeline Internals {#sec:pipeline_internals}",
             "line": 1,
-            "word_count": 185
+            "word_count": 184
           },
           {
             "level": 2,
@@ -460,7 +460,7 @@
         "gunning_fog": 16.43
       },
       "structure": {
-        "total_words": 308,
+        "total_words": 282,
         "max_depth": 2,
         "has_h1": true,
         "has_skipped_level": false,
@@ -478,7 +478,7 @@
           {
             "level": 2,
             "title": "Determinism guarantees",
-            "line": 25
+            "line": 23
           }
         ],
         "sections": [
@@ -486,18 +486,18 @@
             "level": 1,
             "title": "Reproducibility {#sec:reproducibility}",
             "line": 1,
-            "word_count": 164
+            "word_count": 168
           },
           {
             "level": 2,
             "title": "Verifying reproducibility locally",
             "line": 11,
-            "word_count": 90
+            "word_count": 60
           },
           {
             "level": 2,
             "title": "Determinism guarantees",
-            "line": 25,
+            "line": 23,
             "word_count": 54
           }
         ]

@@ -16,7 +16,7 @@ multi-page tables will likely need everything below.
 \usepackage{geometry}
 \usepackage{float}
 \usepackage{graphicx}
-\geometry{margin=0.25in}
+\geometry{margin=0.25in,includefoot}
 
 % Tables (longtable is required for any review-report table that crosses pages)
 \usepackage{booktabs}
@@ -46,4 +46,4 @@ multi-page tables will likely need everything below.
 
 > **Heavy math fork.** If you add gradient-descent equations or other Unicode-heavy
 > notation, port a JuliaMono / `unicode-math` font block into this preamble.
-> See [`manuscript/AGENTS.md`](AGENTS.md) for operator guidance.
+> See [`docs/manuscript/AGENTS.md`](AGENTS.md) for operator guidance.

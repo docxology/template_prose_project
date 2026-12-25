@@ -18,7 +18,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "research-project-template==5.3.0",
+    # The 5.3.0 distribution is not published on PyPI; pin the exact public SDK commit.
+    "research-project-template @ git+https://github.com/docxology/template.git@107bb62db19fa293f1d0520323faa6a79fd8d5a1",
     "requests>=2.31.0",
     "pyyaml>=6.0",
     "matplotlib>=3.7",

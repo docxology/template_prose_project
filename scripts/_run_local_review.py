@@ -8,8 +8,9 @@ import sys
 
 # Use the same declared SDK selection as the isolated supervised worker.
 # An inherited copied checkout on PYTHONPATH cannot select the controller SDK.
-if not sys.flags.isolated:
-    os.execv(sys.executable, [sys.executable, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+_executable = os.path.join(os.path.realpath(os.path.dirname(sys.executable)), os.path.basename(sys.executable))
+if not sys.flags.isolated or os.path.normpath(sys.executable) != _executable:
+    os.execv(_executable, [_executable, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
 
 import tempfile
 from pathlib import Path
@@ -33,7 +34,7 @@ if getattr(sys, "_template_executed_bytecode_audit", None) is None:
     _audit_spec = importlib.util.find_spec("infrastructure")
     if _audit_spec is None or _audit_spec.origin is None:
         raise SystemExit("the declared platform distribution is unavailable")
-    _platform_source = Path(_audit_spec.origin).absolute().parent
+    _platform_source = Path(_audit_spec.origin).resolve().parent
     _audit_path = _platform_source / "core/bytecode_audit.py"
     _audit_directory = os.open(_audit_path.anchor, getattr(os, "O_PATH", os.O_RDONLY) | os.O_DIRECTORY)
     _audit_directories = [_audit_directory]
@@ -96,6 +97,7 @@ if getattr(sys, "_template_executed_bytecode_audit", None) is None:
         startup_code=sys._getframe().f_code,
     )
 
+from template_prose_project.pipeline.config import load_project_config
 from template_prose_project.pipeline.llm_review import produce_local_review, validate_transcript
 from infrastructure.core.project_paths import resolve_source_manuscript_dir
 from infrastructure.llm.core.local_ollama import validate_local_endpoint, LocalModelUnavailable
@@ -104,6 +106,24 @@ from infrastructure.llm.core.local_review_operation import (
     run_review_worker,
     supervise_local_review,
 )
+
+
+def _resolve_manuscript_dir(project: Path) -> Path:
+    """Resolve the configured manuscript directory with a conventional fallback."""
+    for config_path in (
+        project / "docs" / "manuscript" / "config.yaml",
+        project / "manuscript" / "config.yaml",
+    ):
+        if config_path.is_file():
+            config = load_project_config(config_path)
+            configured = (project / config.manuscript_dir).resolve()
+            try:
+                configured.relative_to(project)
+            except ValueError as exc:
+                raise ValueError(f"manuscript_dir escapes project root: {config.manuscript_dir!r}") from exc
+            if configured.is_dir():
+                return configured
+    return resolve_source_manuscript_dir(project)
 
 
 def main() -> int:
@@ -129,7 +149,7 @@ def main() -> int:
     except ValueError as exc:
         parser.error(str(exc))
     try:
-        project = args.project_root.absolute()
+        project = args.project_root.resolve()
         script = Path(__file__).absolute()
         if args.worker_request is not None:
             if not args.request_digest:
@@ -145,7 +165,7 @@ def main() -> int:
             )
         if args.request_digest is not None:
             parser.error("Worker transport requires the parent request")
-        manuscript_dir = resolve_source_manuscript_dir(project)
+        manuscript_dir = _resolve_manuscript_dir(project)
         sources = tuple(
             path.relative_to(project).as_posix() for path in sorted(manuscript_dir.glob("[0-9][0-9]_*.md"))
         )

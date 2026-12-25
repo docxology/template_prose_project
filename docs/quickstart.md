@@ -3,11 +3,11 @@
 
 ## 1. Prepare the selected environment
 
-For an independent project, follow the genuine SDK-wheel recipe in
+For an independent project, follow the standalone environment recipe in
 [STANDALONE.md](../STANDALONE.md#standalone-environment). For a canonical monorepo
 checkout, prepare Root and the project's own development environment through the
 [shared run surface](https://github.com/docxology/template/blob/main/projects/README.md#run-surface),
-then enter ``.
+then enter `projects/templates/template_prose_project`.
 
 Sections 2, 3, 5 and 6 run from that prepared project root with
 `.venv/bin/python`. Initial dependency installation may need network access;

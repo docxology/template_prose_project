@@ -1,11 +1,12 @@
 # Validation Report
 
-**Generated:** 2026-08-03T00:37:19Z
+**Generated:** 2026-12-24T04:30:32Z
 
 ## Validation Checks
 
 - ✅ PASS: PDF validation
 - ✅ PASS: Transmission bookends
+- ✅ PASS: Enabled render outputs
 - ✅ PASS: Markdown validation
 - ✅ PASS: Output structure
 - ✅ PASS: Figure registry

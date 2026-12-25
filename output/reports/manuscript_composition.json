@@ -1,73 +1,73 @@
 {
-  "algorithm": "web-renderer-combine-v1",
-  "binding_sha256": "f7ea318657a01cc137cbe04d5e7f701e0276abf86b66628ddf996f7d73538456",
+  "algorithm": "web-renderer-source-context-v2",
+  "binding_sha256": "9a7e126095cb8b7904b19ec613da025d1978f3a0e0b5234b46743efb05be3e5c",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "9be265877c9e87973e0b27b1567e04b165f8fbe1de51a5a33e8e821e34774eb1",
-  "combined_size_bytes": 22614,
+  "combined_sha256": "808aec80f7dcaf83e1ca67957dfb83207a332ec0338ca06937538a068c5e14d5",
+  "combined_size_bytes": 24880,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
       "ordinal": 1,
       "path": "output/manuscript/00_00_transmission_begin.md",
-      "sha256": "be332c69378c4563cba04a5c8b25d8eec553f3a0a96f66e8759623b3735f7211",
-      "size_bytes": 1538
+      "sha256": "2edb3ccdf961257ad1f785f1d5f6e76e032c26a51ec967a8c1487f3568fab73d",
+      "size_bytes": 1426
     },
     {
       "ordinal": 2,
       "path": "output/manuscript/00_abstract.md",
-      "sha256": "1b8f336e60fc6575ebce63106dfe1b6ffcd6a58e1313528f0ba207c4e67e5ded",
-      "size_bytes": 2176
+      "sha256": "da47feca40413f16f1942726bfbb157dba4798336f8706b186c5bba57c56b46f",
+      "size_bytes": 2167
     },
     {
       "ordinal": 3,
       "path": "output/manuscript/01_introduction.md",
-      "sha256": "7a9ce953c4c394d578f99aec0cf3740c1354698d410549af02005ebc297fc219",
-      "size_bytes": 2344
+      "sha256": "38f7ac1f3ea10335bb4c83c3993b55938583e09edb2341f3dd6166866ba29ccd",
+      "size_bytes": 2470
     },
     {
       "ordinal": 4,
       "path": "output/manuscript/02_methodology.md",
-      "sha256": "cd8aa4fc32077f009eb3ec456ae1fd9a3432db030ce4e025b9697cfb05644b49",
-      "size_bytes": 4997
+      "sha256": "be3fb745b319b0c5a9ab4a5e38da1b2689e12bbc41341830a84c6ca6feba9a31",
+      "size_bytes": 5157
     },
     {
       "ordinal": 5,
       "path": "output/manuscript/03_results.md",
-      "sha256": "fffbe89a1212c4f3be0f0337123a7a6bea0f73769cf196d23545ec0f0764d593",
-      "size_bytes": 2972
+      "sha256": "db5c6ef8be6ecd9a94f8e0b8f536ec50ea80ef71ef266c7d799de3984588d851",
+      "size_bytes": 2982
     },
     {
       "ordinal": 6,
       "path": "output/manuscript/04_conclusion.md",
-      "sha256": "ff67498297de15a3420125bca6c0b1d690902ce63fa448ed178c2a03a520bdb2",
-      "size_bytes": 1894
+      "sha256": "b955b0776d70be7e9c5a251744da2250ba88526560709048d45e520f3b6ddeb9",
+      "size_bytes": 1936
     },
     {
       "ordinal": 7,
       "path": "output/manuscript/05_pipeline_internals.md",
-      "sha256": "ffdff6ca473f551fc1a56f3f522a24cde0b73e96e8dbc438d5101a507edf1d6f",
-      "size_bytes": 2739
+      "sha256": "53b78bca44cd2f7b1508889a6570069e4ce7bf19a36fc1af5c13cac330a0e032",
+      "size_bytes": 2725
     },
     {
       "ordinal": 8,
       "path": "output/manuscript/06_reproducibility.md",
-      "sha256": "e2fd572bbd5365d29a11cfceea0f4d23646faeea4e76dec0dfbb58dc64041549",
-      "size_bytes": 2434
+      "sha256": "9520145beae49ae331e8e0862a326241476db91829172b1f2156830b770abf32",
+      "size_bytes": 2196
     },
     {
       "ordinal": 9,
       "path": "output/manuscript/99_references.md",
-      "sha256": "8c04264bafcc2745d57027c8f8930b4c2079f3afbc2b60c5310337d932f8f877",
-      "size_bytes": 917
+      "sha256": "adfc3c45f7d75a06f0c6beba5bb32cd6eb8e1f56e92919dd1ce537fa61f50c8d",
+      "size_bytes": 916
     },
     {
       "ordinal": 10,
       "path": "output/manuscript/99_zz_transmission_end.md",
-      "sha256": "d6ccac47874200f2f75df26f7846ef41fa80290c7ba67fdc10a12c8420be645c",
-      "size_bytes": 543
+      "sha256": "28969352ed0aa08caf7a3f211cab0e5d8689310f07a6a2e1c1de45c1d836fffc",
+      "size_bytes": 537
     }
   ],
-  "ordered_inputs_sha256": "a5ab0f47a4a4bd674b13a5f7738e1578f3887d1f67ca853de039c24503fd169f",
-  "project": "templates/template_prose_project",
+  "ordered_inputs_sha256": "7cda7f8f187a0326e506de257f6de9e78cf29dd357d422f4d08e56da483caa7e",
+  "project": "template_prose_project",
   "schema_version": "template-manuscript-composition-v1"
 }

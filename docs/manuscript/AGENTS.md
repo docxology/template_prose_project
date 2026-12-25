@@ -1,4 +1,4 @@
-# `template_prose_project/manuscript/`
+# `template_prose_project/docs/manuscript/`
 
 Manuscript directory — single source of truth for run policy and the
 prose itself.
@@ -7,7 +7,7 @@ prose itself.
 
 ```mermaid
 flowchart TB
-    M[template_prose_project/manuscript/]
+    M[template_prose_project/docs/manuscript/]
     M --> CFG[config.yaml<br/>single source of truth · all knobs]
     M --> PRE[preamble.md<br/>LaTeX preamble for Pandoc]
     M --> S00[00_abstract.md<br/>Run-snapshot variables]

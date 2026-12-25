@@ -48,6 +48,24 @@ flowchart TB
 | `output/figures/*.png` | `y_generate_prose_figures.py` | humans / CI dashboards — standalone diagnostics, deliberately **not** embedded in the manuscript PDF (see `docs/manuscript/03_results.md`) |
 | `docs/manuscript/references.bib` | **NOT** modified by this pipeline (read-only) | `pipeline/` cross-checks against it |
 
+## Regeneration
+
+After changing `docs/manuscript/` or its config, regenerate the tracked
+editorial artefacts from the project root:
+
+```bash
+.venv/bin/python scripts/run_prose_pipeline.py --strict
+.venv/bin/python scripts/y_generate_prose_figures.py
+.venv/bin/python scripts/z_generate_manuscript_variables.py
+```
+
+Then rebuild the configured PDF, HTML, and slide deliverables with the pinned
+SDK renderer (headless Chrome is required for the Mermaid diagrams; see the
+README prerequisites) and refresh `output/reports/validation_report.*` and
+`output/reports/rendered_provenance.json`. The
+`test_tracked_outputs_match_fresh_pipeline_run` regression test fails when the
+tracked prose report or hydrated manuscript diverges from a fresh run.
+
 ## Conventions
 
 * **Stable filenames.** Every output file has a fixed name; downstream

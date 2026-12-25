@@ -58,24 +58,18 @@ rsync -a \
 
 ## Standalone environment
 
-From an independent project root, use Python 3.14 or 3.15 and a genuine
-`research-project-template==5.3.0` wheel matching `pyproject.toml`. Follow the
-[shared preparation boundary](https://github.com/docxology/template/blob/main/projects/README.md#run-surface).
-The standalone repository has no ancestor `tool.uv.sources` entry, so
-`uv sync` cannot install the SDK and fails rather than resolving paths outside
-the checkout. `uv pip install` below does not consult project sources.
+From an independent project root, use Python 3.14 or 3.15. The declared
+`research-project-template` 5.3.0 SDK is pinned to a fixed public commit in
+`pyproject.toml` and `uv.lock`, so the locked environment is reproducible
+without an unpublished local wheel.
 
 ```bash
-: "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the genuine matching SDK wheel}"
-uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
+uv sync --locked --extra dev
 ```
 
-Initial dependency preparation needs package access or a prepared cache.
-Candidate metadata does not prove that this SDK is published on PyPI, that the
-project is installed correctly, or that public provider adoption is accepted.
-Use this prepared interpreter for the local commands below; do not substitute
-an unqualified `uv run` for the prepared interpreter.
+Initial dependency preparation needs package access or a prepared cache. Use
+the prepared `.venv/bin/python` interpreter for the local commands below; do
+not substitute an unqualified `uv run` for the prepared interpreter.
 
 ## Validation Commands
 

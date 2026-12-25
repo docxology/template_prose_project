@@ -90,7 +90,7 @@ prose:
 # Bibliography cross-check.
 # ---------------------------------------------------------------------------
 bibliography:
-  references_path: "manuscript/references.bib"
+  references_path: "docs/manuscript/references.bib"
   fail_on_missing: true   # cited [@key] not in bib → fail
   fail_on_unused: true    # bib entry never cited → fail (stricter than bundled)
 
