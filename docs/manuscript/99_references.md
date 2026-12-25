@@ -7,6 +7,6 @@ This project does not auto-generate the bibliography — it **validates** that e
 To validate that `references.bib` is syntactically clean:
 
 ```bash
-uv run python -m infrastructure.reference.citation.cli validate \
-    projects/templates/template_prose_project/manuscript/references.bib --strict
+.venv/bin/python -m infrastructure.reference.citation.cli validate \
+    docs/manuscript/references.bib --strict
 ```

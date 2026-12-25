@@ -18,6 +18,31 @@ def _setup_isolated(tmp_path: Path) -> Path:
     return iso
 
 
+def _setup_custom_isolated(tmp_path: Path) -> Path:
+    iso = tmp_path / "iso-custom"
+    custom = iso / "custom"
+    custom.mkdir(parents=True)
+    (custom / "01_custom.md").write_text(
+        "# Custom section\n\n"
+        "One citation [@example]. Files: {{FILES_ANALYSED}}. "
+        "See [the figure](../output/figures/section_word_counts.png).\n",
+        encoding="utf-8",
+    )
+    (custom / "references.bib").write_text(
+        "@article{example,\n  title = {Example},\n  author = {Doe, Jane},\n  year = {2024}\n}\n",
+        encoding="utf-8",
+    )
+    (custom / "config.yaml").write_text(
+        'paper:\n  title: "Custom Layout"\n'
+        'manuscript_dir: "custom"\n'
+        "bibliography:\n"
+        '  references_path: "custom/references.bib"\n'
+        "  fail_on_missing: true\n",
+        encoding="utf-8",
+    )
+    return iso
+
+
 def test_run_prose_pipeline_offline(tmp_path: Path):
     iso = _setup_isolated(tmp_path)
     result = subprocess.run(
@@ -146,3 +171,84 @@ def test_z_generate_manuscript_variables(tmp_path: Path):
     assert substituted_dir.is_dir()
     for md in substituted_dir.glob("*.md"):
         assert "{{" not in md.read_text(encoding="utf-8"), f"unresolved tokens in {md}"
+
+
+def test_z_generate_manuscript_variables_custom_manuscript_dir(tmp_path: Path):
+    """The configured manuscript_dir is honoured by hydration, not only analysis."""
+    iso = _setup_custom_isolated(tmp_path)
+    config = iso / "custom" / "config.yaml"
+    p1 = subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_ROOT / "scripts" / "run_prose_pipeline.py"),
+            "--config",
+            str(config),
+            "--project-root",
+            str(iso),
+        ],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p1.returncode == 0, p1.stderr
+    assert (iso / "output" / "manuscript_report.json").exists()
+
+    p2 = subprocess.run(
+        [
+            sys.executable,
+            str(PROJECT_ROOT / "scripts" / "z_generate_manuscript_variables.py"),
+            "--project-root",
+            str(iso),
+            "--config",
+            str(config),
+        ],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p2.returncode == 0, p2.stderr
+    resolved = iso / "output" / "manuscript" / "01_custom.md"
+    assert resolved.is_file()
+    text = resolved.read_text(encoding="utf-8")
+    assert "{{" not in text
+    assert "Files: 1." in text
+    assert "../figures/section_word_counts.png" in text
+    assert (iso / "output" / "manuscript" / "references.bib").is_file()
+    assert (iso / "output" / "manuscript" / "config.yaml").is_file()
+
+
+def test_tracked_outputs_match_fresh_pipeline_run(tmp_path: Path):
+    """Tracked report and hydrated manuscript outputs must match a fresh run."""
+    iso = _setup_isolated(tmp_path)
+    for script, extra in (
+        ("run_prose_pipeline.py", ("--config", str(iso / "docs" / "manuscript" / "config.yaml"), "--project-root", str(iso))),
+        ("z_generate_manuscript_variables.py", ("--project-root", str(iso))),
+    ):
+        result = subprocess.run(
+            [sys.executable, str(PROJECT_ROOT / "scripts" / script), *extra],
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, result.stderr
+
+    tracked_summary = json.loads((PROJECT_ROOT / "output" / "run_summary.json").read_text(encoding="utf-8"))
+    fresh_summary = json.loads((iso / "output" / "run_summary.json").read_text(encoding="utf-8"))
+    assert fresh_summary == tracked_summary
+
+    tracked_variables = json.loads(
+        (PROJECT_ROOT / "output" / "data" / "manuscript_variables.json").read_text(encoding="utf-8")
+    )
+    fresh_variables = json.loads(
+        (iso / "output" / "data" / "manuscript_variables.json").read_text(encoding="utf-8")
+    )
+    assert fresh_variables == tracked_variables
+
+    for fresh in sorted((iso / "output" / "manuscript").glob("*.md")):
+        if fresh.name in {"00_00_transmission_begin.md", "99_zz_transmission_end.md"}:
+            continue
+        tracked = PROJECT_ROOT / "output" / "manuscript" / fresh.name
+        assert tracked.is_file(), f"missing tracked output {fresh.name}"
+        assert tracked.read_text(encoding="utf-8") == fresh.read_text(encoding="utf-8"), (
+            f"stale tracked output {fresh.name}; regenerate output/"
+        )

@@ -18,23 +18,15 @@ jobs:
         with:
           python-version: "3.14"
 
-      - name: Install declared research-project-template SDK
-        run: |
-          mkdir -p /tmp/template-sdk
-          git -C /tmp/template-sdk init -q
-          git -C /tmp/template-sdk remote add origin https://github.com/docxology/template.git
-          git -C /tmp/template-sdk config core.sparseCheckout true
-          mkdir -p /tmp/template-sdk/.git/info
-          printf 'infrastructure/\npyproject.toml\nREADME.md\nLICENSE\n' > /tmp/template-sdk/.git/info/sparse-checkout
-          git -C /tmp/template-sdk fetch --depth 1 origin 107bb62db19fa293f1d0520323faa6a79fd8d5a1
-          git -C /tmp/template-sdk checkout -q FETCH_HEAD
-          python -m pip install /tmp/template-sdk
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.14.0"
 
-      - name: Install project
-        run: python -m pip install -e ".[dev]"
+      - name: Prepare locked standalone environment
+        run: uv sync --locked --extra dev
 
       - name: Run tests with coverage gate
-        run: python -m pytest tests/ --cov=src --cov-fail-under=90
+        run: .venv/bin/python -m pytest tests/ --cov=src --cov-fail-under=90
 
       - name: Run strict prose pipeline
-        run: python scripts/run_prose_pipeline.py --strict
+        run: .venv/bin/python scripts/run_prose_pipeline.py --strict

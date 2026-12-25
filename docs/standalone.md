@@ -40,15 +40,33 @@ rsync -a \
 - Regenerate prose reports, figures, and manuscript variables after editing the
   corpus.
 
-## Validation Commands
+## Standalone environment
 
-Run from the template repository root after copying into `projects/working/`:
+From an independent project root, use Python 3.14 or 3.15. The declared
+`research-project-template` 5.3.0 SDK is pinned to a fixed public commit in
+`pyproject.toml` and `uv.lock`, so the locked environment needs no unpublished
+local wheel:
 
 ```bash
-uv run pytest projects/working/my_prose_project/tests/ \
-  --cov=projects/working/my_prose_project/src --cov-fail-under=90
-uv run python projects/working/my_prose_project/scripts/run_prose_pipeline.py
-uv run python projects/working/my_prose_project/scripts/z_generate_manuscript_variables.py
+uv sync --locked --extra dev
+```
+
+Initial dependency preparation needs package access or a prepared cache. Use
+the prepared `.venv/bin/python` interpreter for the commands below.
+
+## Validation Commands
+
+After standalone preparation, run from the project root:
+
+```bash
+.venv/bin/python scripts/run_prose_pipeline.py
+.venv/bin/python scripts/z_generate_manuscript_variables.py
+```
+
+For the complete own suite, retain the declared coverage gate:
+
+```bash
+.venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
 ```
 
 To validate this checkout, follow the [pinned quickstart](quickstart.md).
@@ -56,8 +74,9 @@ To validate this checkout, follow the [pinned quickstart](quickstart.md).
 ## Intentional Non-Standalone Dependencies
 
 This exemplar intentionally uses shared `infrastructure.prose` and manuscript
-injection helpers. It is forkable as a project in a full template checkout. A
-copy outside that checkout must vendor or replace those prose-analysis adapters.
+injection helpers. An independent fork installs the declared
+`research-project-template` SDK matching `pyproject.toml`; it does not vendor
+or copy an infrastructure tree. Keep optional live review separately explicit.
 
 ## What Not To Claim
 

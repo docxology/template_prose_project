@@ -213,7 +213,11 @@ def _copy_public_sdk_source(directory: Path) -> Path:
 
 
 def _cli(
-    root: Path, endpoint: str, *extra: str, sdk_source_copy: Path | None = None
+    root: Path,
+    endpoint: str,
+    *extra: str,
+    sdk_source_copy: Path | None = None,
+    executable: str | None = None,
 ) -> subprocess.CompletedProcess[str]:
     script = Path(__file__).resolve().parents[2] / "scripts/_run_local_review.py"
     environment = dict(os.environ)
@@ -221,7 +225,7 @@ def _cli(
         environment["PYTHONPATH"] = str(sdk_source_copy)
     return subprocess.run(
         [
-            sys.executable,
+            executable or sys.executable,
             str(script),
             "--mode",
             "live",
@@ -289,3 +293,52 @@ def test_real_cli_deadline_and_invalid_invocation(tmp_path: Path) -> None:
         invalid = _cli(tmp_path, endpoint, "--num-predict", "0")
     assert invalid.returncode == 2
     assert not (tmp_path / "output/.pipeline/prose_review/latest.json").exists()
+
+
+def test_local_review_uses_configured_manuscript_dir(tmp_path: Path) -> None:
+    custom = tmp_path / "custom"
+    custom.mkdir()
+    (custom / "00_custom.md").write_text("# Custom\n\nA reproducible manuscript with stated limitations.\n")
+    config = tmp_path / "docs" / "manuscript" / "config.yaml"
+    config.parent.mkdir(parents=True)
+    config.write_text('paper:\n  title: "Custom"\nmanuscript_dir: "custom"\n')
+    with local_server() as endpoint:
+        result = _cli(tmp_path, endpoint)
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    transcript = json.loads((tmp_path / "output/.pipeline/prose_review/latest.json").read_text())
+    assert transcript["reviewed_paths"] == ["custom/00_custom.md"]
+
+
+def _symlinked_sdk_venv(tmp_path: Path) -> Path:
+    import sysconfig
+
+    import infrastructure
+
+    real = tmp_path / "real"
+    real.mkdir()
+    venv = real / "venv"
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(venv)], check=True, capture_output=True)
+    linked = tmp_path / "linked"
+    linked.symlink_to(real, target_is_directory=True)
+    site_packages = next((venv / "lib").glob("python*/site-packages"))
+    package = Path(infrastructure.__file__).resolve().parent
+    shutil.copytree(package, site_packages / "infrastructure", ignore=shutil.ignore_patterns("__pycache__"))
+    for metadata_dir in package.parent.glob("research_project_template-*.dist-info"):
+        shutil.copytree(metadata_dir, site_packages / metadata_dir.name, ignore=shutil.ignore_patterns("__pycache__"))
+    entrypoint = Path(sys.executable).parent / "research-template"
+    if entrypoint.is_file():
+        shutil.copy2(entrypoint, linked / "venv" / "bin" / entrypoint.name)
+    (site_packages / "_round2_dependencies.pth").write_text(
+        str(Path(sysconfig.get_paths()["purelib"])) + "\n",
+        encoding="utf-8",
+    )
+    return linked / "venv" / "bin" / "python"
+
+
+def test_real_cli_succeeds_with_sdk_under_symlinked_ancestor(tmp_path: Path) -> None:
+    source_tree(tmp_path).rename(tmp_path / "manuscript/00_abstract.md")
+    python = _symlinked_sdk_venv(tmp_path)
+    with local_server() as endpoint:
+        result = _cli(tmp_path, endpoint, executable=str(python))
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    assert (tmp_path / "output/.pipeline/prose_review/latest.json").is_file()
