@@ -17,6 +17,8 @@ orchestrators.
 
 from __future__ import annotations
 
+__version__ = "0.5.0"
+
 from .pipeline.config import LLMReviewConfig, ProjectConfig, load_project_config
 from .figures import (
     generate_all_figures,
