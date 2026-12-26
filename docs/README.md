@@ -119,3 +119,10 @@ share the identical structural contract above.
 * [`../manuscript/SYNTAX.md`](manuscript/SYNTAX.md) — Pandoc citation/cross-reference syntax.
 * [`../../../infrastructure/prose/SKILL.md`](https://github.com/docxology/template/blob/main/infrastructure/prose/SKILL.md) — underlying analysis API.
 * [`../../../infrastructure/reference/SKILL.md`](https://github.com/docxology/template/blob/main/infrastructure/reference/SKILL.md) — bibliography validation API.
+
+## Repository standard
+
+- [Documentation index](documentation-index.md)
+- [Public-repository standard](repository-standard.md)
+- [Verification commands](verification.md)
+- [API index](api/index.md)
