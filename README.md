@@ -327,3 +327,7 @@ with the 90% coverage gate, and runs the strict prose pipeline. Further
 hardening can add cross-format rendering and independent evidence-led claim review. The complete suites and native/provider acceptance remain opt-in;
 see [functional CI and hardening](https://github.com/docxology/template/blob/main/docs/development/ci.md) for commands
 and the evidence each lane establishes.
+
+## License
+
+Released under the MIT License ([`LICENSE`](LICENSE)). Citation metadata is in [`CITATION.cff`](CITATION.cff).

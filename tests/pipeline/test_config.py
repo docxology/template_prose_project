@@ -394,3 +394,11 @@ def test_example_config_parses_and_is_stricter_than_bundled():
     assert example.prose.citation_density_min_per_1000 > live.prose.citation_density_min_per_1000
     assert example.bibliography.fail_on_unused is True
     assert live.bibliography.fail_on_unused is False
+
+def test_standard_files_list_is_accepted(tmp_path) -> None:
+    """The docxology public-repository standard requires an ordered files list."""
+    import yaml
+    config_path = tmp_path / "config.yaml"
+    config_path.write_text(yaml.safe_dump({"paper": {"title": "T", "version": "0.1.0"}, "authors": [{"name": "A"}], "files": ["00_abstract.md"]}), encoding="utf-8")
+    config = load_project_config(config_path)
+    assert config is not None

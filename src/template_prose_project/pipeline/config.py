@@ -36,6 +36,7 @@ _KNOWN_TOP_LEVEL_KEYS: frozenset[str] = frozenset(
         "report",
         "llm",
         "render",  # accepted-but-ignored (parsed by infrastructure.rendering.config)
+        "files",  # accepted-but-ignored (docxology public-repository-standard manuscript section list)
     }
 )
 _KNOWN_PROSE_KEYS: frozenset[str] = frozenset(
