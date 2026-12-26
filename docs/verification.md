@@ -12,7 +12,7 @@ uv sync --locked --extra dev
 | --- | --- |
 | Tests | `.venv/bin/python -m pytest tests/ --cov=src --cov-fail-under=90` (>=90% gate) |
 | Prose pipeline | `.venv/bin/python scripts/run_prose_pipeline.py --strict` |
-| Manuscript | `docs/manuscript/config.yaml` `files` list: overview + existing clean sections; abstract tokens are hydrated by the pipeline |
+| Manuscript | `docs/manuscript/config.yaml` `files` list: existing clean sections; abstract tokens are hydrated by the pipeline |
 | Versioning | `0.5.0` across `pyproject.toml`, `CITATION.cff`, manuscript config, and `CHANGELOG.md`; last published v0.4.2 history retained |
 | CI | `.github/workflows/ci.yml` runs sync, pytest coverage gate, and strict prose pipeline |
 

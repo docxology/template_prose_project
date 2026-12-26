@@ -136,7 +136,6 @@ llm:
     model: ""
     transcript_path: output/.pipeline/prose_review/latest.json
 files:
-  - repository_overview.md
   - 01_introduction.md
   - 02_methodology.md
   - 03_results.md
