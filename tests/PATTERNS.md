@@ -184,7 +184,7 @@ uv run pytest tests/ \
 ```
 
 Live count + achieved coverage are tracked in
-[`docs/_generated/COUNTS.md`](../../../../docs/_generated/COUNTS.md).
+[`docs/_generated/COUNTS.md`](https://github.com/docxology/template/blob/main/docs/_generated/COUNTS.md).
 Do not delete tests to make a coverage number work — fix the gap.
 
 ## Determinism

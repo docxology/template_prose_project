@@ -28,5 +28,11 @@ jobs:
       - name: Run tests with coverage gate
         run: .venv/bin/python -m pytest tests/ --cov=src --cov-fail-under=90
 
+      - name: Lint with Ruff
+        run: .venv/bin/python -m ruff check src tests scripts
+
+      - name: Type-check with mypy
+        run: .venv/bin/python -m mypy src
+
       - name: Run strict prose pipeline
         run: .venv/bin/python scripts/run_prose_pipeline.py --strict
