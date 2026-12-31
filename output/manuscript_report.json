@@ -1,10 +1,10 @@
 {
-  "total_words": 1857,
+  "total_words": 1859,
   "total_sentences": 90,
   "total_paragraphs": 65,
-  "avg_flesch_reading_ease": 21.25,
-  "avg_flesch_kincaid_grade": 15.72,
-  "avg_gunning_fog": 16.43,
+  "avg_flesch_reading_ease": 21.15,
+  "avg_flesch_kincaid_grade": 15.74,
+  "avg_gunning_fog": 16.47,
   "citation_keys": [
     "peng2011reproducible",
     "gunning1952technique",
@@ -529,21 +529,21 @@
     {
       "name": "99_references.md",
       "metrics": {
-        "char_count": 588,
-        "word_count": 87,
+        "char_count": 616,
+        "word_count": 89,
         "sentence_count": 6,
         "paragraph_count": 4,
-        "syllable_count": 159,
-        "avg_words_per_sentence": 14.5,
-        "avg_syllables_per_word": 1.828,
-        "complex_word_count": 12,
-        "complex_word_fraction": 0.138,
-        "flesch_reading_ease": 37.5,
-        "flesch_kincaid_grade": 11.63,
-        "gunning_fog": 11.32
+        "syllable_count": 165,
+        "avg_words_per_sentence": 14.833,
+        "avg_syllables_per_word": 1.854,
+        "complex_word_count": 14,
+        "complex_word_fraction": 0.157,
+        "flesch_reading_ease": 34.94,
+        "flesch_kincaid_grade": 12.07,
+        "gunning_fog": 12.23
       },
       "structure": {
-        "total_words": 124,
+        "total_words": 126,
         "max_depth": 1,
         "has_h1": true,
         "has_skipped_level": false,
@@ -559,23 +559,23 @@
             "level": 1,
             "title": "References {#sec:references}",
             "line": 1,
-            "word_count": 124
+            "word_count": 126
           }
         ]
       },
       "quality": {
-        "word_count": 87,
+        "word_count": 89,
         "passive_count": 2,
         "hedge_count": 0,
         "citation_count": 0,
         "long_sentence_count": 0,
-        "passive_density_per_1000": 22.99,
+        "passive_density_per_1000": 22.47,
         "hedge_density_per_1000": 0.0,
         "citation_density_per_1000": 0.0,
         "citation_keys": [],
         "passive_sentences": [
           "The build pipeline invokes Pandoc with , so every  citation in the manuscript is rewritten to the appropriate // LaTeX command and resolved against the bib file.",
-          "The check policy is configured under  in [](config.yaml)."
+          "The check policy is configured under  in [](../manuscript/config.yaml)."
         ],
         "hedge_words": [],
         "long_sentences": []

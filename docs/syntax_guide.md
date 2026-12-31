@@ -182,7 +182,7 @@ review pipeline**, not part of the manuscript narrative. They are surfaced
 in the human-readable review (`output/review_report.md`) for the editor,
 not embedded in `docs/manuscript/*.md`.
 
-This contrasts with [`template_code_project`](../../template_code_project/),
+This contrasts with [`template_code_project`](https://github.com/docxology/template/tree/main/projects/templates/template_code_project/),
 where figures are first-class citizens of the results section. The
 prose-project pipeline produces no scientific data of its own; therefore it
 publishes no figures into the manuscript body. See

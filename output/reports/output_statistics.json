@@ -2,147 +2,148 @@
   "directories": {
     "pdf": {
       "exists": true,
-      "file_count": 10,
-      "size_mb": "0.26",
-      "total_size_bytes": 269226,
+      "file_count": 1,
+      "size_mb": "0.27",
+      "total_size_bytes": 279447,
       "largest_files": [
         {
           "name": "template_prose_project_combined.pdf",
-          "size_mb": "0.13",
+          "size_mb": "0.27",
+          "size_bytes": 279447,
           "path": "pdf/template_prose_project_combined.pdf"
-        },
-        {
-          "name": "_combined_manuscript.log",
-          "size_mb": "0.05",
-          "path": "pdf/_combined_manuscript.log"
-        },
-        {
-          "name": "_combined_manuscript.tex",
-          "size_mb": "0.04",
-          "path": "pdf/_combined_manuscript.tex"
         }
       ],
       "extensions": {
-        ".md": 1,
-        ".log": 2,
-        ".aux": 1,
-        ".blg": 1,
-        ".bib": 1,
-        ".tex": 1,
-        ".toc": 1,
-        ".bbl": 1,
         ".pdf": 1
       }
     },
     "web": {
       "exists": true,
-      "file_count": 11,
-      "size_mb": "0.13",
-      "total_size_bytes": 133525,
+      "file_count": 12,
+      "size_mb": "2.16",
+      "total_size_bytes": 2259947,
       "largest_files": [
         {
+          "name": "source-web-fonts.js",
+          "size_mb": "1.88",
+          "size_bytes": 1975181,
+          "path": "web/assets/source-web-fonts.js"
+        },
+        {
           "name": "index.html",
-          "size_mb": "0.04",
+          "size_mb": "0.05",
+          "size_bytes": 55362,
           "path": "web/index.html"
         },
         {
-          "name": "_combined_manuscript.md",
-          "size_mb": "0.02",
-          "path": "web/_combined_manuscript.md"
-        },
-        {
-          "name": "manuscript__06_reproducibility.html",
-          "size_mb": "0.01",
-          "path": "web/manuscript__06_reproducibility.html"
+          "name": "manuscript__02_methodology.html",
+          "size_mb": "0.03",
+          "size_bytes": 29652,
+          "path": "web/manuscript__02_methodology.html"
         }
       ],
       "extensions": {
         ".md": 1,
+        ".js": 1,
         ".ico": 1,
         ".html": 9
       }
     },
     "slides": {
       "exists": true,
-      "file_count": 65,
-      "size_mb": "0.78",
-      "total_size_bytes": 820027,
+      "file_count": 8,
+      "size_mb": "0.21",
+      "total_size_bytes": 223501,
       "largest_files": [
         {
-          "name": "02_methodology_slides.log",
-          "size_mb": "0.07",
-          "path": "slides/02_methodology_slides.log"
+          "name": "02_methodology_slides.pdf",
+          "size_mb": "0.04",
+          "size_bytes": 43755,
+          "path": "slides/02_methodology_slides.pdf"
         },
         {
-          "name": "06_reproducibility_slides.log",
-          "size_mb": "0.06",
-          "path": "slides/06_reproducibility_slides.log"
+          "name": "06_reproducibility_slides.pdf",
+          "size_mb": "0.03",
+          "size_bytes": 35302,
+          "path": "slides/06_reproducibility_slides.pdf"
         },
         {
-          "name": "04_conclusion_slides.log",
-          "size_mb": "0.06",
-          "path": "slides/04_conclusion_slides.log"
+          "name": "03_results_slides.pdf",
+          "size_mb": "0.03",
+          "size_bytes": 31502,
+          "path": "slides/03_results_slides.pdf"
         }
       ],
       "extensions": {
-        ".nav": 8,
-        ".vrb": 8,
-        ".pdf": 8,
-        ".log": 8,
-        ".toc": 8,
-        ".tex": 9,
-        ".snm": 8,
-        ".aux": 8
+        ".pdf": 8
       }
+    },
+    "docx": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "epub": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
     },
     "figures": {
       "exists": true,
-      "file_count": 10,
-      "size_mb": "0.50",
-      "total_size_bytes": 529022,
+      "file_count": 12,
+      "size_mb": "0.62",
+      "total_size_bytes": 645098,
       "largest_files": [
         {
           "name": "readability_metrics.png",
-          "size_mb": "0.15",
+          "size_mb": "0.12",
+          "size_bytes": 124940,
           "path": "figures/readability_metrics.png"
         },
         {
           "name": "inline_mermaid_0002_e1277c0f292c.png",
           "size_mb": "0.10",
+          "size_bytes": 107843,
           "path": "figures/mermaid_inline/inline_mermaid_0002_e1277c0f292c.png"
         },
         {
-          "name": "section_word_counts.png",
+          "name": "inline_mermaid_0002_e1277c0f292c.png",
           "size_mb": "0.10",
-          "path": "figures/section_word_counts.png"
+          "size_bytes": 107843,
+          "path": "figures/mermaid_inline/web/inline_mermaid_0002_e1277c0f292c.png"
         }
       ],
       "extensions": {
-        ".png": 7,
-        ".mmd": 2,
-        ".json": 1
+        ".png": 9,
+        ".json": 1,
+        ".mmd": 2
       }
     },
     "data": {
       "exists": true,
       "file_count": 3,
       "size_mb": "0.00",
-      "total_size_bytes": 1821,
+      "total_size_bytes": 1691,
       "largest_files": [
         {
           "name": "publication_ledger.json",
           "size_mb": "0.00",
+          "size_bytes": 977,
           "path": "data/publication_ledger.json"
-        },
-        {
-          "name": "transmission_manifest.json",
-          "size_mb": "0.00",
-          "path": "data/transmission_manifest.json"
         },
         {
           "name": "manuscript_variables.json",
           "size_mb": "0.00",
+          "size_bytes": 357,
           "path": "data/manuscript_variables.json"
+        },
+        {
+          "name": "transmission_manifest.json",
+          "size_mb": "0.00",
+          "size_bytes": 357,
+          "path": "data/transmission_manifest.json"
         }
       ],
       "extensions": {
@@ -151,30 +152,32 @@
     },
     "reports": {
       "exists": true,
-      "file_count": 10,
-      "size_mb": "0.12",
-      "total_size_bytes": 125750,
+      "file_count": 3,
+      "size_mb": "0.00",
+      "total_size_bytes": 3455,
       "largest_files": [
         {
-          "name": "evidence_registry.json",
-          "size_mb": "0.08",
-          "path": "reports/evidence_registry.json"
+          "name": "manuscript_composition.json",
+          "size_mb": "0.00",
+          "size_bytes": 2549,
+          "path": "reports/manuscript_composition.json"
         },
         {
-          "name": "artifact_manifest.json",
-          "size_mb": "0.02",
-          "path": "reports/artifact_manifest.json"
+          "name": "test_results.json",
+          "size_mb": "0.00",
+          "size_bytes": 613,
+          "path": "reports/test_results.json"
         },
         {
-          "name": "validation_report.json",
-          "size_mb": "0.01",
-          "path": "reports/validation_report.json"
+          "name": "test_results.md",
+          "size_mb": "0.00",
+          "size_bytes": 293,
+          "path": "reports/test_results.md"
         }
       ],
       "extensions": {
-        ".json": 7,
-        ".txt": 1,
-        ".md": 2
+        ".json": 2,
+        ".md": 1
       }
     },
     "simulations": {
@@ -194,103 +197,193 @@
       "file_count": 0,
       "size_mb": "0.00",
       "total_size_bytes": 0
+    },
+    "manuscript": {
+      "exists": true,
+      "file_count": 13,
+      "size_mb": "0.03",
+      "total_size_bytes": 31766,
+      "largest_files": [
+        {
+          "name": "config.yaml",
+          "size_mb": "0.01",
+          "size_bytes": 5890,
+          "path": "manuscript/config.yaml"
+        },
+        {
+          "name": "02_methodology.md",
+          "size_mb": "0.00",
+          "size_bytes": 5157,
+          "path": "manuscript/02_methodology.md"
+        },
+        {
+          "name": "03_results.md",
+          "size_mb": "0.00",
+          "size_bytes": 2982,
+          "path": "manuscript/03_results.md"
+        }
+      ],
+      "extensions": {
+        ".md": 11,
+        ".yaml": 1,
+        ".bib": 1
+      }
+    },
+    "release": {
+      "exists": true,
+      "file_count": 2,
+      "size_mb": "0.00",
+      "total_size_bytes": 2014,
+      "largest_files": [
+        {
+          "name": "upload_receipts.json",
+          "size_mb": "0.00",
+          "size_bytes": 1962,
+          "path": "release/upload_receipts.json"
+        },
+        {
+          "name": "swh_repo_url.txt",
+          "size_mb": "0.00",
+          "size_bytes": 52,
+          "path": "release/swh_repo_url.txt"
+        }
+      ],
+      "extensions": {
+        ".txt": 1,
+        ".json": 1
+      }
+    },
+    "root": {
+      "exists": true,
+      "file_count": 6,
+      "size_mb": "0.03",
+      "total_size_bytes": 35652,
+      "largest_files": [
+        {
+          "name": "manuscript_report.json",
+          "size_mb": "0.03",
+          "size_bytes": 28678,
+          "path": "manuscript_report.json"
+        },
+        {
+          "name": "review_report.md",
+          "size_mb": "0.00",
+          "size_bytes": 2609,
+          "path": "review_report.md"
+        },
+        {
+          "name": "evidence_summary.json",
+          "size_mb": "0.00",
+          "size_bytes": 1870,
+          "path": "evidence_summary.json"
+        }
+      ],
+      "extensions": {
+        ".json": 5,
+        ".md": 1
+      }
     }
   },
-  "total_files": 109,
-  "total_size_mb": 1.7923078536987305,
+  "total_files": 60,
+  "total_size_mb": 3.3212385177612305,
   "largest_files": [
     {
-      "name": "readability_metrics.png",
-      "size_mb": "0.15",
-      "category": "figures",
-      "path": "figures/readability_metrics.png"
+      "name": "source-web-fonts.js",
+      "size_mb": "1.88",
+      "size_bytes": 1975181,
+      "category": "web",
+      "path": "web/assets/source-web-fonts.js"
     },
     {
       "name": "template_prose_project_combined.pdf",
-      "size_mb": "0.13",
+      "size_mb": "0.27",
+      "size_bytes": 279447,
       "category": "pdf",
       "path": "pdf/template_prose_project_combined.pdf"
     },
     {
+      "name": "readability_metrics.png",
+      "size_mb": "0.12",
+      "size_bytes": 124940,
+      "category": "figures",
+      "path": "figures/readability_metrics.png"
+    },
+    {
       "name": "inline_mermaid_0002_e1277c0f292c.png",
       "size_mb": "0.10",
+      "size_bytes": 107843,
       "category": "figures",
       "path": "figures/mermaid_inline/inline_mermaid_0002_e1277c0f292c.png"
     },
     {
-      "name": "section_word_counts.png",
+      "name": "inline_mermaid_0002_e1277c0f292c.png",
       "size_mb": "0.10",
+      "size_bytes": 107843,
+      "category": "figures",
+      "path": "figures/mermaid_inline/web/inline_mermaid_0002_e1277c0f292c.png"
+    },
+    {
+      "name": "section_word_counts.png",
+      "size_mb": "0.09",
+      "size_bytes": 95700,
       "category": "figures",
       "path": "figures/section_word_counts.png"
     },
     {
-      "name": "evidence_registry.json",
-      "size_mb": "0.08",
-      "category": "reports",
-      "path": "reports/evidence_registry.json"
+      "name": "citation_density.png",
+      "size_mb": "0.09",
+      "size_bytes": 93798,
+      "category": "figures",
+      "path": "figures/citation_density.png"
     },
     {
-      "name": "02_methodology_slides.log",
-      "size_mb": "0.07",
-      "category": "slides",
-      "path": "slides/02_methodology_slides.log"
-    },
-    {
-      "name": "06_reproducibility_slides.log",
-      "size_mb": "0.06",
-      "category": "slides",
-      "path": "slides/06_reproducibility_slides.log"
-    },
-    {
-      "name": "04_conclusion_slides.log",
-      "size_mb": "0.06",
-      "category": "slides",
-      "path": "slides/04_conclusion_slides.log"
-    },
-    {
-      "name": "_combined_manuscript.log",
+      "name": "index.html",
       "size_mb": "0.05",
-      "category": "pdf",
-      "path": "pdf/_combined_manuscript.log"
+      "size_bytes": 55362,
+      "category": "web",
+      "path": "web/index.html"
     },
     {
-      "name": "_combined_manuscript.tex",
+      "name": "02_methodology_slides.pdf",
       "size_mb": "0.04",
-      "category": "pdf",
-      "path": "pdf/_combined_manuscript.tex"
+      "size_bytes": 43755,
+      "category": "slides",
+      "path": "slides/02_methodology_slides.pdf"
+    },
+    {
+      "name": "inline_mermaid_0001_6a86fadf4bc5.png",
+      "size_mb": "0.04",
+      "size_bytes": 42131,
+      "category": "figures",
+      "path": "figures/mermaid_inline/inline_mermaid_0001_6a86fadf4bc5.png"
     }
   ],
-  "missing_expected_files": [
-    "simulations/ directory",
-    "llm/ directory",
-    "logs/ directory"
-  ],
+  "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 0.25675392150878906,
-    "web": 0.12733936309814453,
-    "slides": 0.782038688659668,
-    "figures": 0.5045146942138672,
-    "data": 0.0017366409301757812,
-    "reports": 0.11992454528808594
+    "pdf": 0.26650142669677734,
+    "web": 2.1552534103393555,
+    "slides": 0.21314716339111328,
+    "figures": 0.6152133941650391,
+    "data": 0.0016126632690429688,
+    "reports": 0.0032949447631835938,
+    "manuscript": 0.030294418334960938,
+    "release": 0.0019207000732421875,
+    "root": 0.034000396728515625
   },
+  "inventory_mode": "stable-shippable-output-v1",
+  "inventory_scope": "project-output",
+  "inventory_root": "projects/templates/template_prose_project/output",
   "file_counts_by_type": {
-    ".md": 4,
-    ".log": 10,
-    ".aux": 9,
-    ".blg": 1,
-    ".bib": 1,
-    ".tex": 10,
-    ".toc": 9,
-    ".bbl": 1,
     ".pdf": 9,
+    ".md": 14,
+    ".js": 1,
     ".ico": 1,
     ".html": 9,
-    ".nav": 8,
-    ".vrb": 8,
-    ".snm": 8,
-    ".png": 7,
+    ".png": 9,
+    ".json": 12,
     ".mmd": 2,
-    ".json": 11,
+    ".yaml": 1,
+    ".bib": 1,
     ".txt": 1
   }
 }

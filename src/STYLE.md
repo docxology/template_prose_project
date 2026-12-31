@@ -2,7 +2,7 @@
 
 Code style and design conventions for `src/` modules in the
 `template_prose_project` exemplar. Sibling of
-[`template_code_project/src/STYLE.md`](../../template_code_project/src/STYLE.md);
+[`template_code_project/src/STYLE.md`](https://github.com/docxology/template/blob/main/projects/templates/template_code_project/src/STYLE.md);
 the same principles apply, but `src/` here is *project-orchestration glue
 that stays import-free of `infrastructure/`* (the thin `scripts/` layer
 calls `infrastructure.prose` and
@@ -223,4 +223,4 @@ stays infrastructure-free per this file's own boundary table above.
 - [AGENTS.md](template_prose_project/AGENTS.md) — full module reference
 - [../tests/PATTERNS.md](../tests/PATTERNS.md) — how to test code written under these conventions
 - [../scripts/CONVENTIONS.md](../scripts/CONVENTIONS.md) — how scripts use this code
-- [../../template_code_project/src/STYLE.md](../../template_code_project/src/STYLE.md) — sibling style guide
+- [template_code_project/src/STYLE.md](https://github.com/docxology/template/blob/main/projects/templates/template_code_project/src/STYLE.md) — sibling style guide

@@ -108,7 +108,7 @@ authoritative test gate is the **direct** command below (a green
 **Prose vs. code — pick the right reference.** Use
 **`template_prose_project`** when the deliverable is editorial
 (readability / structure / citation review of written prose). Use the sibling
-**[`template_code_project`](../../template_code_project/)** when the
+**[`template_code_project`](https://github.com/docxology/template/tree/main/projects/templates/template_code_project/)** when the
 deliverable is computed (algorithms, data figures, numerical results). Both
 share the identical structural contract above.
 

@@ -2,7 +2,7 @@
 
 Testing conventions and copy-pasteable patterns for the
 `template_prose_project` zero-mock test suite. Sibling of
-[`template_code_project/tests/PATTERNS.md`](../../template_code_project/tests/PATTERNS.md);
+[`template_code_project/tests/PATTERNS.md`](https://github.com/docxology/template/blob/main/projects/templates/template_code_project/tests/PATTERNS.md);
 the rules below adapt the same zero-mock discipline to prose / BibTeX /
 filesystem I/O.
 
@@ -221,4 +221,4 @@ Before submitting any test:
 - [AGENTS.md](AGENTS.md) — full test inventory and run commands
 - [../src/STYLE.md](../src/STYLE.md) — how source code is structured
 - [../docs/testing_philosophy.md](../docs/testing_philosophy.md) — zero-mock rationale
-- [`../../template_code_project/tests/PATTERNS.md`](../../template_code_project/tests/PATTERNS.md) — sibling patterns reference
+- [`template_code_project/tests/PATTERNS.md`](https://github.com/docxology/template/blob/main/projects/templates/template_code_project/tests/PATTERNS.md) — sibling patterns reference
