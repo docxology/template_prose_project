@@ -1,15 +1,15 @@
 # Editorial Quality at Scale: A Reproducible Prose-Review Pipeline
 
-_Files:_ **8** · _words:_ **1857** · _sentences:_ **90** · _paragraphs:_ **65**
+_Files:_ **8** · _words:_ **1859** · _sentences:_ **90** · _paragraphs:_ **65**
 
-_Avg FRE:_ 21.25 · _avg FKGL:_ 15.72 · _avg Gunning Fog:_ 16.43 · _unique citation keys:_ 6
+_Avg FRE:_ 21.15 · _avg FKGL:_ 15.74 · _avg Gunning Fog:_ 16.47 · _unique citation keys:_ 6
 
 ## Checks ✅
 
 | Check | Result | Detail |
 |---|---|---|
-| `grade_level_in_band` | ✅ | avg FKGL = 15.72 (target 10.0–18.0) |
-| `citation_density_above_floor` | ✅ | density = 4.31/1000 words (min 0.0) |
+| `grade_level_in_band` | ✅ | avg FKGL = 15.74 (target 10.0–18.0) |
+| `citation_density_above_floor` | ✅ | density = 4.3/1000 words (min 0.0) |
 | `no_skipped_heading_levels` | ✅ | 0 file(s) with skipped levels |
 | `every_file_has_h1` | ✅ | 0 file(s) missing H1 |
 | `bibliography_consistency` | ✅ | 6 cited / 6 in bib · 0 missing · 0 unused |
@@ -25,7 +25,7 @@ _Avg FRE:_ 21.25 · _avg FKGL:_ 15.72 · _avg Gunning Fog:_ 16.43 · _unique cit
 | `04_conclusion.md` | 205 | 8 | 1.31 | 19.44 | 19.81 | 0 | 0 | 1 |
 | `05_pipeline_internals.md` | 17 | 3 | 11.98 | 13.0 | 14.03 | 0 | 0 | 0 |
 | `06_reproducibility.md` | 214 | 9 | 11.92 | 17.5 | 16.43 | 1 | 0 | 2 |
-| `99_references.md` | 87 | 6 | 37.5 | 11.63 | 11.32 | 0 | 0 | 2 |
+| `99_references.md` | 89 | 6 | 34.94 | 12.07 | 12.23 | 0 | 0 | 2 |
 
 ## Outline
 

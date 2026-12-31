@@ -127,7 +127,7 @@ prove each detector catches the bug class it was built for.
 
 ## Sibling exemplar
 
-[`template_code_project`](../../template_code_project) is the
+[`template_code_project`](https://github.com/docxology/template/tree/main/projects/templates/template_code_project) is the
 numerical-research sibling — same shape, has its own gradient-descent
 algorithm in `src/template_code_project/core/optimizer.py`. If your work is computational rather
 than editorial, fork that one instead.

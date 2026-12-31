@@ -2,7 +2,7 @@
 
 Orchestration rules for `scripts/` in the `template_prose_project`
 exemplar. Sibling of
-[`template_code_project/scripts/CONVENTIONS.md`](../../template_code_project/scripts/CONVENTIONS.md);
+[`template_code_project/scripts/CONVENTIONS.md`](https://github.com/docxology/template/blob/main/projects/templates/template_code_project/scripts/CONVENTIONS.md);
 the same Thin-Orchestrator rule applies, adapted for prose/BibTeX
 delegation.
 
@@ -197,4 +197,4 @@ Before submitting a new or modified script:
 - [AGENTS.md](AGENTS.md) — full script inventory and API
 - [../src/STYLE.md](../src/STYLE.md) — style guide for code scripts import
 - [../tests/PATTERNS.md](../tests/PATTERNS.md) — testing patterns including subprocess tests
-- [`../../template_code_project/scripts/CONVENTIONS.md`](../../template_code_project/scripts/CONVENTIONS.md) — sibling conventions
+- [`template_code_project/scripts/CONVENTIONS.md`](https://github.com/docxology/template/blob/main/projects/templates/template_code_project/scripts/CONVENTIONS.md) — sibling conventions

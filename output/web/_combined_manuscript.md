@@ -1,5 +1,5 @@
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-0-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-0-start-->
 ```
 
 ```{=latex}
@@ -10,7 +10,9 @@
 \scriptsize
 ```
 
-# BEGINNING OF TRANSMISSION {#beginning-of-transmission .unnumbered .unlisted}
+```{=latex}
+\section*{BEGINNING OF TRANSMISSION}\label{beginning-of-transmission}
+```
 
 **State:** unpublished / pending pairing
 
@@ -19,7 +21,9 @@
 - GitHub release URL: `pending`
 - PDF SHA-256: `pending`
 
-### Release metadata {.unnumbered .unlisted}
+```{=latex}
+\subsubsection*{Release metadata}
+```
 
 | Field | Value |
 | --- | --- |
@@ -31,7 +35,9 @@
 | SHA-256 | pending |
 | SHA-512 | pending |
 
-### How to verify {.unnumbered .unlisted}
+```{=latex}
+\subsubsection*{How to verify}
+```
 
 - Scan **Integrity** QR and compare the embedded SHA-256 prefix to the table above.
 - Scan **Zenodo** / **GitHub** QR codes and confirm they resolve to this release pairing.
@@ -54,7 +60,7 @@ Structured manifest: `../data/transmission_manifest.json`
 <!-- BEGINNING OF TRANSMISSION -->
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-0-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-0-end-->
 ```
 
 
@@ -64,7 +70,7 @@ Structured manifest: `../data/transmission_manifest.json`
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-1-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-1-start-->
 ```
 
 # Abstract {#sec:abstract}
@@ -73,14 +79,14 @@ This paper documents `template_prose_project`, the prose-focused exemplar of the
 
 A single `docs/manuscript/config.yaml` defines target grade-level bands, citation-density floors, structural rules (every section has an H1, no heading levels skipped), and bibliography-consistency policy. The pipeline reads the manuscript, runs the prose analysers, cross-checks every `[@key]` citation against `docs/manuscript/references.bib`, evaluates the configured checks, and writes a deterministic markdown review report alongside three figures (per-file word counts, readability metrics, citation density) and a JSON `manuscript_report.json` suitable for CI artefacts.
 
-**Run snapshot.** The current configuration analyses 8 file(s) totalling 1857 words across 90 sentence(s) and 65 paragraph(s). Average Flesch-Kincaid grade level is 15.72; average Gunning Fog index is 16.43; the manuscript references 6 unique citation key(s); the longest section is 491 words and the shortest is 17. These numbers are auto-substituted by `scripts/z_generate_manuscript_variables.py` after every run, so the abstract tracks the JSON outputs in `output/`.
+**Run snapshot.** The current configuration analyses 8 file(s) totalling 1859 words across 90 sentence(s) and 65 paragraph(s). Average Flesch-Kincaid grade level is 15.74; average Gunning Fog index is 16.47; the manuscript references 6 unique citation key(s); the longest section is 491 words and the shortest is 17. These numbers are auto-substituted by `scripts/z_generate_manuscript_variables.py` after every run, so the abstract tracks the JSON outputs in `output/`.
 
 The contribution is methodological and architectural: a *generic, reusable* prose-quality module (`infrastructure/prose/`) that any project in the template can opt into, plus a *minimal, configurable* exemplar (`template_prose_project/`) that wires it to the bibliography and the manuscript pipeline.
 
 **Keywords:** prose analysis, readability, editorial review, reproducible manuscript review, scientific infrastructure
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-1-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-1-end-->
 ```
 
 
@@ -90,7 +96,7 @@ The contribution is methodological and architectural: a *generic, reusable* pros
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-2-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-2-start-->
 ```
 
 # Introduction {#sec:introduction}
@@ -104,7 +110,7 @@ The architecture is simple. `docs/manuscript/config.yaml` defines policy: target
 The remainder of this paper documents the methodology ([@sec:methodology]), the run-time results on the bundled manuscript ([@sec:results]), and the architectural lessons drawn from wiring prose analysis through the template pipeline ([@sec:conclusion]).
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-2-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-2-end-->
 ```
 
 
@@ -114,7 +120,7 @@ The remainder of this paper documents the methodology ([@sec:methodology]), the 
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-3-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-3-start-->
 ```
 
 # Methodology {#sec:methodology}
@@ -192,7 +198,7 @@ stages always see a fresh review):
 * `docs/manuscript/references.bib` is **not** modified by this pipeline — the prose project does not generate citations, only validates them.
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-3-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-3-end-->
 ```
 
 
@@ -202,7 +208,7 @@ stages always see a fresh review):
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-4-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-4-start-->
 ```
 
 # Results {#sec:results}
@@ -234,7 +240,7 @@ The figures in `output/figures/` are colour-blind-safe (Wong 2011 palette) [@won
 The full pass/fail summary lands in `output/review_report.md`, which is itself a Markdown file rendered alongside the manuscript by Pandoc — i.e. the project reports on itself in the same compilation step that produces the manuscript PDF.
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-4-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-4-end-->
 ```
 
 
@@ -244,7 +250,7 @@ The full pass/fail summary lands in `output/review_report.md`, which is itself a
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-5-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-5-start-->
 ```
 
 # Conclusion {#sec:conclusion}
@@ -267,7 +273,7 @@ Three concrete extensions follow naturally:
 3. **LLM-assisted rewriting** — pipe long sentences and passive candidates into `infrastructure.llm` for suggested rewrites, using the same `seed=42, temperature=0.0` reproducibility contract as optional LLM stages in the template pipeline.
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-5-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-5-end-->
 ```
 
 
@@ -277,7 +283,7 @@ Three concrete extensions follow naturally:
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-6-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-6-start-->
 ```
 
 # Pipeline Internals {#sec:pipeline_internals}
@@ -378,7 +384,7 @@ classDiagram
 ```
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-6-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-6-end-->
 ```
 
 
@@ -388,7 +394,7 @@ classDiagram
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-7-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-7-start-->
 ```
 
 # Reproducibility {#sec:reproducibility}
@@ -425,7 +431,7 @@ The diff should be empty. If it is not, the pipeline has acquired non-determinis
 | Manuscript variables | yes | derived from the deterministic JSON report |
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-7-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-7-end-->
 ```
 
 
@@ -435,14 +441,14 @@ The diff should be empty. If it is not, the pipeline has acquired non-determinis
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-8-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-8-start-->
 ```
 
 # References {#sec:references}
 
-Bibliography lives in [`docs/manuscript/references.bib`](references.bib) and is read by Pandoc during PDF render. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
+Bibliography lives in [`docs/manuscript/references.bib`](../manuscript/references.bib) and is read by Pandoc during PDF render. The build pipeline invokes Pandoc with `--natbib`, so every `[@key]` citation in the manuscript is rewritten to the appropriate `\cite{}`/`\citep{}`/`\citet{}` LaTeX command and resolved against the bib file.
 
-This project does not auto-generate the bibliography — it **validates** that every `[@key]` cited in the prose has a matching entry, via the project's own `template_prose_project.pipeline.prose_facade.parse_bib_keys` helper (a lightweight BibTeX-key regex that skips `@comment` blocks). The check policy is configured under `bibliography:` in [`config.yaml`](config.yaml).
+This project does not auto-generate the bibliography — it **validates** that every `[@key]` cited in the prose has a matching entry, via the project's own `template_prose_project.pipeline.prose_facade.parse_bib_keys` helper (a lightweight BibTeX-key regex that skips `@comment` blocks). The check policy is configured under `bibliography:` in [`config.yaml`](../manuscript/config.yaml).
 
 To validate that `references.bib` is syntactically clean:
 
@@ -452,7 +458,7 @@ To validate that `references.bib` is syntactically clean:
 ```
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-8-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-8-end-->
 ```
 
 
@@ -462,7 +468,7 @@ To validate that `references.bib` is syntactically clean:
 
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-9-start-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-9-start-->
 ```
 
 ```{=latex}
@@ -475,7 +481,9 @@ To validate that `references.bib` is syntactically clean:
 \scriptsize
 ```
 
-# END OF TRANSMISSION {#end-of-transmission .unnumbered .unlisted}
+```{=latex}
+\section*{END OF TRANSMISSION}\label{end-of-transmission}
+```
 
 **Release:** v0.5.0 · DOI `10.5281/zenodo.20417104` · SHA-256 `pending…` · pairing pending
 
@@ -491,5 +499,5 @@ To validate that `references.bib` is syntactically clean:
 <!-- END OF TRANSMISSION -->
 
 ```{=html}
-<!--template-web-source-0f7981233b47b646fb66215ac133134937a8c12be96ea43480b276a5e29fb8b2-9-end-->
+<!--template-web-source-99bef873316493ee9cb877c3e735b0f758b1e70777578254fd9be545dcb30ce3-9-end-->
 ```
